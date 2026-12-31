@@ -737,6 +737,10 @@ html[data-theme="dark"] .doc-xjj .mn .tag{color:#161b22}
 /* 一键收起/展开全部答案（答案区 + 口诀 + 易错） */
 .doc-xjj.hide-ans .ans,.doc-xjj.hide-ans .mn,.doc-xjj.hide-ans .tip{display:none}
 .doc-xjj.hide-ans .card::after{content:"答案已隐藏 · 点页眉「展开全部答案」查看";display:block;margin-top:6px;font-size:calc(12 * var(--px));color:var(--muted);font-style:italic;line-height:1.6}
+.doc-xjj .ans-toggle{flex:none;cursor:pointer;border:1px solid var(--line2);background:var(--card2);color:var(--blue2);border-radius:7px;padding:2px 9px;font-size:calc(12 * var(--px));font-weight:700;white-space:nowrap;line-height:1.6;font-family:inherit;transition:.15s}
+.doc-xjj .ans-toggle:hover{border-color:var(--blue);background:var(--softblue)}
+.doc-xjj .card.card-hide .ans,.doc-xjj .card.card-hide .mn,.doc-xjj .card.card-hide .tip{display:none}
+.doc-xjj .card.card-hide::after{content:"答案已隐藏 · 点「显示答案」查看";display:block;margin-top:6px;font-size:calc(12 * var(--px));color:var(--muted);font-style:italic;line-height:1.6}
 @media (max-width:860px){
   .doc-xjj .cover{padding:14px 0 2px}
   .doc-xjj h1{font-size:calc(24 * var(--px))}
@@ -751,7 +755,9 @@ html[data-theme="dark"] .doc-xjj .mn .tag{color:#161b22}
   .doc-xjj .q{font-size:calc(14.6 * var(--px));flex-basis:calc(100% - 44px);order:3;margin-top:2px}
   .doc-xjj .no{order:1}
   .doc-xjj .pg{order:2;margin-left:auto}
-  .doc-xjj .chk{order:4;align-self:flex-start;width:22px;height:22px}
+  .doc-xjj .ans-toggle{order:4;align-self:flex-start;padding:2px 8px}
+  .doc-xjj .chk{order:5;align-self:flex-start;width:22px;height:22px}
+  .doc-xjj .g-head{flex-wrap:wrap;row-gap:3px}
   .doc-xjj .g-head h2{font-size:calc(17 * var(--px))}
   .doc-xjj .toc-grid{grid-template-columns:1fr 1fr}
 }
@@ -763,6 +769,10 @@ html[data-theme="dark"] .doc-xjj .mn .tag{color:#161b22}
   .doc-xjj.hide-ans .ans{display:block !important}
   .doc-xjj.hide-ans .mn,.doc-xjj.hide-ans .tip{display:flex !important}
   .doc-xjj.hide-ans .card::after{content:none !important}
+  .doc-xjj .card.card-hide .ans{display:block !important}
+  .doc-xjj .card.card-hide .mn,.doc-xjj .card.card-hide .tip{display:flex !important}
+  .doc-xjj .card.card-hide::after{content:none !important}
+  .doc-xjj .ans-toggle{display:none !important}
   .doc-cn-inter .card.hide .answer,.doc-data-py .card.hide .answer{display:block !important}
   .doc-cn-inter .card.hide .ans-tip,.doc-data-py .card.hide .ans-tip{display:none !important}
 }
@@ -6243,7 +6253,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">01</span>
     <h3 class="q">什么是“六个必须坚持”</h3>
     <span class="pg">P.8</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 1 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 1 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d2">重复 ×2</span><span class="srcs">习必背1 #1 · 习必背2 — · 习必背3 #1上</span></div>
   <div class="ans"><p class="para"><mark>人民至上、自信自立、守正创新、问题导向、系统观念、胸怀天下</mark>。</p></div>
@@ -6254,7 +6264,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">02</span>
     <h3 class="q">“六个必须坚持”每一个坚持体现什么</h3>
     <span class="pg">P.8</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 2 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 2 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d2">重复 ×2</span><span class="srcs">习必背1 #2 · 习必背2 — · 习必背3 #1下</span></div>
   <div class="ans"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>坚持</th><th>定位</th><th>体现 / 哲学依据</th></tr></thead><tbody><tr><td><mark>人民至上</mark></td><td><mark>根本价值立场</mark></td><td>历史唯物主义群众史观</td></tr><tr><td><mark>自信自立</mark></td><td><mark>内在精神特质</mark></td><td>客观规律性和主观能动性的有机结合</td></tr><tr><td><mark>守正创新</mark></td><td><mark>鲜明理论品格</mark></td><td>变与不变、继承与发展的内在联系</td></tr><tr><td><mark>问题导向</mark></td><td><mark>重要实践要求</mark></td><td>矛盾的普遍性和客观性</td></tr><tr><td><mark>系统观念</mark></td><td><mark>基本思想和工作方法</mark></td><td>辩证唯物主义普遍联系的原理</td></tr><tr><td><mark>胸怀天下</mark></td><td><mark>境界格局</mark></td><td>马克思主义追求人类进步和解放的崇高理想</td></tr></tbody></table></div></div>
@@ -6265,7 +6275,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">03</span>
     <h3 class="q">如何理解“四个自信”</h3>
     <span class="pg">P.22</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 3 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 3 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d2">重复 ×2</span><span class="srcs">习必背1 #3 · 习必背2 — · 习必背3 #2</span></div>
   <div class="ans"><p class="para">坚定<mark>道路自信、理论自信、制度自信</mark>，说到底是要坚定<mark>文化自信</mark>。文化自信是<mark>更基础、更广泛、更深厚</mark>的自信，是一个国家、一个民族发展中<mark>最基本、最深沉、最持久</mark>的力量。</p></div>
@@ -6276,7 +6286,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">04</span>
     <h3 class="q">新时代是什么样的新时代</h3>
     <span class="pg">P.23</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 4 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 4 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #4 · 习必背2 #2 <i class="t2">第二梯队</i> · 习必背3 #3</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span><mark>承前启后、继往开来</mark>，在新的历史条件下继续夺取<mark>中国特色社会主义伟大胜利</mark></li><li><span class="ci">②</span><mark>决胜全面建成小康社会</mark>、进而<mark>全面建设社会主义现代化强国</mark></li><li><span class="ci">③</span>全国各族人民<mark>团结奋斗</mark>、不断创造美好生活、逐步实现<mark>全体人民共同富裕</mark></li><li><span class="ci">④</span>全体中华儿女<mark>勠力同心</mark>、奋力实现<mark>中华民族伟大复兴中国梦</mark></li><li><span class="ci">⑤</span>我国不断<mark>为人类作出更大贡献</mark></li></ol></div>
@@ -6287,7 +6297,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">05</span>
     <h3 class="q">中国式现代化的中国特色</h3>
     <span class="pg">P.44</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 5 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 5 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #5 · 习必背2 #3 <i class="t1">第一梯队</i> · 习必背3 #4</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span><mark>人口规模巨大</mark>的现代化</li><li><span class="ci">②</span><mark>全体人民共同富裕</mark>的现代化——这是<mark>区别于西方现代化的显著标志</mark></li><li><span class="ci">③</span><mark>物质文明和精神文明相协调</mark>的现代化</li><li><span class="ci">④</span><mark>人与自然和谐共生</mark>的现代化</li><li><span class="ci">⑤</span><mark>走和平发展道路</mark>的现代化</li></ol></div>
@@ -6301,7 +6311,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">06</span>
     <h3 class="q">中国共产党领导的三个定位（结论句）</h3>
     <span class="pg">P.57</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 6 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 6 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #6 · 习必背2 #4 <i class="t1">第一梯队</i> · 习必背3 #5</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span>中国特色社会主义<mark>最本质的特征</mark></li><li><span class="ci">②</span>中国特色社会主义制度<mark>最大优势</mark></li><li><span class="ci">③</span>中国<mark>最大的国情</mark></li></ol></div>
@@ -6312,7 +6322,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">07</span>
     <h3 class="q">为什么要坚持中国共产党的领导</h3>
     <span class="pg">P.57</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 7 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 7 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #7 · 习必背2 #4 <i class="t1">第一梯队</i> · 习必背3 #6</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span>领导地位是在<mark>历史奋斗</mark>中形成的</li><li><span class="ci">②</span>是<mark>人民当家作主</mark>的可靠保障</li><li><span class="ci">③</span>关系中国特色社会主义的<mark>性质、方向和命运</mark></li><li><span class="ci">④</span>是实现<mark>中华民族伟大复兴</mark>的根本保证</li></ol></div>
@@ -6323,7 +6333,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">08</span>
     <h3 class="q">维护党中央权威和集中统一领导，同坚持民主集中制是什么关系</h3>
     <span class="pg">P.68</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 8 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 8 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #8 · 习必背2 #5 <i class="t2">第二梯队</i> · 习必背3 #7</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span>二者<mark>完全一致</mark>；党是以<mark>民主集中制</mark>为<mark>根本组织原则和领导制度</mark>的马克思主义政党</li><li><span class="ci">②</span>民主集中制是<mark>民主和集中紧密结合</mark>的制度，把两者对立起来是错误的，任何一方面都不能偏废</li><li><span class="ci">③</span><mark>四个服从</mark>：党员个人服从党的组织、少数服从多数、下级组织服从上级组织、<mark>全党各个组织和全体党员服从党的全国代表大会和中央委员会</mark>——<mark>核心</mark>是最后一条</li><li><span class="ci">④</span>结果：<mark>又有集中又有民主、又有纪律又有自由、又有统一意志又有个人心情舒畅生动活泼</mark></li></ol></div>
@@ -6334,7 +6344,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">09</span>
     <h3 class="q">党的全面领导靠什么保障？党的领导制度处于什么地位（结论句）</h3>
     <span class="pg">P.69</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 9 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 9 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d2">重复 ×2</span><span class="srcs">习必背1 #9 · 习必背2 — · 习必背3 #8</span></div>
   <div class="ans"><p class="para">坚持党的全面领导，必须<mark>依靠制度</mark>来保障；<mark>党的领导制度</mark>是我国的<mark>根本领导制度</mark>。</p></div>
@@ -6345,7 +6355,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">10</span>
     <h3 class="q">人民立场是什么（结论句）</h3>
     <span class="pg">P.78</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 10 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 10 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #10 · 习必背2 #6 <i class="t2">第二梯队</i> · 习必背3 #9</span></div>
   <div class="ans"><p class="para"><mark>人民立场</mark>是中国共产党的<mark>根本政治立场</mark>。</p></div>
@@ -6356,7 +6366,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">11</span>
     <h3 class="q">如何坚持人民立场</h3>
     <span class="pg">P.78</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 11 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 11 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #11 · 习必背2 #6 <i class="t2">第二梯队</i> · 习必背3 #10</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span>坚持<mark>以人民为中心</mark>的执政理念，把它贯穿于党和国家事业发展各方面</li><li><span class="ci">②</span>始终牢记<mark>党的初心和使命</mark></li><li><span class="ci">③</span>始终保持党同人民群众的<mark>血肉联系</mark></li><li><span class="ci">④</span><mark>热爱人民、尊重人民、敬畏人民</mark></li></ol></div>
@@ -6370,7 +6380,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">12</span>
     <h3 class="q">破解新难题、化解新风险，靠什么（结论句）</h3>
     <span class="pg">P.93</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 12 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 12 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d2">重复 ×2</span><span class="srcs">习必背1 #12 · 习必背2 — · 习必背3 #11</span></div>
   <div class="ans"><p class="para">要破解发展中的新难题、化解来自各方面的新风险挑战，推动各项事业全面进步和人的全面发展，<mark>必须全面深化改革开放</mark>。</p></div>
@@ -6381,7 +6391,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">13</span>
     <h3 class="q">坚持全面深化改革开放的正确方向</h3>
     <span class="pg">P.95</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 13 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 13 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d2">重复 ×2</span><span class="srcs">习必背1 #13 · 习必背2 — · 习必背3 #12</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span>必须坚持和改善<mark>党的全面领导</mark>、坚持和完善<mark>中国特色社会主义制度</mark></li><li><span class="ci">②</span>必须坚持<mark>以人民为中心</mark>，促进<mark>社会公平正义</mark>、增进<mark>人民福祉</mark></li><li><span class="ci">③</span>必须有利于<mark>进一步解放思想、进一步解放和发展社会生产力、进一步解放和增强社会活力</mark></li></ol></div>
@@ -6392,7 +6402,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">14</span>
     <h3 class="q">全面深化改革的总目标</h3>
     <span class="pg">P.98</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 14 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 14 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #14 · 习必背2 #7 <i class="t1">第一梯队</i> · 习必背3 #13</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span>完善和发展<mark>中国特色社会主义制度</mark></li><li><span class="ci">②</span>推进<mark>国家治理体系和治理能力现代化</mark></li></ol></div>
@@ -6403,7 +6413,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">15</span>
     <h3 class="q">全面深化改革开放必须坚持的正确方法论</h3>
     <span class="pg">P.102</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 15 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 15 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #15 · 习必背2 #8 <i class="t1">第一梯队</i> · 习必背3 #14</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span>增强<mark>系统性、整体性、协同性</mark></li><li><span class="ci">②</span><mark>顶层设计</mark>和<mark>摸着石头过河</mark>相结合</li><li><span class="ci">③</span>统筹<mark>改革发展稳定</mark></li><li><span class="ci">④</span><mark>胆子要大，步子要稳</mark></li><li><span class="ci">⑤</span>重大改革<mark>于法有据</mark></li></ol></div>
@@ -6417,7 +6427,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">16</span>
     <h3 class="q">什么是新发展理念？各自解决什么问题</h3>
     <span class="pg">P.115</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 16 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 16 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #16 · 习必背2 #9 <i class="t1">第一梯队</i> · 习必背3 #15</span></div>
   <div class="ans"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>理念</th><th>定位</th><th>解决的问题</th></tr></thead><tbody><tr><td><mark>创新</mark></td><td>引领发展的<mark>第一动力</mark></td><td><mark>发展动力</mark>问题</td></tr><tr><td><mark>协调</mark></td><td>持续健康发展的<mark>内在要求</mark></td><td><mark>发展不平衡</mark>问题</td></tr><tr><td><mark>绿色</mark></td><td>永续发展的<mark>必要条件</mark>、人民美好生活追求的<mark>重要体现</mark></td><td><mark>人与自然和谐共生</mark>问题</td></tr><tr><td><mark>开放</mark></td><td>国家繁荣发展的<mark>必由之路</mark></td><td><mark>发展内外联动</mark>问题</td></tr><tr><td><mark>共享</mark></td><td><mark>全民共享、全面共享、共建共享、渐进共享</mark></td><td><mark>社会公平正义</mark>问题</td></tr></tbody></table></div><p class="para">共享落脚：不断推进<mark>全体人民共同富裕</mark>。</p></div>
@@ -6428,7 +6438,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">17</span>
     <h3 class="q">什么是新发展格局</h3>
     <span class="pg">P.128</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 17 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 17 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d2">重复 ×2</span><span class="srcs">习必背1 #17 · 习必背2 — · 习必背3 #16</span></div>
   <div class="ans"><p class="para"><mark>以国内大循环为主体，国内国际双循环相互促进</mark>。</p></div>
@@ -6439,7 +6449,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">18</span>
     <h3 class="q">怎样推动构建新发展格局（四个“着力”）</h3>
     <span class="pg">P.128</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 18 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 18 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d2">重复 ×2</span><span class="srcs">习必背1 — · 习必背2 #10 <i class="t2">第二梯队</i> · 习必背3 #17</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span>着力推动实施<mark>扩大内需战略</mark>同深化<mark>供给侧结构性改革</mark>有机结合</li><li><span class="ci">②</span>着力发展<mark>实体经济</mark></li><li><span class="ci">③</span>着力加快<mark>科技自立自强</mark></li><li><span class="ci">④</span>着力推动<mark>产业链供应链</mark>优化升级</li></ol></div>
@@ -6453,7 +6463,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">19</span>
     <h3 class="q">教育、科技、人才各是什么地位（结论句）</h3>
     <span class="pg">P.135</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 19 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 19 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #18 · 习必背2 #11 <i class="t2">第二梯队</i> · 习必背3 #18</span></div>
   <div class="ans"><p class="para">全面建设社会主义现代化国家，<mark>教育是根本，科技是关键，人才是基础</mark>。</p></div>
@@ -6464,7 +6474,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">20</span>
     <h3 class="q">如何理解科技人才是“基础性、战略性支撑”</h3>
     <span class="pg">P.136</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 20 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 20 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #19 · 习必背2 #11 <i class="t2">第二梯队</i> · 习必背3 #19</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span>现代化强国，必定是<mark>教育强国、科技强国、人才强国</mark></li><li><span class="ci">②</span>坚持<mark>教育发展、科技创新、人才培养</mark>良性循环</li><li><span class="ci">③</span>坚持<mark>科教兴国战略、人才强国战略、创新驱动发展战略</mark>有效联动</li><li><span class="ci">④</span>坚持<mark>教育强国、科技强国、人才强国</mark>一体推进</li><li><span class="ci">⑤</span>坚持<mark>教育优先发展、科技自立自强、人才引领驱动</mark></li><li><span class="ci">⑥</span>落脚：为全面推进中国式现代化开辟<mark>新领域新赛道</mark>、塑造<mark>新动能新优势</mark></li></ol></div>
@@ -6478,7 +6488,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">21</span>
     <h3 class="q">如何坚定不移走中国特色社会主义政治发展道路</h3>
     <span class="pg">P.162</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 21 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 21 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #20 · 习必背2 #12 <i class="t2">第二梯队</i> · 习必背3 #20</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span>坚持<mark>党的领导、人民当家作主、依法治国</mark>有机统一</li><li><span class="ci">②</span>积极稳妥推进<mark>政治体制改革</mark></li><li><span class="ci">③</span>始终保持<mark>政治定力</mark></li></ol></div>
@@ -6489,7 +6499,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">22</span>
     <h3 class="q">什么是全过程人民民主（特点）</h3>
     <span class="pg">P.164</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 22 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 22 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #21 · 习必背2 #13 <i class="t1">第一梯队</i> · 习必背3 #21</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span><mark>全链条、全方位、全覆盖</mark>的民主</li><li><span class="ci">②</span><mark>最广泛、最真实、最管用</mark>的民主</li><li><span class="ci">③</span><mark>过程民主和成果民主</mark>的统一</li><li><span class="ci">④</span><mark>程序民主和实质民主</mark>的统一</li><li><span class="ci">⑤</span><mark>直接民主和间接民主</mark>的统一</li></ol></div>
@@ -6500,7 +6510,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">23</span>
     <h3 class="q">怎么健全人民当家作主的制度体系</h3>
     <span class="pg">P.170</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 23 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 23 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #22 · 习必背2 #14 <i class="t2">第二梯队</i> · 习必背3 #22</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span><mark>加强人民当家作主制度保障</mark>：<mark>人民代表大会制度</mark>是<mark>根本政治制度</mark>；<mark>中国共产党领导的多党合作和政治协商制度、民族区域自治制度、基层群众自治制度</mark>是<mark>基本政治制度</mark>；<mark>重要政治制度</mark>由根本政治制度、基本政治制度派生，体现在国家治理各领域各方面各环节</li><li><span class="ci">②</span><mark>全面发展协商民主</mark></li><li><span class="ci">③</span><mark>积极发展基层民主</mark></li></ol></div>
@@ -6511,7 +6521,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">24</span>
     <h3 class="q">中国特色社会主义法治道路的核心要义</h3>
     <span class="pg">P.185</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 24 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 24 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #23 · 习必背2 #15 <i class="t1">第一梯队</i> · 习必背3 #23</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span>坚持<mark>党的领导</mark></li><li><span class="ci">②</span>坚持<mark>中国特色社会主义制度</mark></li><li><span class="ci">③</span>贯彻<mark>中国特色社会主义法治理论</mark></li></ol></div>
@@ -6522,7 +6532,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">25</span>
     <h3 class="q">全面推进依法治国的总抓手是什么</h3>
     <span class="pg">P.189</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 25 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 25 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d2">重复 ×2</span><span class="srcs">习必背1 #24 · 习必背2 — · 习必背3 #24</span></div>
   <div class="ans"><p class="para"><mark>建设中国特色社会主义法治体系</mark>。</p></div>
@@ -6536,7 +6546,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">26</span>
     <h3 class="q">建设社会主义文化强国、推动文化繁荣兴盛的关键是什么（结论句）</h3>
     <span class="pg">P.202</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 26 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 26 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d2">重复 ×2</span><span class="srcs">习必背1 #25 · 习必背2 — · 习必背3 #25</span></div>
   <div class="ans"><p class="para">关键在于坚定<mark>中国特色社会主义文化自信</mark>。</p></div>
@@ -6547,7 +6557,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">27</span>
     <h3 class="q">如何坚持中国特色社会主义文化发展道路</h3>
     <span class="pg">P.204</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 27 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 27 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #26 · 习必背2 #16 <i class="t2">第二梯队</i> · 习必背3 #26</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span>这是推动社会主义文化繁荣兴盛的<mark>唯一正确道路</mark>；围绕<mark>举旗帜、聚民心、育新人、兴文化、展形象</mark>建设社会主义文化强国</li><li><span class="ci">②</span>发展<mark>面向现代化、面向世界、面向未来</mark>的，<mark>民族的科学的大众的</mark>社会主义文化</li><li><span class="ci">③</span>坚持<mark>“二为”方向、“双百”方针</mark></li><li><span class="ci">④</span><mark>激发全民族文化创新创造活力</mark>，增强实现中华民族伟大复兴的<mark>精神力量</mark></li></ol></div>
@@ -6558,7 +6568,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">28</span>
     <h3 class="q">意识形态领域必须坚持什么（结论句）</h3>
     <span class="pg">P.206</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 28 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 28 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d2">重复 ×2</span><span class="srcs">习必背1 #27 · 习必背2 — · 习必背3 #27</span></div>
   <div class="ans"><p class="para">必须坚持<mark>马克思主义在意识形态领域指导地位</mark>的<mark>根本制度</mark>。</p></div>
@@ -6569,7 +6579,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">29</span>
     <h3 class="q">如何传承发展中华优秀传统文化</h3>
     <span class="pg">P.217</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 29 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 29 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #28 · 习必背2 #17 <i class="t2">第二梯队</i> · 习必背3 #28</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span>新时代新的<mark>文化使命</mark>：继续推动<mark>文化繁荣</mark>、建设<mark>文化强国</mark>、建设<mark>中华民族现代文明</mark></li><li><span class="ci">②</span>坚守<mark>中华文化立场</mark></li><li><span class="ci">③</span>繁荣发展<mark>文化事业和文化产业</mark></li><li><span class="ci">④</span>不断提升<mark>国家文化软实力和中华文化影响力</mark></li></ol></div>
@@ -6583,7 +6593,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">30</span>
     <h3 class="q">怎么建设美丽中国</h3>
     <span class="pg">P.248</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 30 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 30 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #29 · 习必背2 #18 <i class="t2">第二梯队</i> · 习必背3 #29</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span>地位：是<mark>全面建设社会主义现代化国家的重要目标</mark>，也是满足人民<mark>优美生态环境需要</mark>的必然要求</li><li><span class="ci">②</span>从<mark>我国国情和生态文明建设实际出发</mark></li><li><span class="ci">③</span>加快<mark>绿色低碳循环发展</mark></li><li><span class="ci">④</span>坚持<mark>山水林田湖草沙一体化保护和系统治理</mark></li><li><span class="ci">⑤</span>建立健全<mark>生态文明制度体系</mark></li><li><span class="ci">⑥</span>推进<mark>生态环境治理体系和治理能力现代化</mark></li></ol></div>
@@ -6594,7 +6604,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">31</span>
     <h3 class="q">为什么要共谋全球生态文明建设之路</h3>
     <span class="pg">P.253</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 31 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 31 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #30 · 习必背2 #19 <i class="t2">第二梯队</i> · 习必背3 #30</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span><mark>绿色家园</mark>是人类的<mark>共同梦想</mark>、各国人民的<mark>共同期盼</mark>，需要<mark>同舟共济、共同努力</mark></li><li><span class="ci">②</span><mark>地球是全人类赖以生存的唯一家园</mark>，珍爱和呵护地球是人类的<mark>唯一选择</mark></li><li><span class="ci">③</span><mark>共建清洁美丽世界</mark>：以<mark>绿色转型</mark>为驱动，坚持<mark>多边主义</mark>，推动全球环境治理体系更加<mark>公平合理</mark></li><li><span class="ci">④</span>推动<mark>全球可持续发展</mark>：深度参与<mark>全球气候治理</mark>、推进<mark>全球生物多样性治理</mark>、共建绿色<mark>“一带一路”</mark>，承担大国责任、展现大国担当</li><li><span class="ci">⑤</span>中国是<mark>全球生态文明建设的重要参与者、贡献者、引领者</mark></li></ol></div>
@@ -6608,7 +6618,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">32</span>
     <h3 class="q">进入新时代，我国国家安全面临的严峻复杂形势表现在哪（危险和挑战）</h3>
     <span class="pg">P.261</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 32 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 32 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #31 · 习必背2 #20 <i class="t2">第二梯队</i> · 习必背3 #31</span></div>
   <div class="ans"><div class="sub">外部环境</div><ol class="pts"><li><span class="ci">①</span><mark>世界战略格局、全球治理体系、综合国力竞争</mark>进入<mark>深度变迁</mark>的历史进程</li><li><span class="ci">②</span><mark>气候变化、粮食安全、能源安全</mark>等全球性问题日趋尖锐复杂</li><li><span class="ci">③</span><mark>地区热点和局部冲突</mark>此起彼伏，国际局势变得更加复杂动荡</li><li><span class="ci">④</span><mark>和平与发展</mark>的时代主题面临严峻挑战</li></ol><div class="sub">内部环境</div><ol class="pts"><li><span class="ci">⑤</span><mark>重点领域关键环节改革</mark>任务仍然艰巨</li><li><span class="ci">⑥</span><mark>科技创新能力</mark>存在<mark>卡点瓶颈</mark></li><li><span class="ci">⑦</span><mark>粮食、能源、资源、金融和产业链供应链安全</mark>面临重大考验</li><li><span class="ci">⑧</span><mark>意识形态</mark>领域存在不少挑战，<mark>重点领域风险敞口</mark>加大</li></ol></div>
@@ -6619,7 +6629,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">33</span>
     <h3 class="q">统筹发展和安全的必要性和重要性（两者的关系）</h3>
     <span class="pg">P.266</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 33 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 33 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #32 · 习必背2 #21 <i class="t2">第二梯队</i> · 习必背3 #32</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span>统筹发展和安全，是党和国家的一项<mark>基础性工作</mark>，是党治国理政的一个<mark>重大原则</mark></li><li><span class="ci">②</span><mark>发展解决动力问题</mark>：具有<mark>基础性、根本性</mark>，是解决安全问题的<mark>总钥匙</mark>，<mark>发展就是最大的安全</mark></li><li><span class="ci">③</span><mark>安全解决保障问题</mark>：是发展的<mark>条件和保障</mark>；没有国家安全，发展只能是<mark>“镜花水月”</mark></li><li><span class="ci">④</span>发展和安全是<mark>一体之两翼、驱动之双轮</mark>，必须<mark>同步推进</mark>、坚持<mark>并重</mark>，<mark>一起谋划、一起部署</mark></li><li><span class="ci">⑤</span><mark>以发展促安全、以安全保发展</mark>，建久安之势、成长治之业</li></ol></div>
@@ -6633,7 +6643,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">34</span>
     <h3 class="q">党在新时代的强军目标</h3>
     <span class="pg">P.282</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 34 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 34 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #33 · 习必背2 #22 <i class="t2">第二梯队</i> · 习必背3 #33</span></div>
   <div class="ans"><p class="para">建设一支<mark>听党指挥、能打胜仗、作风优良</mark>的人民军队，把人民军队建设成为<mark>世界一流军队</mark>。</p></div>
@@ -6644,7 +6654,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">35</span>
     <h3 class="q">强军目标的科学内涵</h3>
     <span class="pg">P.282</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 35 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 35 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d2">重复 ×2</span><span class="srcs">习必背1 — · 习必背2 #22 <i class="t2">第二梯队</i> · 习必背3 #34</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span><mark>听党指挥是灵魂</mark>——决定军队建设的<mark>正确方向</mark></li><li><span class="ci">②</span><mark>能打胜仗是核心</mark>——反映军队的<mark>根本职能</mark>和军队建设的<mark>根本指向</mark></li><li><span class="ci">③</span><mark>作风优良是保证</mark>——关系军队的<mark>性质、宗旨、本色</mark></li></ol></div>
@@ -6655,7 +6665,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">36</span>
     <h3 class="q">人民军队不断从胜利走向胜利的根本保证是什么</h3>
     <span class="pg">P.282</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 36 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 36 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d2">重复 ×2</span><span class="srcs">习必背1 #34 · 习必背2 — · 习必背3 #35</span></div>
   <div class="ans"><p class="para">最根本的就是靠<mark>党的坚强领导</mark>。</p></div>
@@ -6666,7 +6676,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">37</span>
     <h3 class="q">怎样理解“一国两制”的科学内涵</h3>
     <span class="pg">P.298</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 37 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 37 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #35 · 习必背2 #23 <i class="t1">第一梯队</i> · 习必背3 #36</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span><mark>根本宗旨</mark>：维护<mark>国家主权、安全、发展利益</mark>，保持<mark>香港、澳门长期繁荣稳定</mark></li><li><span class="ci">②</span>贯彻方针<mark>两点</mark>：<mark>坚定不移</mark>（确保不会变、不动摇）；<mark>全面准确</mark>（确保不走样、不变形）</li><li><span class="ci">③</span><mark>“一国”是实行“两制”的前提和基础</mark>，“两制”<mark>从属和派生</mark>于“一国”、统一于“一国”之内；国家主体实行<mark>社会主义制度</mark>，港澳保持原有<mark>资本主义制度长期不变</mark>、享有<mark>高度自治权</mark></li><li><span class="ci">④</span>维护国家主权、安全、发展利益是<mark>最高原则</mark></li><li><span class="ci">⑤</span>坚持<mark>中央全面管治权</mark>和保障<mark>特别行政区高度自治权</mark>相统一</li><li><span class="ci">⑥</span>坚定落实<mark>“爱国者治港”“爱国者治澳”</mark></li><li><span class="ci">⑦</span>坚持<mark>依法治港治澳</mark></li></ol></div>
@@ -6677,7 +6687,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">38</span>
     <h3 class="q">怎么全面推进中国特色大国外交</h3>
     <span class="pg">P.321</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 38 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 38 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #36 · 习必背2 #24 <i class="t2">第二梯队</i> · 习必背3 #37</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span>坚定奉行<mark>独立自主的和平外交政策</mark>，坚持走<mark>和平发展道路</mark>，走出一条中国特色大国外交新路</li><li><span class="ci">②</span>推动构建<mark>新型国际关系</mark></li><li><span class="ci">③</span>坚决维护<mark>国家主权、安全、发展利益</mark></li><li><span class="ci">④</span>坚持<mark>外交为民</mark></li></ol></div>
@@ -6688,7 +6698,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">39</span>
     <h3 class="q">怎么全面推动构建人类命运共同体</h3>
     <span class="pg">P.328</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 39 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 39 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #37 · 习必背2 #25 <i class="t2">第二梯队</i> · 习必背3 #38</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span>定位：是回答<mark>时代之问</mark>的<mark>中国方案</mark>、建设更加繁荣美好世界的<mark>人间正道</mark>，也是新时代对外工作的<mark>总目标</mark></li><li><span class="ci">②</span>站在人类历史发展高度，把握<mark>丰富内涵、价值理念</mark></li><li><span class="ci">③</span>积极参与<mark>全球治理体系改革和建设</mark></li><li><span class="ci">④</span>以<mark>高质量共建“一带一路”</mark>等为平台促进世界共同繁荣和发展</li></ol></div>
@@ -6702,7 +6712,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">40</span>
     <h3 class="q">党如何永葆先进性和纯洁性、永葆青春活力、实现长期执政</h3>
     <span class="pg">P.340</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 40 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 40 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d2">重复 ×2</span><span class="srcs">习必背1 #38 · 习必背2 — · 习必背3 #39</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span>党要始终成为<mark>时代先锋、民族脊梁</mark>，自身必须<mark>始终过硬</mark></li><li><span class="ci">②</span>始终做到<mark>不忘初心、牢记使命</mark></li><li><span class="ci">③</span>切实解决<mark>自身存在的突出问题</mark></li><li><span class="ci">④</span>切实<mark>改进作风、密切联系群众</mark></li></ol></div>
@@ -6713,7 +6723,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">41</span>
     <h3 class="q">为什么说党的自我革命是跳出历史周期率的第二个答案</h3>
     <span class="pg">P.356</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 41 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 41 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #39 · 习必背2 #26 <i class="t1">第一梯队</i> · 习必背3 #40</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span><mark>勇于自我革命</mark>是党<mark>区别于其他政党的显著标志</mark>，是党<mark>最大的优势、最鲜明的品格</mark></li><li><span class="ci">②</span>同一切影响党的<mark>先进性</mark>、弱化党的<mark>纯洁性</mark>的问题作坚决斗争，实现<mark>自我净化、自我完善、自我革新、自我提高</mark></li><li><span class="ci">③</span>时刻保持解决<mark>大党独有难题</mark>的清醒和坚定</li></ol></div>
@@ -6724,7 +6734,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="no">42</span>
     <h3 class="q">如何理解以伟大自我革命引领伟大社会革命</h3>
     <span class="pg">P.360</span>
-    <button class="chk" type="button" aria-pressed="false" aria-label="标记第 42 题已背" title="背住了？点一下标记">✓</button>
+    <button class="ans-toggle" type="button" aria-label="显示或隐藏本题答案" title="显示或隐藏本题答案">隐藏答案</button><button class="chk" type="button" aria-pressed="false" aria-label="标记第 42 题已背" title="背住了？点一下标记">✓</button>
   </div>
   <div class="dup-bar"><span class="dup-badge d3">重复 ×3 · 重点</span><span class="srcs">习必背1 #40 · 习必背2 #27 <i class="t1">第一梯队</i> · 习必背3 #41</span></div>
   <div class="ans"><ol class="pts"><li><span class="ci">①</span>党的不懈奋斗史，就是<mark>伟大自我革命和伟大社会革命相互促进</mark>的历史</li><li><span class="ci">②</span>创造了<mark>四个伟大成就</mark>：<mark>新民主主义革命</mark>、<mark>社会主义革命和建设</mark>、<mark>改革开放和社会主义现代化建设</mark>、<mark>新时代中国特色社会主义</mark></li><li><span class="ci">③</span>确保党成为<mark>始终走在时代前列、人民衷心拥护、勇于自我革命、经得起各种风浪考验、朝气蓬勃</mark>的马克思主义执政党</li><li><span class="ci">④</span><mark>伟大社会革命锻造和成就伟大的党，伟大自我革命保障和推动伟大的事业</mark></li></ol></div>
@@ -7099,7 +7109,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     });
   }
   document.addEventListener('click',function(e){
-    var b=e.target.closest('.ans-btn');
+    var b=e.target.closest('#doc-cn-inter .ans-btn');
     if(b){
       var card=b.closest('.card');
       var h=card.classList.toggle('hide');
@@ -7629,6 +7639,9 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     applyFilter();
   }
   window.__zlhDataCtl={setAllHidden:function(v){setAllHidden(!!v);},isAllHidden:function(){return allHidden;},resetFilter:resetFilter};
+  cards.forEach(function(c){
+    var b=c.querySelector('.ans-btn'); if(b) b.textContent=c.classList.contains('hide')?'显示答案':'隐藏答案';
+  });
   search.oninput=applyFilter;
   applyFilter();
 })();
@@ -7709,9 +7722,31 @@ for a in soup.find_all(&quot;a&quot;, href=True):
       syncDup();
     });
   });
+  function syncCardBtn(c){
+    var t = c.querySelector('.ans-toggle');
+    if (t) t.textContent = c.classList.contains('card-hide') ? '显示答案' : '隐藏答案';
+  }
+  function syncGlobalFromCards(){
+    var all = cards.length > 0 && cards.every(function(c){ return c.classList.contains('card-hide'); });
+    hideAns = all;
+    root.classList.toggle('hide-ans', all);
+  }
+  cards.forEach(function(c){
+    var t = c.querySelector('.ans-toggle');
+    if (!t) return;
+    t.addEventListener('click', function(){
+      c.classList.toggle('card-hide');
+      syncCardBtn(c);
+      syncGlobalFromCards();
+    });
+  });
   function setAllHidden(v){
     hideAns = !!v;
     root.classList.toggle('hide-ans', hideAns);
+    cards.forEach(function(c){
+      c.classList.toggle('card-hide', hideAns);
+      syncCardBtn(c);
+    });
     if (hideAns && root.classList.contains('quiz')) {
       root.classList.remove('quiz');
       if (qb) { qb.classList.remove('on'); qb.textContent = '挖空自测'; }
@@ -7746,7 +7781,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     </div>
     <div class="guide-step"><span class="guide-num">1</span><div class="guide-txt"><b>选科目</b>：打开就是平台主页，点科目卡片进入（共 4 个科目：管理运筹学、计算机网络·互动背诵版、数据采集与处理、习近平新时代中国特色社会主义思想概论）；电脑端点左侧「平台主页」随时回来，手机端点左上角 ☰ 打开抽屉。系统会记住你上次看的科目与滚动位置，主页会显示「继续上次」。</div></div>
     <div class="guide-step"><span class="guide-num">2</span><div class="guide-txt"><b>找内容</b>：页眉「全局搜题」固定在最上方，输入关键词或题号（如 最小生成树 / TCP / C09 / D08）：当前资料即时筛选；输满 2 个字会列出<b>全平台命中</b>，点结果直接跳到对应资料并定位高亮。手机端搜索框同样固定在页眉，不用回到页面顶部；左侧下方是当前资料的章节目录；电脑端按 / 可直接聚焦搜索框。</div></div>
-    <div class="guide-step"><span class="guide-num">3</span><div class="guide-txt"><b>背与自测</b>：页眉第二行固定显示当前科目的功能按钮——四个科目都有「展开全部答案 / 收起全部答案」统一显示或隐藏答案；「自测模式」一键隐藏或显示全部答案（运筹学 / 计网互动版 / 数据采集可用）；运筹学可勾「已背会」并「只看未背会」；计网互动背诵版可切「精简版 / 全面版」、开关重点高亮；数据采集显示当前筛选题数、可点代码块「复制代码」；习近平新时代中国特色社会主义思想概论可「挖空自测」（与收起答案互斥）「只看三份重复」，收起后答案区 / 口诀 / 易错一起隐藏；手机端按钮多时可左右滑动这一行。</div></div>
+    <div class="guide-step"><span class="guide-num">3</span><div class="guide-txt"><b>背与自测</b>：页眉第二行固定显示当前科目的功能按钮——四个科目都有「展开全部答案 / 收起全部答案」统一显示或隐藏答案；「自测模式」一键隐藏或显示全部答案（运筹学 / 计网互动版 / 数据采集可用）；运筹学可勾「已背会」并「只看未背会」；计网互动背诵版可切「精简版 / 全面版」、开关重点高亮；数据采集显示当前筛选题数、可点代码块「复制代码」；习近平新时代中国特色社会主义思想概论每题右上可单独点「隐藏答案 / 显示答案」，也可用页眉统一展开 / 收起，「挖空自测」（与收起答案互斥）「只看三份重复」，收起后答案区 / 口诀 / 易错一起隐藏；手机端按钮多时可左右滑动这一行。</div></div>
     <div class="guide-step"><span class="guide-num">4</span><div class="guide-txt"><b>调显示</b>：页眉 A− / 100% / A+ 调字号（长按可连续微调，点 100% 恢复默认），手机端也固定在页眉；点「切换深浅色」换主题，手机端在右上角「复习工具」里；四个科目都有「打印」（先展开全部答案、清空筛选再打印，运筹学为「打印（展开全部答案）」）。</div></div>
     <div class="guide-step"><span class="guide-num">5</span><div class="guide-txt"><b>进度与直达</b>：左侧栏底部显示背诵进度；主题、字号、已背会记录、上次资料与滚动位置都存在本机浏览器，下次打开仍在。地址栏 #doc=…&amp;sec=… 可直达某份资料的某一题/章节。</div></div>
     <div class="guide-pc">💻 <b>电脑端与手机端显示不一样</b>：电脑端排版更舒展（左侧固定目录 + 正文同宽对齐、表格列更宽、可看大图），<b>建议用电脑端浏览器查看</b>；手机端是窄屏精简版，目录收在左上角 ☰，搜索框与字号固定在顶部页眉，主题 / 使用步骤收在右上角工具按钮里。</div>
