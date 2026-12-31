@@ -734,6 +734,9 @@ html[data-theme="dark"] .doc-xjj .mn .tag{color:#161b22}
 .doc-xjj.quiz .mn .mt{filter:blur(4.5px);cursor:pointer;user-select:none;transition:filter .15s}
 .doc-xjj.quiz .mn.reveal .mt{filter:none}
 .doc-xjj.quiz .mn .tag{opacity:.35}
+/* 一键收起/展开全部答案（答案区 + 口诀 + 易错） */
+.doc-xjj.hide-ans .ans,.doc-xjj.hide-ans .mn,.doc-xjj.hide-ans .tip{display:none}
+.doc-xjj.hide-ans .card::after{content:"答案已隐藏 · 点页眉「展开全部答案」查看";display:block;margin-top:6px;font-size:calc(12 * var(--px));color:var(--muted);font-style:italic;line-height:1.6}
 @media (max-width:860px){
   .doc-xjj .cover{padding:14px 0 2px}
   .doc-xjj h1{font-size:calc(24 * var(--px))}
@@ -757,6 +760,11 @@ html[data-theme="dark"] .doc-xjj .mn .tag{color:#161b22}
   .doc-xjj.quiz .ans mark,.doc-xjj.quiz .tbl mark{color:var(--hl-ink) !important;background:linear-gradient(180deg,transparent 54%,var(--hl) 54%) !important;box-shadow:none !important}
   .doc-xjj.quiz .mn .mt{filter:none !important}
   .doc-xjj.quiz .tip{display:flex !important}
+  .doc-xjj.hide-ans .ans{display:block !important}
+  .doc-xjj.hide-ans .mn,.doc-xjj.hide-ans .tip{display:flex !important}
+  .doc-xjj.hide-ans .card::after{content:none !important}
+  .doc-cn-inter .card.hide .answer,.doc-data-py .card.hide .answer{display:block !important}
+  .doc-cn-inter .card.hide .ans-tip,.doc-data-py .card.hide .ans-tip{display:none !important}
 }
 
 /* ── 全平台搜索结果（阶段4）── */
@@ -980,18 +988,29 @@ html[data-theme="dark"] .home-card:hover{box-shadow:0 8px 22px rgba(0,0,0,.38)}
       <button class="btn" id="btnPrint" type="button">打印（展开全部答案）</button>
     </div>
     <div class="tb-doc" data-for="cn-inter" hidden>
+      <button class="btn primary" id="btnCnOpenAll" type="button" title="显示本科目全部答案">展开全部答案</button>
+      <button class="btn" id="btnCnCloseAll" type="button" title="隐藏本科目全部答案">收起全部答案</button>
       <span class="segment" role="group" aria-label="版本切换">
         <button type="button" class="seg-btn on" data-mode="lite">精简版</button>
         <button type="button" class="seg-btn" data-mode="full">全面版</button>
       </span>
       <button type="button" class="btn on" id="hlToggle" title="开关重点高亮">重点高亮：开</button>
+      <button class="btn" id="btnCnReset" type="button" title="清空搜索并显示全部章节">重置筛选</button>
+      <button class="btn" id="btnCnPrint" type="button" title="先展开全部答案、清空筛选，再打印">打印</button>
     </div>
     <div class="tb-doc" data-for="data-py" hidden>
+      <button class="btn primary" id="btnDataOpenAll" type="button" title="显示本科目全部答案">展开全部答案</button>
+      <button class="btn" id="btnDataCloseAll" type="button" title="隐藏本科目全部答案">收起全部答案</button>
+      <button class="btn" id="btnDataReset" type="button" title="清空搜索并显示全部章节">重置筛选</button>
+      <button class="btn" id="btnDataPrint" type="button" title="先展开全部答案、清空筛选，再打印">打印</button>
       <span class="status" id="status-py">显示 106 / 106 题</span>
     </div>
     <div class="tb-doc" data-for="xjj" hidden>
+      <button class="btn primary" id="btnXjjOpenAll" type="button" title="显示全部答案">展开全部答案</button>
+      <button class="btn" id="btnXjjCloseAll" type="button" title="隐藏全部答案（答案区、口诀、易错一起藏起来）">收起全部答案</button>
       <button class="btn" id="dupBtn" type="button">只看三份重复</button>
       <button class="btn" id="quizBtn" type="button">挖空自测</button>
+      <button class="btn" id="btnXjjPrint" type="button" title="先展开全部答案再打印">打印</button>
     </div>
   </div>
   <div class="search-pop" id="searchPop" hidden></div>
@@ -5566,7 +5585,7 @@ s.t.　x₁ + x₆ ≥ 60　（班次1在岗：第6班上班者与第1班上班�
   <p class="sub">期末复习材料 · 答案版 ｜ 第一章至第九章 ｜ 单选 / 多选 / 简答 / 编程题（共 106 题）</p>
 </header>
 <input id="search-py" type="search" hidden aria-hidden="true" tabindex="-1">
-<div class="navrow" id="chNav"><button type="button" class="nav-btn" data-ch="ch1">第一章 概述1</button><button type="button" class="nav-btn" data-ch="ch2">第二章 Python基础3</button><button type="button" class="nav-btn" data-ch="ch3">第三章 numpy与pandas基础6</button><button type="button" class="nav-btn" data-ch="ch4">第四章 数据可视化9</button><button type="button" class="nav-btn" data-ch="ch5">第五章 文件读写与操作11</button><button type="button" class="nav-btn" data-ch="ch6">第六章 统计与概率基础14</button><button type="button" class="nav-btn" data-ch="ch7">第七章 数据清洗与预处理16</button><button type="button" class="nav-btn" data-ch="ch8">第八章 网络数据采集20</button><button type="button" class="nav-btn" data-ch="ch9">第九章 关系型数据库连接与访问23</button><button type="button" class="nav-btn" data-ch="ch10">第一章 概述</button><button type="button" class="nav-btn" data-ch="ch11">第二章 Python基础</button><button type="button" class="nav-btn" data-ch="ch12">第三章 numpy与pandas基础</button><button type="button" class="nav-btn" data-ch="ch13">第四章 数据可视化</button><button type="button" class="nav-btn" data-ch="ch14">第五章 文件读写与操作</button><button type="button" class="nav-btn" data-ch="ch15">第六章 统计与概率基础</button><button type="button" class="nav-btn" data-ch="ch16">第七章 数据清洗与预处理</button><button type="button" class="nav-btn" data-ch="ch17">第八章 网络数据采集</button><button type="button" class="nav-btn" data-ch="ch18">第九章 关系型数据库连接与访问</button></div>
+<div class="navrow" id="chNav"><button type="button" class="nav-btn" data-ch="ch10">第一章 概述</button><button type="button" class="nav-btn" data-ch="ch11">第二章 Python基础</button><button type="button" class="nav-btn" data-ch="ch12">第三章 numpy与pandas基础</button><button type="button" class="nav-btn" data-ch="ch13">第四章 数据可视化</button><button type="button" class="nav-btn" data-ch="ch14">第五章 文件读写与操作</button><button type="button" class="nav-btn" data-ch="ch15">第六章 统计与概率基础</button><button type="button" class="nav-btn" data-ch="ch16">第七章 数据清洗与预处理</button><button type="button" class="nav-btn" data-ch="ch17">第八章 网络数据采集</button><button type="button" class="nav-btn" data-ch="ch18">第九章 关系型数据库连接与访问</button></div>
 <div class="quickrow" id="quickNav"><span class="chip-lb">快跳：</span><button type="button" class="chip" data-goto="q1">10-1</button><button type="button" class="chip" data-goto="q2">10-2</button><button type="button" class="chip" data-goto="q3">10-3</button><button type="button" class="chip" data-goto="q4">10-4</button><button type="button" class="chip" data-goto="q5">10-5</button><button type="button" class="chip" data-goto="q6">10-6</button><button type="button" class="chip" data-goto="q7">10-1</button><button type="button" class="chip" data-goto="q8">10-2</button><button type="button" class="chip" data-goto="q9">10-3</button><button type="button" class="chip" data-goto="q10">11-1</button><button type="button" class="chip" data-goto="q11">11-2</button><button type="button" class="chip" data-goto="q12">11-3</button><button type="button" class="chip" data-goto="q13">11-4</button><button type="button" class="chip" data-goto="q14">11-5</button><button type="button" class="chip" data-goto="q15">11-6</button><button type="button" class="chip" data-goto="q16">11-1</button><button type="button" class="chip" data-goto="q17">11-2</button><button type="button" class="chip" data-goto="q18">11-3</button><button type="button" class="chip" data-goto="q19">11-4</button><button type="button" class="chip" data-goto="q20">11-1</button><button type="button" class="chip" data-goto="q21">12-1</button><button type="button" class="chip" data-goto="q22">12-2</button><button type="button" class="chip" data-goto="q23">12-3</button><button type="button" class="chip" data-goto="q24">12-4</button><button type="button" class="chip" data-goto="q25">12-5</button><button type="button" class="chip" data-goto="q26">12-6</button><button type="button" class="chip" data-goto="q27">12-6</button><button type="button" class="chip" data-goto="q28">12-1</button><button type="button" class="chip" data-goto="q29">12-2</button><button type="button" class="chip" data-goto="q30">12-3</button><button type="button" class="chip" data-goto="q31">12-4</button><button type="button" class="chip" data-goto="q32">12-5</button><button type="button" class="chip" data-goto="q33">12-6</button><button type="button" class="chip" data-goto="q34">12-1</button><button type="button" class="chip" data-goto="q35">12-1</button><button type="button" class="chip" data-goto="q36">12-2</button><button type="button" class="chip" data-goto="q37">13-1</button><button type="button" class="chip" data-goto="q38">13-2</button><button type="button" class="chip" data-goto="q39">13-3</button><button type="button" class="chip" data-goto="q40">13-4</button><button type="button" class="chip" data-goto="q41">13-5</button><button type="button" class="chip" data-goto="q42">13-7</button><button type="button" class="chip" data-goto="q43">13-1</button><button type="button" class="chip" data-goto="q44">13-2</button><button type="button" class="chip" data-goto="q45">13-3</button><button type="button" class="chip" data-goto="q46">13-4</button><button type="button" class="chip" data-goto="q47">13-1</button><button type="button" class="chip" data-goto="q48">13-2</button><button type="button" class="chip" data-goto="q49">14-1</button><button type="button" class="chip" data-goto="q50">14-2</button><button type="button" class="chip" data-goto="q51">14-3</button><button type="button" class="chip" data-goto="q52">14-1</button><button type="button" class="chip" data-goto="q53">14-2</button><button type="button" class="chip" data-goto="q54">14-1</button><button type="button" class="chip" data-goto="q55">15-1</button><button type="button" class="chip" data-goto="q56">15-2</button><button type="button" class="chip" data-goto="q57">15-3</button><button type="button" class="chip" data-goto="q58">15-4</button><button type="button" class="chip" data-goto="q59">15-5</button><button type="button" class="chip" data-goto="q60">15-6</button><button type="button" class="chip" data-goto="q61">15-1</button><button type="button" class="chip" data-goto="q62">15-2</button><button type="button" class="chip" data-goto="q63">15-3</button><button type="button" class="chip" data-goto="q64">15-4</button><button type="button" class="chip" data-goto="q65">16-1</button><button type="button" class="chip" data-goto="q66">16-2</button><button type="button" class="chip" data-goto="q67">16-3</button><button type="button" class="chip" data-goto="q68">16-4</button><button type="button" class="chip" data-goto="q69">16-5</button><button type="button" class="chip" data-goto="q70">16-6</button><button type="button" class="chip" data-goto="q71">16-7</button><button type="button" class="chip" data-goto="q72">16-8</button><button type="button" class="chip" data-goto="q73">16-9</button><button type="button" class="chip" data-goto="q74">16-1</button><button type="button" class="chip" data-goto="q75">16-2</button><button type="button" class="chip" data-goto="q76">16-3</button><button type="button" class="chip" data-goto="q77">16-4</button><button type="button" class="chip" data-goto="q78">16-5</button><button type="button" class="chip" data-goto="q79">16-1</button><button type="button" class="chip" data-goto="q80">16-2</button><button type="button" class="chip" data-goto="q81">16-1</button><button type="button" class="chip" data-goto="q82">16-2</button><button type="button" class="chip" data-goto="q83">17-1</button><button type="button" class="chip" data-goto="q84">17-2</button><button type="button" class="chip" data-goto="q85">17-3</button><button type="button" class="chip" data-goto="q86">17-4</button><button type="button" class="chip" data-goto="q87">17-5</button><button type="button" class="chip" data-goto="q88">17-6</button><button type="button" class="chip" data-goto="q89">17-7</button><button type="button" class="chip" data-goto="q90">17-8</button><button type="button" class="chip" data-goto="q91">17-1</button><button type="button" class="chip" data-goto="q92">17-2</button><button type="button" class="chip" data-goto="q93">17-3</button><button type="button" class="chip" data-goto="q94">17-4</button><button type="button" class="chip" data-goto="q95">17-1</button><button type="button" class="chip" data-goto="q96">17-2</button><button type="button" class="chip" data-goto="q97">17-1</button><button type="button" class="chip" data-goto="q98">17-2</button><button type="button" class="chip" data-goto="q99">18-1</button><button type="button" class="chip" data-goto="q100">18-2</button><button type="button" class="chip" data-goto="q101">18-3</button><button type="button" class="chip" data-goto="q102">18-4</button><button type="button" class="chip" data-goto="q103">18-5</button><button type="button" class="chip" data-goto="q104">18-1</button><button type="button" class="chip" data-goto="q105">18-2</button><button type="button" class="chip" data-goto="q106">18-3</button></div>
 <main>
 <section class="sec" id="ch1" data-ch="ch1">
@@ -7031,6 +7050,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     modeBtns.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-mode')===mode)});
     buildNav();
     applyFilter();
+    if(allHidden) setAllHidden(true);
     if(chipId){
       var el=document.getElementById('card-'+mode+'-'+chipId);
       if(el){cat='全部';markCat();applyFilter();setTimeout(function(){el.scrollIntoView({block:'start'})},30)}
@@ -7072,7 +7092,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
   }
   function setAllHidden(v){
     allHidden=v;
-    activeCards().forEach(function(c){
+    root.querySelectorAll('.card').forEach(function(c){
       c.classList.toggle('hide',v);
       var b=c.querySelector('.ans-btn');
       if(b) b.textContent=v?'显示答案':'隐藏答案';
@@ -7089,7 +7109,12 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     var seg=e.target.closest('.seg-btn');
     if(seg){setMode(seg.getAttribute('data-mode'))}
   });
-  window.__zlhCnCtl={setAllHidden:function(v){setAllHidden(!!v);},isAllHidden:function(){return allHidden;}};
+  function resetFilter(){
+    query=''; cat='全部';
+    var g=document.getElementById('globalSearch'); if(g) g.value='';
+    markCat(); applyFilter();
+  }
+  window.__zlhCnCtl={setAllHidden:function(v){setAllHidden(!!v);},isAllHidden:function(){return allHidden;},resetFilter:resetFilter};
   hlBtn.onclick=function(){
     hlOn=!hlOn;body.classList.toggle('hl-on',hlOn);
     hlBtn.textContent=hlOn?'重点高亮：开':'重点高亮：关';
@@ -7174,6 +7199,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
       if(on) anyDocAct = true;
     });
     toolbarDoc.hidden = !anyDocAct;
+    try { toolbarDoc.scrollLeft = 0; } catch(e){}
     var pOr = document.getElementById('progress-or');
     if(pOr) pOr.hidden = (id !== 'or');
     var act = document.querySelector('.doc-item[data-doc="' + id + '"]');
@@ -7204,11 +7230,15 @@ for a in soup.find_all(&quot;a&quot;, href=True):
       var sp = document.getElementById('search-py');
       if(sp){ sp.value = ''; sp.dispatchEvent(new Event('input')); }
     } else if(id === 'xjj'){
-      var dx = document.getElementById('doc-xjj');
-      dx.classList.remove('only-dup3','quiz');
-      var qb = document.getElementById('quizBtn');
-      if(qb){ qb.classList.remove('on'); qb.textContent = '挖空自测'; }
-      dx.querySelectorAll('.card,.group').forEach(function(el){ el.style.display = ''; });
+      if(window.__zlhXjjCtl && window.__zlhXjjCtl.resetAll){
+        window.__zlhXjjCtl.resetAll();
+      } else {
+        var dx = document.getElementById('doc-xjj');
+        dx.classList.remove('only-dup3','quiz','hide-ans');
+        var qb = document.getElementById('quizBtn');
+        if(qb){ qb.classList.remove('on'); qb.textContent = '挖空自测'; }
+        dx.querySelectorAll('.card,.group').forEach(function(el){ el.style.display = ''; });
+      }
     }
     if(id !== 'home'){ try { localStorage.setItem(LASTKEY, id); } catch(e){} }
     if(!opts.noHash) setHash(id, null);
@@ -7278,6 +7308,51 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     if(b) b.addEventListener('click', function(){ if(body.classList.contains('self-test')) resetSelfTest(); });
   });
   window.addEventListener('beforeprint', function(){ if(body.classList.contains('self-test')) resetSelfTest(); });
+  /* ── 第13轮：三科页眉统一「展开 / 收起全部答案」「重置筛选」「打印」 ── */
+  function showAllAnswersNow(){
+    if(body.classList.contains('self-test')) resetSelfTest();
+    else setDocAllHidden(cur, false);
+    if(cur === 'xjj' && window.__zlhXjjCtl) window.__zlhXjjCtl.setAllHidden(false);
+  }
+  function hideAllAnswersNow(){
+    if(cur === 'xjj'){
+      if(window.__zlhXjjCtl) window.__zlhXjjCtl.setAllHidden(true);
+      return;
+    }
+    setDocAllHidden(cur, true);
+  }
+  function onBtnTap(id, fn){ var b = document.getElementById(id); if(b) b.addEventListener('click', fn); }
+  onBtnTap('btnCnOpenAll', showAllAnswersNow);
+  onBtnTap('btnDataOpenAll', showAllAnswersNow);
+  onBtnTap('btnXjjOpenAll', showAllAnswersNow);
+  onBtnTap('btnCnCloseAll', hideAllAnswersNow);
+  onBtnTap('btnDataCloseAll', hideAllAnswersNow);
+  onBtnTap('btnXjjCloseAll', hideAllAnswersNow);
+  onBtnTap('btnCnReset', function(){
+    if(window.__zlhCnCtl && window.__zlhCnCtl.resetFilter) window.__zlhCnCtl.resetFilter();
+    gs.value = '';
+  });
+  onBtnTap('btnDataReset', function(){
+    if(window.__zlhDataCtl && window.__zlhDataCtl.resetFilter) window.__zlhDataCtl.resetFilter();
+    gs.value = '';
+  });
+  onBtnTap('btnCnPrint', function(){
+    if(window.__zlhCnCtl && window.__zlhCnCtl.resetFilter) window.__zlhCnCtl.resetFilter();
+    gs.value = '';
+    showAllAnswersNow();
+    setTimeout(function(){ window.print(); }, 120);
+  });
+  onBtnTap('btnDataPrint', function(){
+    if(window.__zlhDataCtl && window.__zlhDataCtl.resetFilter) window.__zlhDataCtl.resetFilter();
+    gs.value = '';
+    showAllAnswersNow();
+    setTimeout(function(){ window.print(); }, 120);
+  });
+  onBtnTap('btnXjjPrint', function(){
+    if(window.__zlhXjjCtl) window.__zlhXjjCtl.setAllHidden(false);
+    if(body.classList.contains('self-test')) resetSelfTest();
+    setTimeout(function(){ window.print(); }, 120);
+  });
   var fab = document.getElementById('btnToTop');
   if(fab){
     fab.addEventListener('click', function(){ window.scrollTo({top: 0, behavior: 'smooth'}); });
@@ -7548,7 +7623,12 @@ for a in soup.find_all(&quot;a&quot;, href=True):
       }
     }
   });
-  window.__zlhDataCtl={setAllHidden:function(v){setAllHidden(!!v);},isAllHidden:function(){return allHidden;}};
+  function resetFilter(){
+    ch='全部'; search.value='';
+    chBtns.forEach(function(x){x.classList.remove('on')});
+    applyFilter();
+  }
+  window.__zlhDataCtl={setAllHidden:function(v){setAllHidden(!!v);},isAllHidden:function(){return allHidden;},resetFilter:resetFilter};
   search.oninput=applyFilter;
   applyFilter();
 })();
@@ -7557,6 +7637,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
 (function(){
   var KEY = 'xjj-jianbei-done-v1';
   var root = document.getElementById('doc-xjj');
+  var hideAns = false;
   var cards = Array.prototype.slice.call(root.querySelectorAll('.card'));
   var done = new Set();
   try { JSON.parse(localStorage.getItem(KEY) || '[]').forEach(function(x){ done.add(String(x)); }); } catch(e){}
@@ -7588,6 +7669,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
   if (qb) {
     qb.addEventListener('click', function(){
       var on = root.classList.toggle('quiz');
+      if (on) setAllHidden(false);
       qb.classList.toggle('on', on);
       qb.textContent = on ? '退出自测' : '挖空自测';
       if (!on) {
@@ -7627,6 +7709,26 @@ for a in soup.find_all(&quot;a&quot;, href=True):
       syncDup();
     });
   });
+  function setAllHidden(v){
+    hideAns = !!v;
+    root.classList.toggle('hide-ans', hideAns);
+    if (hideAns && root.classList.contains('quiz')) {
+      root.classList.remove('quiz');
+      if (qb) { qb.classList.remove('on'); qb.textContent = '挖空自测'; }
+      root.querySelectorAll('mark.on').forEach(function(m){ m.classList.remove('on'); });
+      root.querySelectorAll('.mn.reveal').forEach(function(m){ m.classList.remove('reveal'); });
+    }
+  }
+  function resetAll(){
+    setAllHidden(false);
+    root.classList.remove('only-dup3','quiz');
+    if (qb) { qb.classList.remove('on'); qb.textContent = '挖空自测'; }
+    root.querySelectorAll('mark.on').forEach(function(m){ m.classList.remove('on'); });
+    root.querySelectorAll('.mn.reveal').forEach(function(m){ m.classList.remove('reveal'); });
+    root.querySelectorAll('.card,.group').forEach(function(el){ el.style.display = ''; });
+    syncDup();
+  }
+  window.__zlhXjjCtl = { setAllHidden: function(v){ setAllHidden(!!v); }, isAllHidden: function(){ return hideAns; }, resetAll: resetAll };
   window.addEventListener('beforeprint', function(){
     root.classList.remove('only-dup3');
     root.querySelectorAll('.group').forEach(function(g){ g.style.display = ''; });
@@ -7644,8 +7746,8 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     </div>
     <div class="guide-step"><span class="guide-num">1</span><div class="guide-txt"><b>选科目</b>：打开就是平台主页，点科目卡片进入（共 4 个科目：管理运筹学、计算机网络·互动背诵版、数据采集与处理、习近平新时代中国特色社会主义思想概论）；电脑端点左侧「平台主页」随时回来，手机端点左上角 ☰ 打开抽屉。系统会记住你上次看的科目与滚动位置，主页会显示「继续上次」。</div></div>
     <div class="guide-step"><span class="guide-num">2</span><div class="guide-txt"><b>找内容</b>：页眉「全局搜题」固定在最上方，输入关键词或题号（如 最小生成树 / TCP / C09 / D08）：当前资料即时筛选；输满 2 个字会列出<b>全平台命中</b>，点结果直接跳到对应资料并定位高亮。手机端搜索框同样固定在页眉，不用回到页面顶部；左侧下方是当前资料的章节目录；电脑端按 / 可直接聚焦搜索框。</div></div>
-    <div class="guide-step"><span class="guide-num">3</span><div class="guide-txt"><b>背与自测</b>：页眉第二行固定显示当前科目的功能按钮——「自测模式」一键隐藏或显示全部答案（运筹学 / 计网互动版 / 数据采集可用）；运筹学可勾「已背会」并「只看未背会」；计网互动背诵版可切「精简版 / 全面版」、开关重点高亮；数据采集显示当前筛选题数、可点代码块「复制代码」；习近平新时代中国特色社会主义思想概论可「挖空自测」「只看三份重复」。</div></div>
-    <div class="guide-step"><span class="guide-num">4</span><div class="guide-txt"><b>调显示</b>：页眉 A− / 100% / A+ 调字号（长按可连续微调，点 100% 恢复默认），手机端也固定在页眉；点「切换深浅色」换主题，手机端在右上角「复习工具」里；运筹学还可「打印（展开全部答案）」。</div></div>
+    <div class="guide-step"><span class="guide-num">3</span><div class="guide-txt"><b>背与自测</b>：页眉第二行固定显示当前科目的功能按钮——四个科目都有「展开全部答案 / 收起全部答案」统一显示或隐藏答案；「自测模式」一键隐藏或显示全部答案（运筹学 / 计网互动版 / 数据采集可用）；运筹学可勾「已背会」并「只看未背会」；计网互动背诵版可切「精简版 / 全面版」、开关重点高亮；数据采集显示当前筛选题数、可点代码块「复制代码」；习近平新时代中国特色社会主义思想概论可「挖空自测」（与收起答案互斥）「只看三份重复」，收起后答案区 / 口诀 / 易错一起隐藏；手机端按钮多时可左右滑动这一行。</div></div>
+    <div class="guide-step"><span class="guide-num">4</span><div class="guide-txt"><b>调显示</b>：页眉 A− / 100% / A+ 调字号（长按可连续微调，点 100% 恢复默认），手机端也固定在页眉；点「切换深浅色」换主题，手机端在右上角「复习工具」里；四个科目都有「打印」（先展开全部答案、清空筛选再打印，运筹学为「打印（展开全部答案）」）。</div></div>
     <div class="guide-step"><span class="guide-num">5</span><div class="guide-txt"><b>进度与直达</b>：左侧栏底部显示背诵进度；主题、字号、已背会记录、上次资料与滚动位置都存在本机浏览器，下次打开仍在。地址栏 #doc=…&amp;sec=… 可直达某份资料的某一题/章节。</div></div>
     <div class="guide-pc">💻 <b>电脑端与手机端显示不一样</b>：电脑端排版更舒展（左侧固定目录 + 正文同宽对齐、表格列更宽、可看大图），<b>建议用电脑端浏览器查看</b>；手机端是窄屏精简版，目录收在左上角 ☰，搜索框与字号固定在顶部页眉，主题 / 使用步骤收在右上角工具按钮里。</div>
     <div class="guide-tip">作者：郑龙浩 ｜ 单文件离线可用，无外部依赖。点击遮罩、右上角 ✕ 或按 Esc 关闭本说明。</div>
