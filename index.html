@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1c1b19">
 <link rel="icon" href="data:,">
-<title>期末复习平台 v2.0 · 郑龙浩-期末复习-大三上-大数据管理与应用专用</title>
+<title>期末复习平台 v3.0 · 郑龙浩</title>
 <meta name="author" content="郑龙浩">
 <meta name="copyright" content="© 2026 郑龙浩 · 保留所有权利（署名不可删除、内容不可篡改）">
-<meta name="description" content="郑龙浩 · 大三上期末复习平台 v2.0 ｜ 管理运筹学 / 计算机网络 / 数据采集与处理 / 习近平知识点 / 运输问题 · 单文件离线 HTML">
+<meta name="description" content="郑龙浩 · 大三上期末复习平台 v3.0 ｜ 管理运筹学 / 计算机网络 / 数据采集与处理 / 习近平新时代中国特色社会主义思想概论 · 单文件离线 HTML">
 <meta property="og:type" content="website">
-<meta property="og:title" content="期末复习平台 v2.0 · 郑龙浩">
-<meta property="og:description" content="郑龙浩 · 大三上期末复习平台 v2.0 ｜ 单文件离线 HTML">
-<!-- © 2026 郑龙浩 · 原创署名水印 · ZLH-2026-v2.0-ZLHYD · 禁止删除署名或篡改内容 -->
+<meta property="og:title" content="期末复习平台 v3.0 · 郑龙浩">
+<meta property="og:description" content="郑龙浩 · 大三上期末复习平台 v3.0 ｜ 单文件离线 HTML">
+<!-- © 2026 郑龙浩 · 原创署名水印 · ZLH-2026-v3.0-ZLHYD · 禁止删除署名或篡改内容 -->
 <style>
 :root{
   --fs-scale:1; --px:calc(1rem / 16); --read-w:920px;
@@ -36,7 +36,7 @@ html[data-theme="dark"]{
   --hero-a:#22354d; --hero-b:#334d6b;
 }
 *{box-sizing:border-box}
-html{font-size:calc(16px * var(--fs-scale));-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:108px}
+html{font-size:calc(16px * var(--fs-scale));-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--toolbar-h,102px) + 10px)}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:calc(15 * var(--px));line-height:1.72;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:var(--blue);text-decoration:none}
 button,input,select{font:inherit}
@@ -70,6 +70,12 @@ svg,img{max-width:100%;height:auto}
 .doc-item.on{background:var(--softblue);color:var(--blue2);font-weight:800;border-left:3px solid var(--blue);padding-left:13px}
 .doc-item.locked{opacity:.55;cursor:default}
 .doc-item em{font-style:normal;font-size:calc(9.5 * var(--px));padding:0 5px;border:1px solid var(--line);border-radius:99px;color:var(--muted);white-space:nowrap}
+/* 侧栏科目大标题直接作为链接（无副链接） */
+a.doc-item.subj-title{margin:0;padding:6px 8px 6px 5px;border:0;border-left:3px solid transparent;border-radius:8px;font-size:calc(13 * var(--px));font-weight:800;color:var(--ink);line-height:1.4;text-decoration:none;transition:background .15s,color .15s,border-color .15s}
+a.doc-item.subj-title:hover{background:var(--card2);color:var(--ink)}
+a.doc-item.subj-title.on{background:var(--softblue);color:var(--blue2);border-left-color:var(--blue);padding-left:5px}
+.subj-block.on a.doc-item.subj-title:hover,.subj-block.on a.doc-item.subj-title{background:var(--softblue);color:var(--blue2)}
+a.doc-item.subj-title:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .nav-sep{height:1px;background:var(--line);margin:14px 4px}
 .sec-nav nav,.sec-nav{display:block}
 .sec-nav a{display:block;padding:6px 9px;border-radius:7px;color:var(--ink);font-size:calc(12.5 * var(--px));line-height:1.45;margin:1px 0}
@@ -85,7 +91,16 @@ svg,img{max-width:100%;height:auto}
 .toolbar-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center;width:100%}
 .toolbar input[type=search]{flex:1 1 230px;min-width:150px;border:1px solid var(--line2);background:var(--paper);color:var(--ink);padding:6px 10px;border-radius:8px;font-size:calc(13.5 * var(--px))}
 .toolbar input[type=search]:focus{outline:2px solid var(--softblue);border-color:var(--blue)}
-.toolbar-btnrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%}
+.toolbar-doc{display:flex;flex-wrap:wrap;gap:7px;align-items:center;width:100%}
+.tb-doc{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.tb-doc[hidden],.toolbar-doc[hidden]{display:none !important}
+.toolbar .toolbar-doc .btn{padding:5px 11px;font-size:calc(12.5 * var(--px))}
+.toolbar .status{font-size:calc(12.5 * var(--px));color:var(--muted);font-weight:700;white-space:nowrap}
+.toolbar .segment{display:inline-flex;gap:2px;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:2px}
+.toolbar .seg-btn{cursor:pointer;border:0;background:transparent;color:var(--muted);border-radius:7px;padding:4px 12px;font-size:calc(12.5 * var(--px));font-weight:800;line-height:1.3;white-space:nowrap}
+.toolbar .seg-btn.on{background:var(--blue);color:#fffdf8}
+html[data-theme="dark"] .toolbar .seg-btn.on{color:#161b22}
+.toolbar .btn.on{background:var(--softblue);border-color:var(--blue);color:var(--blue2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 11px;font-size:calc(13 * var(--px));font-weight:700;line-height:1.35;white-space:nowrap;transition:.15s}
 .btn:hover{border-color:var(--blue);color:var(--blue2);background:var(--softblue)}
 .btn.primary,.btn.active{background:var(--blue);border-color:var(--blue);color:#fffdf8}
@@ -262,13 +277,20 @@ td.pivot{background:var(--amberbg) !important;color:var(--ink) !important;font-w
 body.self-test details.answer-box{display:none}
 body.self-test .ans-pill{display:none !important}
 
+@media (min-width:861px) and (max-width:1050px){
+  .toolbar .toolbar-doc .btn{padding:4px 8px;font-size:calc(12 * var(--px))}
+  .toolbar .seg-btn{padding:4px 9px;font-size:calc(12 * var(--px))}
+  .toolbar-doc{flex-wrap:nowrap;overflow-x:auto;gap:5px;padding-bottom:2px;scrollbar-width:thin}
+  .tb-doc{flex-wrap:nowrap;flex:none;gap:5px}
+  .toolbar-doc .btn{flex:none}
+}
 @media (max-width:1050px){
   .sidebar{width:226px;flex-basis:226px}
   .main{padding:14px 18px 60px}
 }
 @media (max-width:860px){
-  html{scroll-padding-top:64px}
-  .layout{display:block;padding-top:54px}
+  html{scroll-padding-top:calc(var(--toolbar-h,150px) + 10px)}
+  .layout{display:block;padding-top:calc(var(--mbar-h,54px) + var(--mtoolbar-h,96px))}
   .mobile-bar{display:flex;align-items:center;gap:7px;position:fixed;top:0;left:0;right:0;z-index:var(--z-mobilebar);min-height:54px;padding:5px 10px;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
   .mobile-title{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:1px}
   .mt-row1{display:flex;align-items:baseline;gap:6px;min-width:0;white-space:nowrap}
@@ -315,9 +337,18 @@ body.self-test .ans-pill{display:none !important}
   .msheet-row{display:flex;gap:8px}
   .msheet-row .btn{flex:1;min-height:44px;padding:0 6px;font-size:calc(13 * var(--px))}
   .main{padding:10px 11px 50px;max-width:none}
-  .toolbar{position:static;border-radius:10px;padding:8px}
-  .toolbar-btnrow{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .toolbar-btnrow::-webkit-scrollbar{display:none}
+  .toolbar{position:fixed;top:var(--mbar-h,54px);left:0;right:0;z-index:44;border-radius:0;border-left:0;border-right:0;border-top:0;padding:6px 10px 7px;gap:6px;background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+  .toolbar-row{flex-wrap:nowrap;gap:6px}
+  .toolbar-row #btnTheme,.toolbar-row #btnGuide{display:none}
+  .toolbar input[type=search]{flex:1 1 auto;min-width:0;padding:6px 9px;font-size:calc(13 * var(--px))}
+  .toolbar .fsctrl{flex:none}
+  .toolbar .fsctrl .fsbtn{padding:5px 6px}
+  .toolbar .fsctrl .fsval{min-width:38px}
+  .toolbar .btn{min-height:34px;padding:4px 10px;font-size:calc(12.5 * var(--px))}
+  .toolbar-doc{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .toolbar-doc::-webkit-scrollbar{display:none}
+  .tb-doc{flex-wrap:nowrap;gap:6px;flex:none}
+  .toolbar .toolbar-doc .btn{padding:4px 10px;font-size:calc(12.5 * var(--px))}
   .filterbar{position:static}
   .hero{padding:14px 15px;border-radius:12px;margin-bottom:14px}
   .hero-owner{font-size:calc(11 * var(--px));margin-bottom:3px}
@@ -331,7 +362,7 @@ body.self-test .ans-pill{display:none !important}
 }
 @media print{
   .sidebar,.mobile-bar,.drawer-mask,.toolbar,.filterbar,.drawer-close,.guide-mask,.msheet,.msheet-mask{display:none !important}
-  .layout{display:block}
+  .layout{display:block;padding-top:0 !important}
   .main{padding:0;max-width:none}
   .main > .toolbar,.main > .doc-view{max-width:none}
   body{background:#fff;color:#111}
@@ -351,6 +382,7 @@ body.self-test .ans-pill{display:none !important}
   .nav-group{margin-top:15px}
   .nav-label{font-size:calc(11.5 * var(--px));padding:0 8px 7px}
   .subj-title{padding:7px 9px;font-size:calc(13.5 * var(--px))}
+  a.doc-item.subj-title{padding:7px 9px 7px 6px;font-size:calc(13.5 * var(--px))}
   .doc-item{padding:7px 9px 7px 17px;font-size:calc(13 * var(--px));transition:background .15s,color .15s}
   .doc-item.on{padding-left:14px}
   .sec-nav a{padding:7px 10px;font-size:calc(13 * var(--px));border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
@@ -471,55 +503,11 @@ body.hl-on .doc-cn-inter mark.hl-cmp{background:var(--greenbg);color:var(--green
 .doc-cn-inter .figbox,.doc-cn-inter .brief{max-width:100%;overflow-x:auto;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:9px;margin:9px 0}
 .doc-cn-inter .star{color:var(--red)}
 
-/* ── 计算机网络 · 期末考点全览 ── */
-.doc-cn-overview .wrap{max-width:none;padding:0}
-.doc-cn-overview .owner{display:inline-block;background:var(--blue);color:#fffdf8;font-size:calc(13 * var(--px));font-weight:800;letter-spacing:.2em;padding:3px 13px;border-radius:99px;margin-bottom:12px}
-html[data-theme="dark"] .doc-cn-overview .owner{color:#161b22}
-.doc-cn-overview header{background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:#fffdf8;border-radius:14px;padding:20px 24px;margin-bottom:14px}
-.doc-cn-overview header h1{color:#fffdf8;font-family:var(--serif);font-size:calc(26 * var(--px));margin:4px 0 8px}
-.doc-cn-overview .kicker{color:#fff8e6;font-size:calc(12.5 * var(--px));font-weight:800;letter-spacing:.12em;margin:0}
-.doc-cn-overview .lede{color:#fffdf8;opacity:.93;margin:0;font-size:calc(14.5 * var(--px))}
-.doc-cn-overview .lede b{color:#fff8e6}
-.doc-cn-overview .exambar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:12px 0;gap:2px}
-.doc-cn-overview .exambar span{display:grid;place-items:center;color:#fffdf8;font-size:calc(12 * var(--px));font-weight:800}
-.doc-cn-overview .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:calc(12 * var(--px));color:var(--muted);margin:8px 0}
-.doc-cn-overview .insight{background:var(--softblue);border-left:4px solid var(--blue);border-radius:0 9px 9px 0;padding:10px 13px;margin:10px 0;font-size:calc(13.5 * var(--px))}
-.doc-cn-overview .part{margin-top:26px}
-.doc-cn-overview .part-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:0 2px 11px;border-left:4px solid var(--blue);padding-left:10px}
-.doc-cn-overview .part-num{font-family:ui-monospace,Consolas,monospace;font-size:calc(12 * var(--px));font-weight:800;color:var(--blue)}
-.doc-cn-overview .part-head h2{font-size:calc(20 * var(--px));margin:0}
-.doc-cn-overview .part-sub{width:100%;font-size:calc(12.5 * var(--px));color:var(--muted)}
-.doc-cn-overview .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 17px;margin-bottom:12px;box-shadow:var(--shadow)}
-.doc-cn-overview .card h3{font-family:var(--serif);font-size:calc(16 * var(--px));display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 8px}
-.doc-cn-overview .badge{display:inline-block;font-size:calc(11.5 * var(--px));padding:2px 8px;border-radius:99px;font-weight:800;white-space:nowrap;background:var(--card2);color:var(--muted);border:1px solid var(--line)}
-.doc-cn-overview .b-choice{background:var(--softblue);color:var(--blue2);border-color:transparent}
-.doc-cn-overview .b-short{background:var(--greenbg);color:var(--green);border-color:transparent}
-.doc-cn-overview .b-essay{background:var(--redbg);color:var(--red);border-color:transparent}
-.doc-cn-overview .b-app{background:var(--amberbg);color:var(--amber);border-color:transparent}
-.doc-cn-overview .chip,.doc-cn-overview .chipn,.doc-cn-overview .dchip,.doc-cn-overview .tag,.doc-cn-overview .ptag,.doc-cn-overview .seg,.doc-cn-overview .kw{
-  display:inline-block;font-size:calc(12 * var(--px));padding:1px 7px;border-radius:6px;background:var(--card2);border:1px solid var(--line);color:var(--muted);font-weight:700;margin:1px 3px 1px 0
-}
-.doc-cn-overview .kw{background:var(--amberbg);color:var(--amber);border-color:transparent}
-.doc-cn-overview .cklist{padding-left:20px;margin:6px 0}
-.doc-cn-overview .ckmain{font-weight:700;color:var(--ink)}
-.doc-cn-overview .ckmeta{color:var(--muted);font-size:calc(12.5 * var(--px))}
-.doc-cn-overview .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.doc-cn-overview .mini{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
-.doc-cn-overview .figwrap,.doc-cn-overview .fig{margin:9px 0;overflow-x:auto}
-.doc-cn-overview .figwrap.wide{max-width:100%}
-.doc-cn-overview .figwrap svg,.doc-cn-overview .fig svg{display:block;max-width:100%;height:auto}
-.doc-cn-overview .topogrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:9px 0}
-.doc-cn-overview .topocell{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
-.doc-cn-overview .warn-card,.doc-cn-overview .warnmark{background:var(--redbg);border:1px solid var(--red);color:var(--ink);border-radius:9px;padding:10px 12px;margin:9px 0}
-.doc-cn-overview .note{font-size:calc(13 * var(--px));color:var(--muted)}
-.doc-cn-overview .subhead{font-family:var(--serif);font-weight:800;color:var(--blue2);margin:10px 0 5px}
-
 @media (max-width:860px){
-  .doc-cn-inter .top,.doc-cn-overview header{padding:14px 15px;border-radius:12px}
-  .doc-cn-inter .top h1,.doc-cn-overview header h1{font-size:calc(20 * var(--px))}
-  .doc-cn-inter .top .sub,.doc-cn-overview .lede{font-size:calc(13 * var(--px))}
-  .doc-cn-inter .card,.doc-cn-overview .card{padding:12px 13px}
-  .doc-cn-overview .duo,.doc-cn-overview .topogrid{grid-template-columns:1fr}
+  .doc-cn-inter .top{padding:14px 15px;border-radius:12px}
+  .doc-cn-inter .top h1{font-size:calc(20 * var(--px))}
+  .doc-cn-inter .top .sub{font-size:calc(13 * var(--px))}
+  .doc-cn-inter .card{padding:12px 13px}
 }
 
 
@@ -607,7 +595,7 @@ html[data-theme="dark"] .doc-data-py .q-num{color:#161b22}
 }
 
 
-/* ── 习近平知识点 · 宣纸墨蓝书卷风 ── */
+/* ── 习近平新时代中国特色社会主义思想概论 · 宣纸墨蓝书卷风 ── */
 .doc-xjj{ --hl:#f4d98a; --hl-ink:#6b4a12; }
 html[data-theme="dark"] .doc-xjj{ --hl:#5c4a22; --hl-ink:#f3dfab; }
 .doc-xjj .wrap{max-width:none;padding:0}
@@ -771,369 +759,6 @@ html[data-theme="dark"] .doc-xjj .mn .tag{color:#161b22}
   .doc-xjj.quiz .tip{display:flex !important}
 }
 
-
-
-
-
-
-
-.doc-transport *{box-sizing:border-box}
-
-
-
-
-
-
-
-.doc-transport a{color:var(--blue);text-decoration:none}
-
-
-
-.doc-transport .sticky-head{position:sticky;top:var(--sticky-top,96px);z-index:var(--z-sticky);background:color-mix(in srgb,var(--card) 96%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
-
-
-
-.doc-transport .head-in{max-width:1180px;margin:0 auto;padding:8px 14px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
-
-
-
-.doc-transport .owner{font-size:calc(11 * var(--px));font-weight:800;letter-spacing:.08em;color:var(--blue2);background:var(--softblue);border:1px solid var(--line);border-radius:6px;padding:3px 7px;white-space:nowrap}
-
-
-
-.doc-transport .navrow, .doc-transport .btnrow{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-
-
-
-.doc-transport .navrow::-webkit-scrollbar, .doc-transport .btnrow::-webkit-scrollbar{display:none}
-
-
-
-.doc-transport .navrow a{flex:0 0 auto;font-size:calc(12.5 * var(--px));padding:4px 9px;background:var(--softblue);color:var(--blue2);border-radius:6px;white-space:nowrap}
-
-
-
-.doc-transport .btn{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:5px 10px;border-radius:7px;font-size:calc(12.5 * var(--px));white-space:nowrap;cursor:pointer}
-
-
-
-.doc-transport .btn:hover, .doc-transport .btn.active{border-color:var(--blue);color:var(--blue);background:var(--softblue)}
-
-
-
-.doc-transport .hero{background:linear-gradient(135deg,#173b9c,#2d63df);color:#fff;border-radius:16px;padding:24px 26px;margin:20px 0 18px;box-shadow:var(--shadow)}
-
-
-
-.doc-transport .hero .kicker{font-size:calc(12 * var(--px));letter-spacing:.14em;opacity:.88;margin-bottom:6px}
-
-
-
-.doc-transport .hero h1{margin:0 0 8px;line-height:1.35}
-
-
-
-.doc-transport .hero p{margin:5px 0;opacity:.95}
-
-
-
-.doc-transport .hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-
-
-
-.doc-transport .hero-badges span{background:rgba(255,255,255,.16);padding:4px 10px;border-radius:99px;font-size:calc(12 * var(--px))}
-
-
-
-.doc-transport section{margin-top:30px}
-
-
-
-.doc-transport h2{font-size:calc(20 * var(--px));margin:0 0 10px;color:var(--blue2);border-left:5px solid var(--blue);padding-left:10px}
-
-
-
-.doc-transport h3{font-size:calc(16 * var(--px));margin:18px 0 8px;color:var(--blue2)}
-
-
-
-.doc-transport h4{font-size:calc(15 * var(--px));margin:14px 0 6px;color:var(--ink)}
-
-
-
-.doc-transport p{margin:6px 0}
-
-
-
-.doc-transport .desc{color:var(--muted);font-size:calc(14 * var(--px));margin:0 0 12px}
-
-
-
-.doc-transport .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 17px;box-shadow:var(--shadow);margin-bottom:13px}
-
-
-
-.doc-transport .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-
-
-
-.doc-transport .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-
-
-
-.doc-transport .rule{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:10px;padding:11px 13px}
-
-
-
-.doc-transport .rule b{color:var(--blue2)}
-
-
-
-.doc-transport .rule.warn{border-top-color:var(--amber)}
-
-
-
-.doc-transport .rule.warn b{color:var(--amber)}
-
-
-
-.doc-transport .tblwrap{overflow-x:auto;max-width:100%;margin:8px 0}
-
-
-
-.doc-transport table{width:100%;border-collapse:collapse;font-size:calc(13.5 * var(--px))}
-
-
-
-.doc-transport th, .doc-transport td{border:1px solid var(--line);padding:6px 8px;text-align:center;vertical-align:middle}
-
-
-
-.doc-transport th{background:var(--softblue);color:var(--ink);font-weight:700}
-
-
-
-.doc-transport td.foot{background:var(--card2);font-weight:700}
-
-
-
-.doc-transport .ctab td{min-width:76px}
-
-
-
-.doc-transport .ctab .c{color:var(--muted);font-size:calc(11.5 * var(--px))}
-
-
-
-.doc-transport .ctab .x{font-weight:800;font-size:calc(15 * var(--px));color:var(--ink)}
-
-
-
-.doc-transport .ctab .sg{font-size:calc(11.5 * var(--px));color:var(--muted)}
-
-
-
-.doc-transport .ctab .sg.neg{color:var(--red);font-weight:800}
-
-
-
-.doc-transport .cell-b{background:var(--greenbg)}
-
-
-
-.doc-transport .cell-e{background:var(--redbg)}
-
-
-
-.doc-transport .hl{background:var(--amberbg);font-weight:700}
-
-
-
-.doc-transport .plus{color:var(--green);font-weight:800}
-
-
-
-.doc-transport .minus{color:var(--red);font-weight:800}
-
-
-
-.doc-transport .formula{background:var(--card2);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;padding:9px 13px;margin:9px 0;font-family:"Cambria Math","Microsoft YaHei",serif;line-height:1.85;overflow-x:auto}
-
-
-
-.doc-transport .final{background:var(--greenbg);border:1px solid rgba(21,128,61,.3);border-left:5px solid var(--green);border-radius:9px;padding:11px 13px;margin:11px 0;font-size:calc(15 * var(--px))}
-
-
-
-.doc-transport .warn{background:var(--amberbg);border:1px solid rgba(180,83,9,.28);border-radius:8px;padding:9px 12px;margin:9px 0;font-size:calc(13.5 * var(--px))}
-
-
-
-.doc-transport .tip{background:var(--softblue);border-radius:8px;padding:9px 12px;margin:9px 0;font-size:calc(13.5 * var(--px))}
-
-
-
-.doc-transport .step{display:inline-block;background:var(--blue);color:#fff;border-radius:6px;padding:1px 7px;font-size:calc(13 * var(--px));margin-right:5px;font-weight:700}
-
-
-
-.doc-transport details.q{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:9px 12px;margin:8px 0}
-
-
-
-.doc-transport details.q summary{cursor:pointer;font-weight:700;color:var(--blue2)}
-
-
-
-.doc-transport details.q .a{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
-
-
-
-.doc-transport code{background:var(--card2);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:calc(13 * var(--px))}
-
-
-
-.doc-transport .svgbox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;text-align:center}
-
-
-
-.doc-transport .svgbox svg{width:100%;max-width:900px;height:auto}
-
-
-
-.doc-transport .footer{text-align:center;color:var(--muted);font-size:calc(12 * var(--px));margin-top:34px}
-
-
-@media (max-width:760px){
-
- 
- 
-
-
- 
- 
-
-.doc-transport .wrap{padding:0 12px 50px}
-
-
- 
- 
-
-.doc-transport .hero{padding:18px;margin:12px 0}
-
-
- 
- 
-
-
-
- 
- 
-
-.doc-transport .grid2, .doc-transport .grid3{grid-template-columns:1fr}
-
-
- 
- 
-
-.doc-transport .panel{padding:12px 12px}
-
-
- 
- 
-
-.doc-transport .head-in{padding:6px 10px;gap:5px}
-
-
- 
- 
-
-.doc-transport .svgbox{overflow-x:auto;-webkit-overflow-scrolling:touch}
-
-
- 
- 
-
-.doc-transport .svgbox svg{min-width:680px}
-
-}
-
-
-@media print{
-
-.doc-transport .sticky-head{display:none!important}
-
-
- 
- 
-
-.doc-transport .hero{background:#fff;color:#000;border:2px solid #000;box-shadow:none;padding:10px}
-
-
- 
- 
-
-.doc-transport .panel, .doc-transport .rule, .doc-transport .qcard{box-shadow:none;break-inside:avoid}
-
-
- 
- 
-
-.doc-transport details.q .a{display:block!important}
-
-}
-
-
-
-/* ── 运输问题 · 宣纸墨蓝书卷风（直接继承 :root 的宣纸墨蓝变量）── */
-.doc-transport .wrap{max-width:none;padding:0}
-.doc-transport .head-in{max-width:none;padding:0 0 8px;gap:7px}
-.doc-transport .owner{font-size:calc(11 * var(--px));letter-spacing:.06em}
-.doc-transport .navrow a,.doc-transport .btn{font-size:calc(12.5 * var(--px));border-radius:8px}
-.doc-transport .navrow a{background:var(--card2);border:1px solid var(--line);color:var(--blue2)}
-.doc-transport .btn{background:var(--card);border:1px solid var(--line2);color:var(--ink)}
-.doc-transport .btn:hover,.doc-transport .btn.active{border-color:var(--blue);color:var(--blue2);background:var(--softblue)}
-.doc-transport .hero{background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:#fffdf8;border-radius:14px;padding:22px 26px;margin:4px 0 18px}
-.doc-transport .hero .kicker{font-family:var(--serif);letter-spacing:.12em}
-.doc-transport .hero h1{font-family:var(--serif);font-size:calc(26 * var(--px));font-weight:800}
-.doc-transport .hero p{font-size:calc(14.5 * var(--px))}
-.doc-transport .hero-badges span{background:rgba(255,255,255,.16);font-size:calc(12 * var(--px))}
-.doc-transport section{margin-top:26px}
-.doc-transport h2{font-family:var(--serif);font-size:calc(20 * var(--px));color:var(--ink);border-left:5px solid var(--blue);padding-left:11px}
-.doc-transport h3{font-family:var(--serif);font-size:calc(16 * var(--px));color:var(--blue2)}
-.doc-transport h4{font-family:var(--serif);font-size:calc(15 * var(--px))}
-.doc-transport p,.doc-transport .desc{font-size:calc(14.5 * var(--px))}
-.doc-transport .desc{color:var(--muted)}
-.doc-transport .panel,.doc-transport .rule,.doc-transport .svgbox{background:var(--card);border-color:var(--line);box-shadow:var(--shadow)}
-.doc-transport .rule b{color:var(--blue2)}
-.doc-transport .rule.warn b{color:var(--amber)}
-.doc-transport .step{background:var(--blue);color:#fffdf8;border-radius:6px;padding:2px 8px;font-size:calc(13 * var(--px))}
-html[data-theme="dark"] .doc-transport .step{color:#161b22}
-.doc-transport .final{background:var(--greenbg);border:1px solid var(--green);border-left:5px solid var(--green);color:var(--ink);font-size:calc(14.5 * var(--px))}
-.doc-transport .warn{background:var(--amberbg);border:1px solid var(--amber);color:var(--ink);font-size:calc(13.5 * var(--px))}
-.doc-transport .tip{background:var(--softblue);color:var(--ink);font-size:calc(13.5 * var(--px))}
-.doc-transport .formula{font-family:ui-monospace,"Cambria Math","Microsoft YaHei",serif;background:var(--card2);border:1px solid var(--line);border-left:4px solid var(--blue);color:var(--ink)}
-.doc-transport .plus{color:var(--green)}
-.doc-transport .minus,.doc-transport .ctab .sg.neg{color:var(--red)}
-.doc-transport .cell-b{background:var(--greenbg)}
-.doc-transport .cell-e{background:var(--redbg)}
-.doc-transport .hl{background:var(--amberbg)}
-.doc-transport details.q{background:var(--card2);border-color:var(--line)}
-.doc-transport details.q summary{color:var(--blue2)}
-.doc-transport code{background:var(--card2);border-color:var(--line);color:var(--ink)}
-.doc-transport .footer{font-size:calc(12 * var(--px));color:var(--muted)}
-@media (min-width:861px) and (max-width:1050px){
-}
-@media (max-width:860px){
-  .doc-transport .hero{padding:14px 15px;border-radius:12px;margin:4px 0 14px}
-  .doc-transport .hero h1{font-size:calc(20 * var(--px))}
-  .doc-transport .hero p{font-size:calc(13.5 * var(--px))}
-  .doc-transport .hero-badges{gap:5px;margin-top:9px}
-  .doc-transport .hero-badges span{font-size:calc(11.5 * var(--px));padding:2px 8px}
-  .doc-transport .panel{padding:12px 13px}
-  .doc-transport .grid2,.doc-transport .grid3{grid-template-columns:1fr}
-}
-
 /* ── 全平台搜索结果（阶段4）── */
 .search-pop{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:70;max-height:min(62vh,470px);overflow-y:auto;background:var(--card);border:1px solid var(--line2);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.28);padding:10px 12px 8px}
 .search-pop[hidden],.msheet-pop[hidden]{display:none !important}
@@ -1153,7 +778,7 @@ html[data-theme="dark"] .doc-transport .step{color:#161b22}
 .search-flash{outline:3px solid var(--amber);outline-offset:2px;border-radius:10px;animation:spFlash 2.3s ease-out}
 @keyframes spFlash{0%{box-shadow:0 0 0 6px var(--amberbg)}60%{box-shadow:0 0 0 2px var(--amberbg)}100%{box-shadow:none}}
 @media (max-width:860px){
-  .search-pop{position:fixed;left:8px;right:8px;top:58px;max-height:66vh;z-index:58;padding:8px 9px 6px}
+  .search-pop{position:fixed;left:8px;right:8px;top:calc(var(--mbar-h,54px) + var(--mtoolbar-h,96px) + 4px);max-height:62vh;z-index:58;padding:8px 9px 6px}
   .sp-item{min-height:40px}
 }
 /* ── 版权声明栏与隐形水印 ── */
@@ -1161,6 +786,44 @@ html[data-theme="dark"] .doc-transport .step{color:#161b22}
 .main > .plat-copy .pc-txt{display:block}
 .sig-wm{font-size:0 !important;line-height:0 !important;letter-spacing:0;color:transparent;user-select:none;-webkit-user-select:none;speak:none}
 @media print{.main > .plat-copy{max-width:none;margin-top:18px}}
+/* ── v3.0 平台主页（选择科目）── */
+.doc-home{padding-bottom:8px}
+.home-hero p{max-width:46em}
+.home-pc-note{display:flex;gap:12px;align-items:flex-start;padding:12px 15px;margin:0 0 16px;background:var(--amberbg);border:1px solid var(--amber);border-left:5px solid var(--amber);border-radius:12px;color:var(--ink);line-height:1.65}
+.home-pc-note .hpn-ico{flex:none;font-size:calc(21 * var(--px));line-height:1.25}
+.home-pc-note .hpn-title{font-weight:800;font-size:calc(14.5 * var(--px));color:var(--ink)}
+.home-pc-note .hpn-desc{font-size:calc(12.5 * var(--px));color:var(--ink);opacity:.92;margin-top:2px}
+.home-pc-note .hpn-desc b{color:var(--amber)}
+.home-resume{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;margin:0 0 14px;background:var(--softblue);border:1px dashed var(--blue);border-radius:12px;font-size:calc(13 * var(--px));color:var(--ink)}
+.home-resume[hidden]{display:none !important}
+.home-resume b{color:var(--blue2)}
+.home-h2{display:flex;align-items:center;gap:8px;font-size:calc(19 * var(--px));margin:18px 0 12px;border-left:5px solid var(--blue);padding-left:11px}
+.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.home-card{display:flex;align-items:flex-start;gap:12px;padding:15px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);color:inherit;text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s;min-width:0}
+.home-card:hover,.home-card:focus-visible{border-color:var(--blue);transform:translateY(-1px);box-shadow:0 8px 22px rgba(44,38,26,.12)}
+html[data-theme="dark"] .home-card:hover{box-shadow:0 8px 22px rgba(0,0,0,.38)}
+.hc-ico{flex:none;width:40px;height:40px;border-radius:11px;background:var(--softblue);border:1px solid var(--line);display:grid;place-items:center;font-size:calc(20 * var(--px));line-height:1}
+.hc-body{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.hc-subj{font-size:calc(11 * var(--px));font-weight:800;letter-spacing:.09em;color:var(--blue2)}
+.hc-title{font-family:var(--serif);font-weight:800;font-size:calc(16.5 * var(--px));line-height:1.4;color:var(--ink)}
+.hc-desc{font-size:calc(12.5 * var(--px));color:var(--muted);line-height:1.65}
+.hc-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.hc-meta em{font-style:normal;font-size:calc(10.5 * var(--px));font-weight:700;color:var(--muted);background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:1px 7px;line-height:1.6}
+.hc-go{flex:none;align-self:center;font-size:calc(12 * var(--px));font-weight:800;color:var(--blue2);white-space:nowrap}
+.home-tip{margin:14px 0 0;font-size:calc(12 * var(--px));color:var(--muted);line-height:1.7}
+@media (max-width:860px){
+  .home-pc-note{padding:11px 13px;margin-bottom:13px;gap:9px}
+  .home-pc-note .hpn-desc{font-size:calc(12 * var(--px))}
+  .home-grid{grid-template-columns:1fr;gap:10px}
+  .home-card{padding:12px 13px;gap:10px}
+  .hc-ico{width:36px;height:36px;font-size:calc(18 * var(--px))}
+  .hc-title{font-size:calc(15.5 * var(--px))}
+  .hc-go{display:none}
+  .home-h2{font-size:calc(17.5 * var(--px));margin:16px 0 10px}
+}
+@media print{
+  .doc-home .home-pc-note,.doc-home .home-resume,.doc-home .home-tip{display:none}
+}
 </style>
 </head>
 <body>
@@ -1168,7 +831,7 @@ html[data-theme="dark"] .doc-transport .step{color:#161b22}
 <button type="button" class="totop-fab" id="btnToTop" aria-label="回到顶部" title="回到顶部">↑</button><div class="mobile-bar">
   <button class="icon-btn" id="btnDrawer" type="button" aria-label="打开导航菜单">☰</button>
   <div class="mobile-title">
-    <div class="mt-row1"><span class="mt-owner">郑龙浩</span><span class="mt-plat">期末复习平台</span><span class="mt-ver">v2.0</span></div>
+    <div class="mt-row1"><span class="mt-owner">郑龙浩</span><span class="mt-plat">期末复习平台</span><span class="mt-ver">v3.0</span></div>
     <div class="mt-sub" id="mobileSub">管理运筹学</div>
   </div>
   <button class="icon-btn" id="btnTools" type="button" aria-label="打开复习工具" title="复习工具" aria-expanded="false" aria-controls="mobileTools"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1H4a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09a1.7 1.7 0 0 0 1-1.56V4a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.56 1H20a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg></button>
@@ -1180,24 +843,9 @@ html[data-theme="dark"] .doc-transport .step{color:#161b22}
     <div class="msheet-title" id="msheetTitle">复习工具</div>
     <button class="msheet-close" id="btnToolsClose" type="button" aria-label="关闭复习工具">✕</button>
   </div>
-  <div class="msheet-block">
-    <label class="msheet-label" for="msheetSearch">全局搜题</label>
-    <input class="msheet-input" id="msheetSearch" type="search" placeholder="如 最小生成树 / 检验数 / C09 / D08" aria-label="全局搜索题目" autocomplete="off" enterkeyhint="search">
-    <div class="msheet-hint">输入即筛选当前资料；输满 2 个字会列出全平台命中，和顶部「全局搜题」同步。</div>
-    <div class="msheet-pop" id="msheetPop" hidden></div>
-  </div>
-  <div class="msheet-block">
-    <div class="msheet-label">字号</div>
-    <div class="fsctrl msheet-fs" role="group" aria-label="字号调节">
-      <button class="btn fsbtn" data-fs="down" type="button" aria-label="缩小字号" title="长按连续微调">A−</button>
-      <button class="btn fsbtn fsval" data-fs="reset" type="button" aria-label="恢复默认字号" title="点击恢复默认字号">100%</button>
-      <button class="btn fsbtn" data-fs="up" type="button" aria-label="放大字号" title="长按连续微调">A+</button>
-    </div>
-  </div>
   <div class="msheet-row">
     <button class="btn" id="btnThemeSheet" type="button" title="切换深浅色">☀ 浅色模式</button>
     <button class="btn" id="btnGuideSheet" type="button" title="查看平台使用步骤">使用步骤</button>
-    <button class="btn" id="btnTopSheet" type="button" title="回到页面顶部">回到顶部</button>
   </div>
   <div class="msheet-hint msheet-pcnote">💻 <b>手机端与电脑端显示不一样</b>，建议用电脑端浏览器查看，排版更舒展、更好读。</div>
 </div>
@@ -1208,30 +856,28 @@ html[data-theme="dark"] .doc-transport .step{color:#161b22}
       <span class="plat-logo" aria-hidden="true">复</span>
       <div class="plat-brand-txt">
         <div class="plat-name">期末复习平台</div>
-        <div class="plat-sub">作者：郑龙浩 · 大数据管理与应用专业专用</div>
+        <div class="plat-sub">作者：郑龙浩</div>
       </div>
       <button class="drawer-close" id="btnDrawerClose" type="button" aria-label="关闭导航">✕</button>
     </div>
 
     <div class="nav-group">
+      <a class="doc-item home-link on" href="#doc=home" data-doc="home"><span>🏠 平台主页 · 选择科目</span></a>
+    </div>
+
+    <div class="nav-group">
       <div class="nav-label">科目与资料</div>
       <div class="subj-block">
-        <div class="subj-title"><span>📖 习近平知识点</span><span class="cnt">1</span></div>
-        <a class="doc-item" href="#doc-xjj" data-doc="xjj">42 考点极简背诵版</a>
+        <a class="doc-item subj-title" href="#doc-xjj" data-doc="xjj" title="习近平新时代中国特色社会主义思想概论 · 42 考点极简背诵版"><span>📖 思想概论</span><span class="cnt">1</span></a>
       </div>
       <div class="subj-block">
-        <div class="subj-title"><span>🌐 计算机网络</span><span class="cnt">2</span></div>
-        <a class="doc-item" href="#doc-cn-inter" data-doc="cn-inter">期末重点 · 互动背诵版</a>
-        <a class="doc-item" href="#doc-cn-overview" data-doc="cn-overview">期末考点全览</a>
+        <a class="doc-item subj-title" href="#doc-cn-inter" data-doc="cn-inter" title="计算机网络 · 期末重点 · 互动背诵版"><span>🌐 计算机网络</span><span class="cnt">1</span></a>
       </div>
       <div class="subj-block">
-        <div class="subj-title"><span>🐍 数据采集与处理</span><span class="cnt">1</span></div>
-        <a class="doc-item" href="#doc-data-py" data-doc="data-py">基于 Python（答案版）</a>
+        <a class="doc-item subj-title" href="#doc-data-py" data-doc="data-py" title="数据采集与处理 · 基于 Python（答案版）"><span>🐍 数据采集与处理</span><span class="cnt">1</span></a>
       </div>
-      <div class="subj-block on">
-        <div class="subj-title"><span>📊 管理运筹学</span><span class="cnt">3</span></div>
-        <a class="doc-item on" href="#top" data-doc="or">期末题库 · 范围与重点精编</a>
-        <a class="doc-item" href="#doc-transport" data-doc="transport">运输问题：从零到会</a>
+      <div class="subj-block">
+        <a class="doc-item subj-title" href="#doc-or" data-doc="or" title="管理运筹学 · 期末题库 · 范围与重点精编"><span>📊 管理运筹学</span><span class="cnt">1</span></a>
       </div>
     </div>
 
@@ -1263,16 +909,6 @@ html[data-theme="dark"] .doc-transport .step{color:#161b22}
         <a href="#sec-full-试卷结构与提醒">全面 · 试卷结构与提醒</a>
       </nav>
     </div>
-<div class="nav-group" id="nav-cn-overview" hidden>
-      <div class="nav-label">计算机网络 · 考点全览</div>
-      <nav class="sec-nav" id="secnav-cn-overview">
-        <a href="#part-01">PART 01 选择题 · 会判断</a>
-        <a href="#part-02">PART 02 简答题 · 会背</a>
-        <a href="#part-03">PART 03 论述题 · 会写</a>
-        <a href="#part-04">PART 04 应用题 · 会做</a>
-        <a href="#part-05">PART 05 考场提醒</a>
-      </nav>
-    </div>
 <div class="nav-group" id="nav-data-py" hidden>
       <div class="nav-label">数据采集与处理 · 9 章题目</div>
       <nav class="sec-nav" id="secnav-data-py">
@@ -1288,7 +924,7 @@ html[data-theme="dark"] .doc-transport .step{color:#161b22}
       </nav>
     </div>
 <div class="nav-group" id="nav-xjj" hidden>
-      <div class="nav-label">习近平知识点 · 11 组目录</div>
+      <div class="nav-label">思想概论 · 11 组目录</div>
       <nav class="sec-nav" id="secnav-xjj">
         <a href="#g1">壹 总论与新时代（01–05）</a>
         <a href="#g2">贰 党的领导（06–11）</a>
@@ -1310,19 +946,7 @@ html[data-theme="dark"] .doc-transport .step{color:#161b22}
         <div>进度保存在本机浏览器 localStorage。</div>
       </div>
     </div>
-<div class="nav-group" id="nav-transport" hidden>
-      <div class="nav-label">运输问题 · 例题精讲</div>
-      <nav class="sec-nav" id="secnav-transport">
-        <a href="#s0">0. 这题在卷子上到底怎么考</a>
-        <a href="#s1">1. 动笔前先背死这 6 条规则</a>
-        <a href="#s2">2. 四步总流程（一张图记死）</a>
-        <a href="#s3">3. 例题一（知识测验第 9 题）</a>
-        <a href="#s4">4. 例题二（作业 5 第 11 题 · 退化补 0）</a>
-        <a href="#s5">5. 产销不平衡怎么办</a>
-        <a href="#s6">6. 最容易丢分的 7 个坑</a>
-        <a href="#s7">7. 三道自测</a>
-      </nav>
-    </div>
+
     <div class="progress-box" id="progress-or">
       选择题已背会：<b id="prog-c-num">0</b> / <span id="prog-c-total">75</span>
       <div class="progressbar"><i id="prog-c-bar"></i></div>
@@ -1342,21 +966,106 @@ html[data-theme="dark"] .doc-transport .step{color:#161b22}
       <button class="btn fsbtn fsval" data-fs="reset" title="点击恢复默认字号" aria-label="恢复默认字号">100%</button>
       <button class="btn fsbtn" data-fs="up" title="放大字号（长按连续微调）" aria-label="放大字号">A+</button>
     </span>
-    <button class="btn" id="btnSelfTest" type="button" title="一键隐藏全部答案进入自测模式">自测模式</button>
     <button class="btn" id="btnTheme" type="button" title="切换深浅色">切换深浅色</button>
     <button class="btn help-btn" id="btnGuide" type="button" title="查看平台使用步骤">? 使用步骤</button>
   </div>
-  <div class="toolbar-btnrow" id="toolbar-or">
-    <button class="btn primary" id="btnOpenAll" type="button">展开全部答案</button>
-    <button class="btn" id="btnCloseAll" type="button">收起全部答案</button>
-    <button class="btn" id="btnBlurKey" type="button">速背表答案打码自测</button>
-    <button class="btn" id="btnOnlyTodo" type="button">只看未背会</button>
-    <button class="btn" id="btnResetFilter" type="button">重置筛选</button>
-    <button class="btn" id="btnPrint" type="button">打印（展开全部答案）</button>
+  <div class="toolbar-doc" id="toolbarDoc" hidden>
+    <button class="btn" id="btnSelfTest" type="button" title="一键隐藏或显示全部答案（自测）" hidden>自测模式</button>
+    <div class="tb-doc" id="toolbar-or" data-for="or" hidden>
+      <button class="btn primary" id="btnOpenAll" type="button">展开全部答案</button>
+      <button class="btn" id="btnCloseAll" type="button">收起全部答案</button>
+      <button class="btn" id="btnBlurKey" type="button">速背表答案打码自测</button>
+      <button class="btn" id="btnOnlyTodo" type="button">只看未背会</button>
+      <button class="btn" id="btnResetFilter" type="button">重置筛选</button>
+      <button class="btn" id="btnPrint" type="button">打印（展开全部答案）</button>
+    </div>
+    <div class="tb-doc" data-for="cn-inter" hidden>
+      <span class="segment" role="group" aria-label="版本切换">
+        <button type="button" class="seg-btn on" data-mode="lite">精简版</button>
+        <button type="button" class="seg-btn" data-mode="full">全面版</button>
+      </span>
+      <button type="button" class="btn on" id="hlToggle" title="开关重点高亮">重点高亮：开</button>
+    </div>
+    <div class="tb-doc" data-for="data-py" hidden>
+      <span class="status" id="status-py">显示 106 / 106 题</span>
+    </div>
+    <div class="tb-doc" data-for="xjj" hidden>
+      <button class="btn" id="dupBtn" type="button">只看三份重复</button>
+      <button class="btn" id="quizBtn" type="button">挖空自测</button>
+    </div>
   </div>
   <div class="search-pop" id="searchPop" hidden></div>
 </div>
-<section class="doc-view" id="doc-or">
+<section class="doc-view doc-home" id="doc-home">
+<header class="hero home-hero">
+  <div class="hero-owner">郑龙浩</div>
+  <h1>大三上 · 期末复习平台</h1>
+  <p>4 门科目 · 4 份资料，点一张卡片就能进入对应科目复习；也可以从左侧「科目与资料」直接选。</p>
+  <div class="hero-badges">
+    <span>📊 管理运筹学</span><span>🌐 计算机网络</span><span>🐍 数据采集与处理</span><span>📖 思想概论</span><span>📦 单文件离线可用</span>
+  </div>
+</header>
+
+<div class="home-pc-note" role="note">
+  <span class="hpn-ico" aria-hidden="true">💻</span>
+  <div>
+    <div class="hpn-title">推荐使用电脑端浏览器阅读</div>
+    <div class="hpn-desc">电脑端左侧目录固定、与正文同宽对照，表格列更宽、检索和打印都更顺手；<b>手机端与电脑端显示不一样</b>（手机为窄屏精简布局，目录收在左上角 ☰）。</div>
+  </div>
+</div>
+
+<div class="home-resume" id="homeResume" hidden>
+  <div class="hr-txt">上次看到：<b id="homeResumeName"></b></div>
+  <button type="button" class="btn primary" id="homeResumeBtn">继续上次 →</button>
+</div>
+
+<h2 class="home-h2">选择科目</h2>
+<div class="home-grid" id="homeGrid">
+  <a class="home-card" href="#doc-or" data-goto="or">
+    <span class="hc-ico" aria-hidden="true">📊</span>
+    <span class="hc-body">
+      <span class="hc-subj">管理运筹学</span>
+      <span class="hc-title">期末题库 · 范围与重点精编</span>
+      <span class="hc-desc">考试范围核对、重点逐条对照、大题原题精解、选择题库、速背总表与勘误。</span>
+      <span class="hc-meta"><em>75 选择</em><em>16 大题</em><em>可自测</em><em>可打印</em></span>
+    </span>
+    <span class="hc-go" aria-hidden="true">进入 →</span>
+  </a>
+  <a class="home-card" href="#doc-cn-inter" data-goto="cn-inter">
+    <span class="hc-ico" aria-hidden="true">🌐</span>
+    <span class="hc-body">
+      <span class="hc-subj">计算机网络</span>
+      <span class="hc-title">期末重点 · 互动背诵版</span>
+      <span class="hc-desc">精简版 / 全面版双版本背诵卡，按简答、选择、论述、应用分类，可隐藏答案、重点高亮。</span>
+      <span class="hc-meta"><em>精简 + 全面</em><em>可自测</em><em>可隐藏答案</em></span>
+    </span>
+    <span class="hc-go" aria-hidden="true">进入 →</span>
+  </a>
+  <a class="home-card" href="#doc-data-py" data-goto="data-py">
+    <span class="hc-ico" aria-hidden="true">🐍</span>
+    <span class="hc-body">
+      <span class="hc-subj">数据采集与处理</span>
+      <span class="hc-title">基于 Python（答案版）</span>
+      <span class="hc-desc">9 章 106 题，含代码题与答案；可隐藏全部答案、一键复制代码。</span>
+      <span class="hc-meta"><em>9 章</em><em>106 题</em><em>可自测</em></span>
+    </span>
+    <span class="hc-go" aria-hidden="true">进入 →</span>
+  </a>
+  <a class="home-card" href="#doc-xjj" data-goto="xjj">
+    <span class="hc-ico" aria-hidden="true">📖</span>
+    <span class="hc-body">
+      <span class="hc-subj">习近平新时代中国特色社会主义思想概论</span>
+      <span class="hc-title">42 考点 · 极简背诵版</span>
+      <span class="hc-desc">11 组 42 个考点，挖空自测、背诵勾选进度、42 句口诀速览。</span>
+      <span class="hc-meta"><em>42 考点</em><em>11 组</em><em>可挖空自测</em></span>
+    </span>
+    <span class="hc-go" aria-hidden="true">进入 →</span>
+  </a>
+</div>
+<p class="home-tip">小提示：顶部「全平台搜题」输入关键词或题号（如 最小生成树 / TCP / C09 / D08），会列出全平台命中，点结果直接跳到对应位置并高亮；电脑端按 / 可快速聚焦搜索框。</p>
+</section>
+
+<section class="doc-view" id="doc-or" hidden>
 <header class="hero">
       <div class="hero-owner">郑龙浩</div>
       <h1>《管理运筹学》期末真题提取与重点题库</h1>
@@ -1364,7 +1073,7 @@ html[data-theme="dark"] .doc-transport .step{color:#161b22}
       <div class="hero-badges">
         <span>🔴 期中两大题 = 锁死必考（已附完整验算）</span>
         <span>🔵 选择母题 75 张（覆盖全部 89 道原题：62 张「重点」＋3 张范围内非重点＋10 张灵敏度备查）</span>
-        <span>🟠 大题精讲 14 卡（含 5 个论述模板）</span>
+        <span>🟠 大题精讲 16 卡（含 2 道论述真题 × 4 个版本 ＋ 5 个万能模板）</span>
         <span>📁 单文件离线 HTML · 无外部依赖</span>
       </div>
     </header>
@@ -1377,7 +1086,7 @@ html[data-theme="dark"] .doc-transport .step{color:#161b22}
         <div class="stat"><b class="num">60 分</b>老师手写的大题模块分值合计（见下）</div>
       </div>
       <div class="panel">
-        <div class="tblwrap"><table class=""><thead><tr><th>题型/模块</th><th>照片手写内容</th><th>你的文字版 markdown 记录</th><th>核对结论</th></tr></thead><tbody><tr><td>单选题</td><td>10 × 1 = 10</td><td>10 个，每个 1 分，共 10 分</td><td>完全一致（10 分）</td></tr><tr><td>多选题</td><td>10 × 3? = 30（“3”旁有涂改痕迹）</td><td>15 个，每个 2 分，共 30 分</td><td>分值都是 30 分；题数是 10 题×3 分还是 15 题×2 分不一致。阅卷规则务必看试卷卷首（少选/错选是否给分）</td></tr><tr><td>大题 1</td><td>单纯形法 15</td><td>单纯形法 15 分</td><td>期中第 21 题就是 15 分单纯形，直接对应</td></tr><tr><td>大题 2</td><td>对偶问题 5</td><td>对偶问题 5 分</td><td>期中第 22 题就是 5 分写对偶并求最优解，直接对应</td></tr><tr><td>大题 3</td><td>最小生成树 5（旁边写“权和”）</td><td>最小生成树 5 分</td><td>期末重点落在求最小生成树与权数之和（作业6第12题对应）</td></tr><tr><td>大题 4</td><td>运输问题：最优值、最优解 15</td><td>权和运输问题最优值最优解 15 分（“权和”位置串行）</td><td>按照片分栏读，“权和”属于上面最小生成树；本项指运输问题的最优解与最优运费值（15分）</td></tr><tr><td>大题 5</td><td>建模，整数规划（选址，指派）10</td><td>建模，整数规划（选址，指派）10 分</td><td>完全一致：重点抓作业5选址建模 + 作业6指派建模</td></tr><tr><td>最后一项 10 分</td><td>“论述题”三字被划线，右侧有勾线并写“10”</td><td>论述题 10 分（无范围，随意发挥吧）</td><td>若去掉这一项总分只有 90 分；保留它（或替换成另一道 10 分题）才满 100 分。已备 5 个万能模板防身（见 D13）</td></tr><tr><td>明确排除</td><td>左侧写“灵敏度分析 ×”</td><td>文字版未写此条</td><td>作业4（10道选择+1道灵敏度大题）不做核心背诵；10道选择题仍全部收进题库末尾标「已排除·备查」</td></tr></tbody></table></div>
+        <div class="tblwrap"><table class=""><thead><tr><th>题型/模块</th><th>照片手写内容</th><th>你的文字版 markdown 记录</th><th>核对结论</th></tr></thead><tbody><tr><td>单选题</td><td>10 × 1 = 10</td><td>10 个，每个 1 分，共 10 分</td><td>完全一致（10 分）</td></tr><tr><td>多选题</td><td>10 × 3? = 30（“3”旁有涂改痕迹）</td><td>15 个，每个 2 分，共 30 分</td><td>分值都是 30 分；题数是 10 题×3 分还是 15 题×2 分不一致。阅卷规则务必看试卷卷首（少选/错选是否给分）</td></tr><tr><td>大题 1</td><td>单纯形法 15</td><td>单纯形法 15 分</td><td>期中第 21 题就是 15 分单纯形，直接对应</td></tr><tr><td>大题 2</td><td>对偶问题 5</td><td>对偶问题 5 分</td><td>期中第 22 题就是 5 分写对偶并求最优解，直接对应</td></tr><tr><td>大题 3</td><td>最小生成树 5（旁边写“权和”）</td><td>最小生成树 5 分</td><td>期末重点落在求最小生成树与权数之和（作业6第12题对应）</td></tr><tr><td>大题 4</td><td>运输问题：最优值、最优解 15</td><td>权和运输问题最优值最优解 15 分（“权和”位置串行）</td><td>按照片分栏读，“权和”属于上面最小生成树；本项指运输问题的最优解与最优运费值（15分）</td></tr><tr><td>大题 5</td><td>建模，整数规划（选址，指派）10</td><td>建模，整数规划（选址，指派）10 分</td><td>完全一致：重点抓作业5选址建模 + 作业6指派建模</td></tr><tr><td>最后一项 10 分</td><td>“论述题”三字被划线，右侧有勾线并写“10”</td><td>论述题 10 分（无范围，随意发挥吧）</td><td>若去掉这一项总分只有 90 分；保留它（或替换成另一道 10 分题）才满 100 分。论述题题目范围已确认：2 道备选，各给 4 个版本答案（见 D15、D16）；另备 5 个万能模板兜底（见 D13）</td></tr><tr><td>明确排除</td><td>左侧写“灵敏度分析 ×”</td><td>文字版未写此条</td><td>作业4（10道选择+1道灵敏度大题）不做核心背诵；10道选择题仍全部收进题库末尾标「已排除·备查」</td></tr></tbody></table></div>
         <div class="scope-warn"><b>信息可靠性边界：</b>“老师只从作业1–6、知识测验、期中出题，且期中大题必在期末出现”为你确认的考试口径；另附的考试重点材料给出了具体考点方向。因此本库把“期中两道大题”标为 <b>P0 锁死必考</b>（按你的确认执行），其他题按来源与匹配度分层，不虚构额外概率百分比。对多选题题数和最后 10 分题型，由于原图与文字版有出入，建议你考前再找同学随口确认一句即可。</div>
       </div>
     </section>
@@ -1389,7 +1098,7 @@ html[data-theme="dark"] .doc-transport .step{color:#161b22}
           <li><b>先拿锁死的 20 分（纯熟到闭卷算对）：</b>期中第 21 题单纯形（<a class="refchip big" href="#D01">D01</a>）＋ 第 22 题对偶（<a class="refchip big" href="#D02">D02</a>）。记住结论只是兜底，必须能把中间单纯形表推出来。</li>
           <li><b>再背大题 P1 核心：</b>作业2单纯形（<a class="refchip big" href="#D03">D03</a>）→ 运输作业5（<a class="refchip big" href="#D08">D08</a>，205 元）与测验运输（<a class="refchip big" href="#D09">D09</a>，244 元、多重最优）→ 最小生成树（<a class="refchip big" href="#D07">D07</a>，权和 12）→ 选址建模（<a class="refchip big" href="#D10">D10</a>）与指派建模（<a class="refchip big" href="#D11">D11</a>）→ 混合约束写对偶（<a class="refchip big" href="#D05">D05</a>）。</li>
           <li><b>选择题先刷标「重点」的 62 张卡，再扫 3 张范围内非重点卡：</b>重点看 C10（基本可行解五选项版本坑）、C09（检验数读对偶 y*）、C06/C08/C36（对偶解与性质）、C19/C21/C02（标准型不同选项版本答案不同）、C47/C51/C52（闭回路/检验数/基变量个数）。作业 4 的 10 道灵敏度题已收进末尾「已排除·备查」，不用背。</li>
-          <li><b>最后留 20 分钟过防漏项：</b>D13 五个论述模板 + 大 M 系数表 + D04 大 M 法流程。灵敏度分析不背。</li>
+          <li><b>最后留 20 分钟过防漏项：</b><a class="refchip big" href="#D15">D15</a>、<a class="refchip big" href="#D16">D16</a> 两道论述题（各 4 个版本，挑一版背熟）+ D13 五个万能模板兜底 + 大 M 系数表 + D04 大 M 法流程。灵敏度分析不背。</li>
         </ol>
       </div>
     </section>
@@ -1403,9 +1112,9 @@ html[data-theme="dark"] .doc-transport .step{color:#161b22}
     <section id="sec-big" class="block">
       <h2 class="sec-title">3. 大题题库（期中锁死必考 ＋ 按模块从作业/测验提取）</h2>
       <p class="sec-desc">原则：期中两道大题置顶为 P0；P1 按你写的模块从作业 1–6 提取对应大题，并把同属 100% 出题池、正中运输模块的知识测验大题一并纳入核心；P2 放变体与防漏题。</p>
-      <div class="panel"><h3 style="margin-top:0;color:var(--blue2)">大题总览与最终答案速览</h3><div class="tblwrap"><table class="big-ov"><thead><tr><th>跳转</th><th>考试模块</th><th>优先级</th><th>题目</th><th>最终答案速览（先背红框结论）</th></tr></thead><tbody><tr><td><a class="quicklink" href="#D01">D01</a></td><td>单纯形法 15 分</td><td><span class="prio-inline prio-lock">P0 锁死必考</span></td><td>期中第 21 题：用单纯形法求最优解与最优值</td><td>x*=(3/2, 0, 2)，z*=15</td></tr><tr><td><a class="quicklink" href="#D02">D02</a></td><td>对偶问题 5 分</td><td><span class="prio-inline prio-lock">P0 锁死必考</span></td><td>期中第 22 题：写出对偶问题并求对偶最优解</td><td>y*=(3/4, 0, 3/4)，w*=15</td></tr><tr><td><a class="quicklink" href="#D03">D03</a></td><td>单纯形法 15 分</td><td><span class="prio-inline prio-core">P1 核心题库</span></td><td>作业 2 第 11 题：单纯形法（与作业 1 图解模型同构）</td><td>x*=(50,250)，z*=27500</td></tr><tr><td><a class="quicklink" href="#D04">D04</a></td><td>单纯形法变体（大M/两阶段）</td><td><span class="prio-inline prio-alt">P2 变体保底</span></td><td>作业 2 第 12 题：大 M 法或两阶段法</td><td>x*=(250,100)，Z_min=800</td></tr><tr><td><a class="quicklink" href="#D05">D05</a></td><td>对偶问题 5 分</td><td><span class="prio-inline prio-core">P1 核心题库</span></td><td>作业 3 第 11 题：混合约束写对偶模型</td><td>min 440y1−100y2+200y3（见模型），y1,y2≥0、y3自由</td></tr><tr><td><a class="quicklink" href="#D06">D06</a></td><td>对偶问题（互补松弛保底）</td><td><span class="prio-inline prio-alt">P2 变体保底</span></td><td>作业 3 第 12 题：互补松弛定理求原问题最优解</td><td>x*=(0,6,0,2)，z*=14</td></tr><tr><td><a class="quicklink" href="#D07">D07</a></td><td>最小生成树 5 分（权和）</td><td><span class="prio-inline prio-core">P1 核心题库</span></td><td>作业 6 第 12 题：画最小支撑树并求权和</td><td>选边共6条，权和 W=12</td></tr><tr><td><a class="quicklink" href="#D08">D08</a></td><td>运输问题最优值、最优解 15 分</td><td><span class="prio-inline prio-core">P1 核心题库</span></td><td>作业 5 第 11 题：表上作业法求最小运费</td><td>x12=50,x24=30,x31=40,x33=25,x34=5，最小运费205</td></tr><tr><td><a class="quicklink" href="#D09">D09</a></td><td>运输问题最优值、最优解 15 分</td><td><span class="prio-inline prio-core">P1 核心（测验池）</span></td><td>知识测验第 9 题：运输问题（含多重最优解）</td><td>Z_min=244（有多重最优，两组方案均可）</td></tr><tr><td><a class="quicklink" href="#D10">D10</a></td><td>整数规划建模 10 分（选址）</td><td><span class="prio-inline prio-core">P1 核心题库</span></td><td>作业 5 第 12 题：选址 0-1 规划建模</td><td>只建模：0-1变量 + 利润max + 预算≤800及三条区域约束</td></tr><tr><td><a class="quicklink" href="#D11">D11</a></td><td>整数规划建模 10 分（指派）</td><td><span class="prio-inline prio-core">P1 核心题库</span></td><td>作业 6 第 13 题：指派问题 0-1 建模</td><td>min总耗时 + 每行和=1、每列和=1 + xij∈{0,1}</td></tr><tr><td><a class="quicklink" href="#D12">D12</a></td><td>整数规划建模防漏（排班）</td><td><span class="prio-inline prio-alt">P2 防漏备选</span></td><td>作业 2 第 13 题：公交班次排班整数建模</td><td>min Σxi，相邻两班之和≥各时段需求（循环衔接）</td></tr><tr><td><a class="quicklink" href="#D13">D13</a></td><td>论述题 / 10 分主观题（标注存疑）</td><td><span class="prio-inline prio-warn">范围存疑·保底模板</span></td><td>论述/简答万能背诵模板（覆盖范围无指定内容）</td><td>5个模板：建模三步、原始vs对偶单纯形、对偶/影子价格、表上作业法、MST</td></tr><tr><td><a class="quicklink" href="#D14">D14</a></td><td>备查：作业1图解法原题（未列大题范围）</td><td><span class="prio-inline prio-alt">备查（非大题清单）</span></td><td>作业 1 第 11 题：图解法两小题（备查）</td><td>(1)(50,250) z=27500；(2)(250,100) Z=800</td></tr></tbody></table></div></div>
+      <div class="panel"><h3 style="margin-top:0;color:var(--blue2)">大题总览与最终答案速览</h3><div class="tblwrap"><table class="big-ov"><thead><tr><th>跳转</th><th>考试模块</th><th>优先级</th><th>题目</th><th>最终答案速览（先背红框结论）</th></tr></thead><tbody><tr><td><a class="quicklink" href="#D01">D01</a></td><td>单纯形法 15 分</td><td><span class="prio-inline prio-lock">P0 锁死必考</span></td><td>期中第 21 题：用单纯形法求最优解与最优值</td><td>x*=(3/2, 0, 2)，z*=15</td></tr><tr><td><a class="quicklink" href="#D02">D02</a></td><td>对偶问题 5 分</td><td><span class="prio-inline prio-lock">P0 锁死必考</span></td><td>期中第 22 题：写出对偶问题并求对偶最优解</td><td>y*=(3/4, 0, 3/4)，w*=15</td></tr><tr><td><a class="quicklink" href="#D03">D03</a></td><td>单纯形法 15 分</td><td><span class="prio-inline prio-core">P1 核心题库</span></td><td>作业 2 第 11 题：单纯形法（与作业 1 图解模型同构）</td><td>x*=(50,250)，z*=27500</td></tr><tr><td><a class="quicklink" href="#D04">D04</a></td><td>单纯形法变体（大M/两阶段）</td><td><span class="prio-inline prio-alt">P2 变体保底</span></td><td>作业 2 第 12 题：大 M 法或两阶段法</td><td>x*=(250,100)，Z_min=800</td></tr><tr><td><a class="quicklink" href="#D05">D05</a></td><td>对偶问题 5 分</td><td><span class="prio-inline prio-core">P1 核心题库</span></td><td>作业 3 第 11 题：混合约束写对偶模型</td><td>min 440y1−100y2+200y3（见模型），y1,y2≥0、y3自由</td></tr><tr><td><a class="quicklink" href="#D06">D06</a></td><td>对偶问题（互补松弛保底）</td><td><span class="prio-inline prio-alt">P2 变体保底</span></td><td>作业 3 第 12 题：互补松弛定理求原问题最优解</td><td>x*=(0,6,0,2)，z*=14</td></tr><tr><td><a class="quicklink" href="#D07">D07</a></td><td>最小生成树 5 分（权和）</td><td><span class="prio-inline prio-core">P1 核心题库</span></td><td>作业 6 第 12 题：画最小支撑树并求权和</td><td>选边共6条，权和 W=12</td></tr><tr><td><a class="quicklink" href="#D08">D08</a></td><td>运输问题最优值、最优解 15 分</td><td><span class="prio-inline prio-core">P1 核心题库</span></td><td>作业 5 第 11 题：表上作业法求最小运费</td><td>x12=50,x24=30,x31=40,x33=25,x34=5，最小运费205</td></tr><tr><td><a class="quicklink" href="#D09">D09</a></td><td>运输问题最优值、最优解 15 分</td><td><span class="prio-inline prio-core">P1 核心（测验池）</span></td><td>知识测验第 9 题：运输问题（含多重最优解）</td><td>Z_min=244（有多重最优，两组方案均可）</td></tr><tr><td><a class="quicklink" href="#D10">D10</a></td><td>整数规划建模 10 分（选址）</td><td><span class="prio-inline prio-core">P1 核心题库</span></td><td>作业 5 第 12 题：选址 0-1 规划建模</td><td>只建模：0-1变量 + 利润max + 预算≤800及三条区域约束</td></tr><tr><td><a class="quicklink" href="#D11">D11</a></td><td>整数规划建模 10 分（指派）</td><td><span class="prio-inline prio-core">P1 核心题库</span></td><td>作业 6 第 13 题：指派问题 0-1 建模</td><td>min总耗时 + 每行和=1、每列和=1 + xij∈{0,1}</td></tr><tr><td><a class="quicklink" href="#D12">D12</a></td><td>整数规划建模防漏（排班）</td><td><span class="prio-inline prio-alt">P2 防漏备选</span></td><td>作业 2 第 13 题：公交班次排班整数建模</td><td>min Σxi，相邻两班之和≥各时段需求（循环衔接）</td></tr><tr><td><a class="quicklink" href="#D13">D13</a></td><td>论述题 / 10 分主观题（标注存疑）</td><td><span class="prio-inline prio-warn">范围存疑·保底模板</span></td><td>论述/简答万能背诵模板（覆盖范围无指定内容）</td><td>5个模板：建模三步、原始vs对偶单纯形、对偶/影子价格、表上作业法、MST</td></tr><tr><td><a class="quicklink" href="#D15">D15</a></td><td>论述题（题目①，10 分）</td><td><span class="prio-inline prio-warn">论述题 · 4 个版本</span></td><td>线性规划在企业资源优化配置中的核心价值、局限性与实际应用的关键问题</td><td>价值：统筹资源 / 求最优 / 影子价格 / 灵敏度；局限：线性、确定、连续、单目标静态、依赖数据；注意：建模、数据、假设检验、灵敏度解释、结合定性</td></tr><tr><td><a class="quicklink" href="#D16">D16</a></td><td>论述题（题目②，10 分）</td><td><span class="prio-inline prio-warn">论述题 · 4 个版本</span></td><td>线性规划的优势与不足，以及在实际应用中可能面临的问题</td><td>优势：简洁严谨 / 算法成熟 / 信息丰富 / 应用广；不足：线性、确定、连续、单目标静态、依赖数据；问题：建模、数据、规模、沟通、更新、非技术因素</td></tr><tr><td><a class="quicklink" href="#D14">D14</a></td><td>备查：作业1图解法原题（未列大题范围）</td><td><span class="prio-inline prio-alt">备查（非大题清单）</span></td><td>作业 1 第 11 题：图解法两小题（备查）</td><td>(1)(50,250) z=27500；(2)(250,100) Z=800</td></tr></tbody></table></div></div>
       <div class="filterbar">
-        <label>优先级筛选 <select id="bigPrioFilter"><option value="all">全部优先级</option><option value="lock">仅 P0 锁死必考</option><option value="core">仅 P1 核心题库</option><option value="alt">仅 P2 变体/备选/备查</option><option value="warn">仅范围存疑模板</option></select></label>
+        <label>优先级筛选 <select id="bigPrioFilter"><option value="all">全部优先级</option><option value="lock">仅 P0 锁死必考</option><option value="core">仅 P1 核心题库</option><option value="alt">仅 P2 变体/备选/备查</option><option value="warn">仅论述题 / 万能模板</option></select></label>
         <button class="btn" id="btnBigOpenCore">展开 P0+P1 大题答案</button>
         <span class="count-pill" id="bigVisibleCount"></span>
       </div>
@@ -1756,10 +1465,11 @@ s.t.　x₁ + x₆ ≥ 60　（班次1在岗：第6班上班者与第1班上班�
     <div class="badges"><span class="badge b-prio-warn">范围存疑·保底模板</span><span class="badge b-module">论述题 / 10 分主观题（标注存疑）</span></div>
     <label class="master"><input type="checkbox" class="master-chk" data-mid="D13">已掌握</label>
   </div>
-  <h3 class="qtitle"><span class="qid">D13</span> 论述/简答万能背诵模板（覆盖范围无指定内容）</h3>
+  <h3 class="qtitle"><span class="qid">D13</span> 论述/简答万能背诵模板（兜底备用 · 论述题目已确认见 D15、D16）</h3>
   <div class="sources">来源：你记录的考试范围文字版 + 照片手写批注；素材取自作业 1、3、5、6 原题与考试重点材料</div>
   <div class="qbody"><p>你的文字版记录：<b>“论述题 10 分（无范围，随意发挥吧）”</b>。</p>
-<p class="warn-box">照片原图里“论述题”三个字被横线划掉，右侧又打了一个勾形线并写了“10”。若把这一项整项去掉，其余各项（单选10+多选30+15+5+5+15+10）加起来只有 <b>90 分</b>；只有保留某道 10 分题总分才是 <b>100 分</b>。因此最稳妥判断是：期末仍有最后一道约 10 分的主观/综合题，但是否叫“论述题”存在记录歧义（也可能是把原“论述题”划掉后改叫简答/分析题）。下面给 5 个从作业原题与老师重点直接提炼的背诵模板，考前花 20 分钟过一遍即可覆盖。</p></div>
+<p class="warn-box">照片原图里“论述题”三个字被横线划掉，右侧又打了一个勾形线并写了“10”。若把这一项整项去掉，其余各项（单选10+多选30+15+5+5+15+10）加起来只有 <b>90 分</b>；只有保留某道 10 分题总分才是 <b>100 分</b>。因此最稳妥判断是：期末仍有最后一道约 10 分的主观/综合题，但是否叫“论述题”存在记录歧义（也可能是把原“论述题”划掉后改叫简答/分析题）。下面给 5 个从作业原题与老师重点直接提炼的背诵模板，考前花 20 分钟过一遍即可覆盖。</p>
+<p class="note">后续更新：论述题题目范围现已确认，共 2 道备选，见 <a href="#D15">D15</a>、<a href="#D16">D16</a>（每道 4 个版本答案、均不少于 200 字）。本卡 5 个模板继续保留，作为记不牢时的兜底素材。</p></div>
   <details class="answer-box"><summary>查看完整解答与得分点（点击展开/收起）</summary>
     <div class="answer-inner">
 <div class="essay"><h4>模板 1：线性规划建模的三大步骤（作业 1 第 12 题原题）</h4>
@@ -1773,6 +1483,50 @@ s.t.　x₁ + x₆ ≥ 60　（班次1在岗：第6班上班者与第1班上班�
 <div class="essay"><h4>模板 5：最小生成树的概念与求法（作业 6、考试重点）</h4>
 <p>① 树是连通且无圈的图，n 个顶点的树恰有 n−1 条边；② 在赋权连通无向图中，包含全部顶点且边权之和最小的生成树称为最小生成树（最小支撑树）；③ 求法一（避圈法/Kruskal）：把边按权数从小到大排序，依次选入不与已选边构成圈的边，直到选够 n−1 条；④ 求法二（破圈法）：每次在图中任找一个圈，删去圈中权数最大的一条边，反复进行直到图中无圈为止。</p></div>
 </div>
+  </details>
+</article>
+<article class="qcard bigcard prio-warn" id="D15" data-module="论述题（已确认题目①）" data-prio="warn">
+  <div class="qhead">
+    <div class="badges"><span class="badge b-prio-warn">论述题 · 已确认题目</span><span class="badge b-module">论述题 · 不少于 200 字 · 4 个版本</span></div>
+    <label class="master"><input type="checkbox" class="master-chk" data-mid="D15">已掌握</label>
+  </div>
+  <h3 class="qtitle"><span class="qid">D15</span> 论述题①：线性规划在企业资源优化配置中的核心价值、局限性与应用关键问题</h3>
+  <div class="sources">来源：你确认的管理运筹学期末论述题范围；答案按 4 个版本撰写（每版均超过 200 字）</div>
+  <div class="qbody"><p><b>题目：</b>谈谈线性规划在企业资源优化配置中的核心价值与局限性以及在实际应用中需要注意的关键问题。（不少于 200 字）</p>
+  <p class="note">四个版本均超过 200 字且可独立成篇，考场上任选一版写全即可：版本一稳妥全面，版本二分点清晰，版本三有例子更显充实，版本四最短最好背。按“核心概念 → 价值/优势 → 局限/不足 → 注意问题/实际问题”的骨架展开，踩点给分。</p></div>
+  <details class="answer-box"><summary>查看完整解答与得分点（点击展开/收起）</summary>
+    <div class="answer-inner">
+      <div class="essay"><h4>版本一｜标准考场版（总—分—总，约 480 字）</h4>
+<p>线性规划是在一组线性约束条件下，使线性目标函数达到最优的数学方法，在企业资源优化配置中具有重要的核心价值。第一，它把企业有限的资金、设备、人力、原材料和时间等资源统一纳入由决策变量、目标函数和约束条件构成的模型，使资源配置从经验判断走向定量优化；第二，它能在全部可行方案中系统比较并求出最优方案，回答生产什么、生产多少、如何分配的问题，减少资源闲置与浪费；第三，对偶理论与影子价格揭示了资源的边际贡献，为企业判断某种资源是否值得购入以及如何定价提供依据；第四，灵敏度分析能说明参数变化时最优方案的变化范围，提高决策的适应性。但其局限性也很明显：目标函数与约束条件必须是线性的，变量可以连续取值，参数被视为确定已知，且通常为单一目标和静态模型；而企业实际中普遍存在非线性关系、需求波动、整数要求和多目标冲突，模型容易失真。因此应用中要注意：正确界定问题并合理设定决策变量；约束条件完整且不重复、不遗漏；参数数据真实可靠；检验线性、比例性、可加性与确定性假设是否成立；重视灵敏度分析和影子价格的经济解释；把定量结果与定性因素、实施条件结合，由管理者审核后使用。</p></div>
+      <div class="essay"><h4>版本二｜分点速记版（①②③ 好背好写，约 420 字）</h4>
+<p>①核心价值：一是统筹资源，用决策变量、目标函数和约束条件把资金、设备、人力、物料等稀缺资源写进同一个模型，使配置有据可依；二是求得最优，在可行域内系统比较所有可行方案，找到利润最大或成本最小的方案；三是指明资源价值，对偶最优解即影子价格，反映增加一单位资源带来的目标增量，可指导资源购入与定价；四是适应变化，灵敏度分析给出参数变动时最优解的稳定范围。②主要局限：线性假设过强，实际中常有固定成本、规模报酬、批量折扣等非线性关系；确定性假设忽略价格、需求、成本的随机波动；变量可连续取值，无法直接处理人员、设备台数等整数要求；多为单目标、静态模型，难以反映多目标权衡和长期动态变化；结果还依赖数据质量和建模水平。③应用注意：建模前厘清问题，变量定义清楚，约束不重不漏；保证数据来源可靠、口径一致；检验比例性、可加性、连续性、确定性等假设；求解后做灵敏度分析与影子价格解释；结果需与定性因素、实施条件结合，不能把模型输出当作唯一决策依据。</p></div>
+      <div class="essay"><h4>版本三｜结合企业实例版（以工厂产品组合为例，约 420 字）</h4>
+<p>例如某工厂用线性规划安排甲、乙两种产品的日产量：以利润最大为目标，以原料、工时、设备台时和市场需求为约束，求得最优产品组合。这正是线性规划在企业资源配置中的核心价值——把分散的资源约束集中量化，在可行方案中找出最优。同时借助对偶影子价格，可以判断哪种资源是瓶颈、是否值得追加采购；借助灵敏度分析可知原料或售价变动多少时原方案仍然最优。但线性规划也有局限：若企业存在固定开工费用、批量采购折扣或单位成本随产量变化，目标或约束就不再是线性的；若市场需求和价格不确定，确定性模型可能给出不稳健的方案；若要求设备台数、班次人数为整数，还需借助整数规划；若要兼顾利润、质量、环保等多个目标，单一目标模型也难以胜任。因此实际应用中要注意：先把问题边界和决策变量定义清楚，保证约束不重不漏；保证工艺系数、成本、价格等数据准确；检验模型假设是否成立；求解后必做灵敏度分析和结果解释；最终方案还要考虑资金、组织、市场等非模型因素，由决策者综合判断。</p></div>
+      <div class="essay"><h4>版本四｜精简保底版（刚过 200 字，约 270 字）</h4>
+<p>线性规划的核心价值在于：把企业有限的资金、设备、人力等资源用决策变量、目标函数和线性约束统一建模，在可行方案中求得最优配置；并通过影子价格说明资源的边际贡献，通过灵敏度分析说明参数变化时最优方案的适应范围。其局限性在于：要求目标和约束均为线性、参数已知且确定、变量可连续取值，且多为单一目标的静态模型，难以完全反映实际中的非线性、不确定性、整数要求和多目标冲突。实际应用中需注意：正确界定问题、选好变量、约束不重不漏；保证数据真实可靠；检验模型假设是否成立；做好灵敏度分析和结果的经济解释；并把定量结果与定性因素、管理经验结合，经审核后再实施。</p></div>
+    </div>
+  </details>
+</article>
+<article class="qcard bigcard prio-warn" id="D16" data-module="论述题（已确认题目②）" data-prio="warn">
+  <div class="qhead">
+    <div class="badges"><span class="badge b-prio-warn">论述题 · 已确认题目</span><span class="badge b-module">论述题 · 不少于 200 字 · 4 个版本</span></div>
+    <label class="master"><input type="checkbox" class="master-chk" data-mid="D16">已掌握</label>
+  </div>
+  <h3 class="qtitle"><span class="qid">D16</span> 论述题②：线性规划的优势、不足与实际应用中的问题</h3>
+  <div class="sources">来源：你确认的管理运筹学期末论述题范围；答案按 4 个版本撰写（每版均超过 200 字）</div>
+  <div class="qbody"><p><b>题目：</b>谈谈线性规划的优势与不足，以及在实际应用中可能面临的问题。（不少于 200 字）</p>
+  <p class="note">四个版本均超过 200 字且可独立成篇，考场上任选一版写全即可：版本一稳妥全面，版本二分点清晰，版本三有例子更显充实，版本四最短最好背。按“核心概念 → 价值/优势 → 局限/不足 → 注意问题/实际问题”的骨架展开，踩点给分。</p></div>
+  <details class="answer-box"><summary>查看完整解答与得分点（点击展开/收起）</summary>
+    <div class="answer-inner">
+      <div class="essay"><h4>版本一｜标准考场版（优势—不足—实际问题，约 470 字）</h4>
+<p>线性规划的优势主要有：第一，模型形式简洁、理论严谨，目标函数和约束条件都是线性函数，结构规范，便于建模与交流；第二，求解方法成熟，单纯形法及其改进算法能有效求解较大规模问题，计算速度快、结果可靠；第三，给出的信息丰富，不仅能得到最优解和最优值，还能通过检验数、对偶解、影子价格和灵敏度分析，说明资源的边际价值、最优方案的稳定范围以及参数变化的影响；第四，应用广泛，可用于生产计划、配料、运输、指派、排班、投资组合等资源分配问题。其不足主要有：一是线性假设强，现实中的非线性关系只能近似处理；二是确定性和静态假设，难以反映随机因素与多期动态变化；三是连续变量假设，不能直接满足整数要求；四是通常只设单一目标，难以处理多目标冲突；五是模型质量依赖数据与建模者，可能出现“数学最优但实际不可行”。在实际应用中可能面临的问题有：问题识别与决策变量设定困难；参数估计困难、数据质量不高；模型约束繁多，可能出现冗余或数值误差；求解结果需要正确解读并与决策者沟通；环境变化后模型需要更新；此外还受实施成本、组织接受程度和伦理规范等非技术因素制约。</p></div>
+      <div class="essay"><h4>版本二｜分点速记版（优势 / 不足 / 问题三段，约 370 字）</h4>
+<p>优势：①表达简洁、理论完备，线性模型目标明确、约束清楚；②算法成熟高效，单纯形法、对偶单纯形法适合求解较大规模问题；③结果信息量大，除最优解外，检验数、对偶解（影子价格）、灵敏度分析能揭示资源价值与方案的稳定范围；④通用性强，可用于生产、运输、配料、排班、投资等各类资源配置问题。不足：①线性假设强，难以刻画固定费用、规模报酬、折扣等非线性关系；②确定性假设，忽略参数波动与风险；③连续变量假设，整数决策需另用整数规划；④多为单目标、静态模型，难以反映多目标冲突和动态变化；⑤求解结果依赖数据与建模水平，可能存在模型失真。实际问题：①问题界定和变量定义难；②成本、价格、需求等参数难准确获取；③模型规模大、约束可能冗余、计算有误差；④结果解读和与管理者沟通难；⑤外部环境变化后模型需重新修订；⑥还要考虑实施成本、组织配合和伦理等非技术因素。</p></div>
+      <div class="essay"><h4>版本三｜结合企业实例版（以运输问题为例，约 380 字）</h4>
+<p>以运输问题为例：把各产地到各销地的运量设为变量，以总运费最小为目标，以产量约束、销量约束和运量非负为约束，用表上作业法求得最优调运方案。这体现了线性规划的优势：模型清晰、算法成熟（最小元素法或伏格尔法给初始方案，位势法或闭回路法检验调整），能迅速给出最优调运方案及最省运费。但线性规划也有不足：若运费随运量增加给予折扣，或存在固定运输费用，运费与运量就不是线性关系；若产量、销量、运价具有不确定性，确定性模型就可能失效；若运量必须整批运输，还需整数规划；若还要兼顾时效、服务水平和碳排放，单一运费目标也不够。实际应用中可能面临的问题包括：产销数据与运价难以准确统计；路线、供需关系复杂导致约束遗漏或重复；模型出现多重最优解或退化时不易解释；方案落地还受运输组织、合同和协调成本影响。因此要重视数据核查、模型假设检验、灵敏度分析和结果解释，并与实际管理结合。</p></div>
+      <div class="essay"><h4>版本四｜精简保底版（刚过 200 字，约 290 字）</h4>
+<p>线性规划的优势在于：模型简洁规范、理论严谨；单纯形法等算法成熟高效，能求解较大规模问题；除最优解外还能给出检验数、对偶解（影子价格）和灵敏度分析，揭示资源价值与最优方案的稳定范围；应用范围广，适合生产、运输、配料、排班等资源配置问题。其不足在于：要求目标与约束均为线性、参数确定已知、变量可连续取值，且多为单目标静态模型，难以反映非线性、不确定性、整数要求、多目标冲突和动态变化，模型质量还依赖数据与建模水平。实际应用中可能面临：问题界定和变量定义难；数据与参数获取难；模型规模大、约束易冗余；结果解读与沟通难；环境变化后需重新建模；以及实施成本、组织接受度和伦理等非技术问题。</p></div>
+    </div>
   </details>
 </article>
 <article class="qcard bigcard prio-alt" id="D14" data-module="备查：作业1图解法原题（未列大题范围）" data-prio="alt">
@@ -2557,15 +2311,6 @@ s.t.　x₁ + x₆ ≥ 60　（班次1在岗：第6班上班者与第1班上班�
   <h1>计算机网络-期末重点</h1>
   <p class="sub">精简版＝原版简答题＋论述/应用大题 ｜ 全面版＝选择题＋补充＋图＋大题＋考场提醒</p>
 </header>
-<div class="bar">
-    <div class="segment">
-      <button type="button" class="seg-btn on" data-mode="lite">精简版</button>
-      <button type="button" class="seg-btn" data-mode="full">全面版</button>
-    </div>
-    <button type="button" class="btn" id="hideAll">隐藏全部答案</button>
-    <button type="button" class="btn on" id="hlToggle">重点高亮：开</button>
-    
-</div>
 <div class="navrow" id="catNav"></div>
   <div class="quickrow" id="quickNavCn"></div>
   <div class="legend">
@@ -2947,12 +2692,12 @@ s.t.　x₁ + x₆ ≥ 60　（班次1在岗：第6班上班者与第1班上班�
 <div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div>
 </article>
 <article class="card" id="card-lite-e3" data-sec="论述题" data-search="开放题（每套卷 1 道，论述题之一）  
- 结合自己的学习情况 和 专业来写（可结合大数据管理与应用专业，写网络 / 数据在专业里的应用） 
+ 结合自己的学习情况 和 专业来写（可结合自己的专业，写网络 / 数据在专业里的应用） 
   底线： 只写专业不碰课程不行，只写课程不碰专业也不行 
  ">
 <div class="card-head"><div class="q-title"><span class="q-num">3</span><span class="q-text">开放题（每套卷 1 道，论述题之一）</span><span class="q-tag">论述题</span></div><button type="button" class="ans-btn" data-act="toggle" title="隐藏或显示答案">隐藏答案</button></div>
 <div class="answer"><ul>
-<li>结合自己的学习情况<strong>和</strong>专业来写（可结合大数据管理与应用专业，写网络 / 数据在专业里的应用）</li>
+<li>结合自己的学习情况<strong>和</strong>专业来写（可结合自己的专业，写网络 / 数据在专业里的应用）</li>
 <li><mark class="hl-must">底线：</mark>只写专业不碰课程不行，只写课程不碰专业也不行</li>
 </ul></div>
 <div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div>
@@ -5399,12 +5144,12 @@ s.t.　x₁ + x₆ ≥ 60　（班次1在岗：第6班上班者与第1班上班�
 <div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div>
 </article>
 <article class="card" id="card-full-e3" data-sec="论述题" data-search="开放题（每套卷 1 道，论述题之一）  
- 结合自己的学习情况 和 专业来写（可结合大数据管理与应用专业，写网络 / 数据在专业里的应用） 
+ 结合自己的学习情况 和 专业来写（可结合自己的专业，写网络 / 数据在专业里的应用） 
   底线： 只写专业不碰课程不行，只写课程不碰专业也不行 
  ">
 <div class="card-head"><div class="q-title"><span class="q-num">3</span><span class="q-text">开放题（每套卷 1 道，论述题之一）</span><span class="q-tag">论述题</span></div><button type="button" class="ans-btn" data-act="toggle" title="隐藏或显示答案">隐藏答案</button></div>
 <div class="answer"><ul>
-<li>结合自己的学习情况<strong>和</strong>专业来写（可结合大数据管理与应用专业，写网络 / 数据在专业里的应用）</li>
+<li>结合自己的学习情况<strong>和</strong>专业来写（可结合自己的专业，写网络 / 数据在专业里的应用）</li>
 <li><mark class="hl-must">底线：</mark>只写专业不碰课程不行，只写课程不碰专业也不行</li>
 </ul></div>
 <div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div>
@@ -5813,594 +5558,6 @@ s.t.　x₁ + x₆ ≥ 60　（班次1在岗：第6班上班者与第1班上班�
 </div></main>
 </div>
 </section>
-<section class="doc-view doc-cn-overview" id="doc-cn-overview" hidden>
-<div class="wrap">
-<div class="owner">郑龙浩</div>
-
-  <header>
-    <p class="kicker">期末复习 · 串讲划重点</p>
-    <h1>计算机网络期末考点全览</h1>
-    <p class="lede">老师把要考的点逐页画完了。这里按题型汇成一页：<b>选择会判断 · 简答会背 · 论述会写 · 应用会做</b>。</p>
-
-    <figure class="fig" data-visual-id="exam-structure" data-visual-title="试卷结构与题量" data-visual-type="题量比例条" data-visual-relation="一套卷共32题：选择20＋简答6＋论述2＋应用4" data-visual-source="一共是20个选择，六个简答，两个论述和四个应用">
-      <div class="exambar" role="img" aria-label="题量比例：选择20、简答6、论述2、应用4">
-        <span class="seg" style="flex:20;background:var(--c-choice-bg);color:var(--c-choice)">20</span>
-        <span class="seg" style="flex:6;background:var(--c-short-bg);color:var(--c-short)">6</span>
-        <span class="seg" style="flex:2;background:var(--c-essay-bg);color:var(--c-essay)">2</span>
-        <span class="seg" style="flex:4;background:var(--c-app-bg);color:var(--c-app)">4</span>
-      </div>
-      <div class="legend">
-        <span><i style="background:var(--c-choice)"></i>选择 20</span>
-        <span><i style="background:var(--c-short)"></i>简答 6</span>
-        <span><i style="background:var(--c-essay)"></i>论述 2</span>
-        <span><i style="background:var(--c-app)"></i>应用 4</span>
-      </div>
-    </figure>
-
-    <div class="insight"><span class="tag">出题风格</span>出题人按课堂内容、结合现实生活出应用类题，选择题也不例外——光背没用，得会往知识上套。</div>
-  </header>
-
-  <section class="part" id="part-01">
-    <div class="part-head">
-      <span class="part-num">PART 01</span><h2>选择题 · 会判断</h2>
-      <p class="part-sub">给场景、给定义、给地址，都能选对。</p>
-    </div>
-
-    <div class="card">
-      <h3>网络分类：按覆盖范围判断 <span class="badge b-choice">选择</span></h3>
-      <p>四类网络按覆盖范围从小到大排列，给出现实场景要能选对类型。</p>
-      <figure class="fig" data-visual-id="network-scope-ladder" data-visual-title="按覆盖范围判断网络类型" data-visual-type="对照阶梯图" data-visual-relation="范围由小到大：个人区域网→局域网→城域网→广域网；一栋楼命中局域网，10米内设备互联命中个人区域网" data-visual-source="城域网是一个城市的网；一个楼怎么可能成广域网；电脑和平板在10米内连起来">
-        <div class="figwrap wide"><svg viewBox="0 0 560 236" role="img" aria-label="网络覆盖范围阶梯图">
-          <rect x="14" y="104" width="126" height="88" rx="10" fill="var(--accent)" fill-opacity="0.10" stroke="var(--accent)" stroke-opacity="0.45"/>
-          <rect x="154" y="74" width="126" height="118" rx="10" fill="var(--accent)" fill-opacity="0.15" stroke="var(--accent)" stroke-opacity="0.45"/>
-          <rect x="294" y="44" width="126" height="148" rx="10" fill="var(--accent)" fill-opacity="0.22" stroke="var(--accent)" stroke-opacity="0.45"/>
-          <rect x="434" y="14" width="126" height="178" rx="10" fill="var(--accent)" fill-opacity="0.32" stroke="var(--accent)" stroke-opacity="0.45"/>
-          <g text-anchor="middle" font-weight="700" font-size="17" fill="var(--text)">
-            <text x="77" y="134">个人区域网</text>
-            <text x="217" y="104">局域网</text>
-            <text x="357" y="74">城域网</text>
-            <text x="497" y="44">广域网</text>
-          </g>
-          <g text-anchor="middle" font-size="13" fill="var(--muted)">
-            <text x="77" y="158">10 米内设备互联</text>
-            <text x="77" y="178">例：电脑 ↔ 平板</text>
-            <text x="217" y="128">一栋楼、园区内</text>
-            <text x="217" y="148">例：一栋楼的网</text>
-            <text x="357" y="98">覆盖一座城市</text>
-            <text x="497" y="68">跨城市、更大范围</text>
-          </g>
-          <line x1="14" y1="210" x2="536" y2="210" stroke="var(--muted)" stroke-width="1.5"/>
-          <polygon points="548,210 536,204 536,216" fill="var(--muted)"/>
-          <text x="14" y="230" font-size="13" fill="var(--muted)">覆盖范围由小到大</text>
-        </svg></div>
-      </figure>
-    </div>
-
-    <div class="card">
-      <h3>拓扑结构：会写也会认 <span class="badge b-short">简答</span><span class="badge b-choice">选择</span><span class="ptag">P9–10</span></h3>
-      <p>五种拓扑先按名称背全，也要能看图认形——其他题型里还会出现。</p>
-      <figure class="fig" data-visual-id="topology-five-shapes" data-visual-title="五种网络拓扑结构示意图" data-visual-type="结构示意图组" data-visual-relation="五种拓扑的连接形状：总线一根主干挂终端；星形汇聚中心；树形分层；环形首尾相连；网状多路互联" data-visual-source="总线、星形、树形、环形和网状；总线就是一根线，电脑是终端">
-        <div class="topogrid">
-          <div class="topocell">
-            <svg viewBox="0 0 140 96" role="img" aria-label="总线型">
-              <line x1="12" y1="58" x2="128" y2="58" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
-              <g stroke="var(--accent)" stroke-width="1.6">
-                <line x1="32" y1="58" x2="32" y2="40"/><line x1="58" y1="58" x2="58" y2="40"/>
-                <line x1="84" y1="58" x2="84" y2="40"/><line x1="110" y1="58" x2="110" y2="40"/>
-              </g>
-              <g fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="1.4">
-                <rect x="23" y="26" width="18" height="14" rx="3"/><rect x="49" y="26" width="18" height="14" rx="3"/>
-                <rect x="75" y="26" width="18" height="14" rx="3"/><rect x="101" y="26" width="18" height="14" rx="3"/>
-              </g>
-            </svg>
-            <b>总线型</b><span>单根总线，节点共连</span>
-          </div>
-          <div class="topocell">
-            <svg viewBox="0 0 140 96" role="img" aria-label="星形">
-              <g stroke="var(--accent)" stroke-width="1.6">
-                <line x1="70" y1="50" x2="32" y2="22"/><line x1="70" y1="50" x2="108" y2="22"/>
-                <line x1="70" y1="50" x2="26" y2="76"/><line x1="70" y1="50" x2="114" y2="76"/>
-                <line x1="70" y1="50" x2="70" y2="86"/>
-              </g>
-              <circle cx="70" cy="50" r="9" fill="var(--accent)" fill-opacity="0.3" stroke="var(--accent)" stroke-width="1.6"/>
-              <g fill="var(--accent)">
-                <circle cx="32" cy="22" r="5"/><circle cx="108" cy="22" r="5"/>
-                <circle cx="26" cy="76" r="5"/><circle cx="114" cy="76" r="5"/><circle cx="70" cy="86" r="5"/>
-              </g>
-            </svg>
-            <b>星形</b><span>节点都连向中心节点</span>
-          </div>
-          <div class="topocell">
-            <svg viewBox="0 0 140 96" role="img" aria-label="树形">
-              <g stroke="var(--accent)" stroke-width="1.5">
-                <line x1="70" y1="24" x2="40" y2="50"/><line x1="70" y1="24" x2="100" y2="50"/>
-                <line x1="40" y1="50" x2="24" y2="78"/><line x1="40" y1="50" x2="56" y2="78"/>
-                <line x1="100" y1="50" x2="84" y2="78"/><line x1="100" y1="50" x2="116" y2="78"/>
-              </g>
-              <circle cx="70" cy="24" r="6.5" fill="var(--accent)" fill-opacity="0.35" stroke="var(--accent)"/>
-              <circle cx="40" cy="50" r="5.5" fill="var(--accent)" fill-opacity="0.25" stroke="var(--accent)"/>
-              <circle cx="100" cy="50" r="5.5" fill="var(--accent)" fill-opacity="0.25" stroke="var(--accent)"/>
-              <g fill="var(--accent)" fill-opacity="0.85">
-                <circle cx="24" cy="78" r="4"/><circle cx="56" cy="78" r="4"/>
-                <circle cx="84" cy="78" r="4"/><circle cx="116" cy="78" r="4"/>
-              </g>
-            </svg>
-            <b>树形</b><span>分层向下展开</span>
-          </div>
-          <div class="topocell">
-            <svg viewBox="0 0 140 96" role="img" aria-label="环形">
-              <circle cx="70" cy="50" r="30" fill="none" stroke="var(--accent)" stroke-width="2"/>
-              <g fill="var(--accent)" fill-opacity="0.85">
-                <circle cx="70" cy="20" r="5"/><circle cx="41" cy="41" r="5"/><circle cx="53" cy="74" r="5"/>
-                <circle cx="87" cy="74" r="5"/><circle cx="99" cy="41" r="5"/>
-              </g>
-            </svg>
-            <b>环形</b><span>节点首尾成环</span>
-          </div>
-          <div class="topocell">
-            <svg viewBox="0 0 140 96" role="img" aria-label="网状">
-              <g stroke="var(--accent)" stroke-width="1.1" opacity="0.55">
-                <line x1="34" y1="24" x2="106" y2="24"/><line x1="34" y1="24" x2="26" y2="76"/>
-                <line x1="34" y1="24" x2="114" y2="76"/><line x1="34" y1="24" x2="70" y2="52"/>
-                <line x1="106" y1="24" x2="26" y2="76"/><line x1="106" y1="24" x2="114" y2="76"/>
-                <line x1="106" y1="24" x2="70" y2="52"/><line x1="26" y1="76" x2="114" y2="76"/>
-                <line x1="26" y1="76" x2="70" y2="52"/><line x1="114" y1="76" x2="70" y2="52"/>
-              </g>
-              <g fill="var(--accent)">
-                <circle cx="34" cy="24" r="5"/><circle cx="106" cy="24" r="5"/><circle cx="26" cy="76" r="5"/>
-                <circle cx="114" cy="76" r="5"/><circle cx="70" cy="52" r="5"/>
-              </g>
-            </svg>
-            <b>网状</b><span>节点间多路互联</span>
-          </div>
-        </div>
-      </figure>
-      <p>星形的关键是<b>中心节点</b>（P10）：各节点通过点对点线路连到中心，中心控制全网——<span class="k">中心节点坏了，全网都麻烦</span>。</p>
-      <figure class="fig" data-visual-id="topology-hybrid-bus-star" data-visual-title="总线加星形混合拓扑" data-visual-type="结构示意图" data-visual-relation="一条总线，其中一个接点连到中心节点，中心节点再连接一串终端" data-visual-source="这儿一条总线，我这设一个中心点，这接接一串">
-        <div class="figwrap wide"><svg viewBox="0 0 520 150" role="img" aria-label="总线加星形混合拓扑">
-          <line x1="24" y1="112" x2="496" y2="112" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
-          <g stroke="var(--accent)" stroke-width="1.6">
-            <line x1="56" y1="112" x2="56" y2="94"/><line x1="96" y1="112" x2="96" y2="94"/>
-            <line x1="136" y1="112" x2="136" y2="94"/><line x1="220" y1="112" x2="220" y2="66"/>
-          </g>
-          <g fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="1.4">
-            <rect x="46" y="80" width="20" height="14" rx="3"/><rect x="86" y="80" width="20" height="14" rx="3"/>
-            <rect x="126" y="80" width="20" height="14" rx="3"/>
-          </g>
-          <circle cx="220" cy="50" r="15" fill="var(--accent)" fill-opacity="0.28" stroke="var(--accent)" stroke-width="1.6"/>
-          <text x="220" y="28" text-anchor="middle" class="s12">中心节点</text>
-          <g stroke="var(--accent)" stroke-width="1.6">
-            <line x1="235" y1="50" x2="298" y2="27"/><line x1="235" y1="50" x2="298" y2="51"/><line x1="235" y1="50" x2="298" y2="75"/>
-          </g>
-          <g fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="1.4">
-            <rect x="298" y="20" width="20" height="14" rx="3"/><rect x="298" y="44" width="20" height="14" rx="3"/>
-            <rect x="298" y="68" width="20" height="14" rx="3"/>
-          </g>
-          <text x="326" y="55" class="s12">终端</text>
-          <text x="24" y="136" class="s12">总线</text>
-        </svg></div>
-        <figcaption>混合结构：总线作主干，一个接点引出中心节点，中心再挂一串终端。</figcaption>
-      </figure>
-    </div>
-
-    <div class="card">
-      <h3>基础概念：吞吐量、协议、传输模型 <span class="badge b-choice">选择</span></h3>
-      <p><b>吞吐量</b>（P11）：选择题，知道含义即可。</p>
-      <figure class="fig" data-visual-id="throughput-definition-flow" data-visual-title="吞吐量的含义" data-visual-type="流程示意图" data-visual-relation="数据流经网络，单位时间（每秒）通过网络的数据总量即吞吐量" data-visual-source="一秒多少…单位时间内通过某个网络的数据量是吞吐量">
-        <div class="figwrap wide"><svg viewBox="0 0 520 100" role="img" aria-label="吞吐量示意图">
-          <text x="56" y="30" text-anchor="middle" class="s12">数据</text>
-          <line x1="16" y1="44" x2="94" y2="44" stroke="var(--accent)" stroke-width="2"/>
-          <polygon points="106,44 94,38 94,50" fill="var(--accent)"/>
-          <rect x="112" y="26" width="296" height="36" rx="18" fill="var(--accent)" fill-opacity="0.12" stroke="var(--accent)" stroke-opacity="0.5" stroke-width="1.5"/>
-          <text x="260" y="49" text-anchor="middle" class="s16b">某个网络</text>
-          <line x1="414" y1="44" x2="492" y2="44" stroke="var(--accent)" stroke-width="2"/>
-          <polygon points="504,44 492,38 492,50" fill="var(--accent)"/>
-          <text x="464" y="30" text-anchor="middle" class="s12">数据</text>
-          <text x="260" y="90" text-anchor="middle" class="s14t">统计每秒通过的总量 —— 就是吞吐量</text>
-        </svg></div>
-      </figure>
-      <p><b>网络协议</b>：为进行网络数据交换而制定的<span class="k">规则、约定与标准</span>——考概念，有印象就能选。</p>
-      <p><b>数据通信系统模型</b>（P28、2.1.3）：发送方叫<b>源点</b>（带发送器），接收方叫<b>终点</b>（带接收器），中间靠传输系统连接。选项优先级：<span class="k">传输系统 → 传输线 → 公用网络</span>，按顺序往下挑。</p>
-      <figure class="fig" data-visual-id="data-comm-model" data-visual-title="数据传输系统模型" data-visual-type="流程示意图" data-visual-relation="源系统（源点＋发送器）→ 传输系统 → 宿系统（接收器＋终点）" data-visual-source="发送方称为源点，接收方称为终点，分别有发送器和接收器，中间通过传输系统">
-        <div class="figwrap wide"><svg viewBox="0 0 560 150" role="img" aria-label="数据通信系统模型">
-          <rect x="16" y="24" width="150" height="104" rx="12" fill="var(--surface-2)" stroke="var(--border)"/>
-          <text x="91" y="48" text-anchor="middle" class="s13m">源系统（发送方）</text>
-          <rect x="30" y="58" width="122" height="26" rx="8" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-opacity="0.4"/>
-          <text x="91" y="75" text-anchor="middle" class="s14b">源点</text>
-          <rect x="30" y="90" width="122" height="26" rx="8" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-opacity="0.4"/>
-          <text x="91" y="107" text-anchor="middle" class="s14b">发送器</text>
-          <rect x="216" y="50" width="128" height="52" rx="12" fill="var(--accent)" fill-opacity="0.16" stroke="var(--accent)" stroke-opacity="0.6" stroke-width="1.5"/>
-          <text x="280" y="82" text-anchor="middle" class="s15b">传输系统</text>
-          <line x1="170" y1="76" x2="204" y2="76" stroke="var(--accent)" stroke-width="2"/>
-          <polygon points="214,76 202,70 202,82" fill="var(--accent)"/>
-          <line x1="348" y1="76" x2="382" y2="76" stroke="var(--accent)" stroke-width="2"/>
-          <polygon points="392,76 380,70 380,82" fill="var(--accent)"/>
-          <rect x="394" y="24" width="150" height="104" rx="12" fill="var(--surface-2)" stroke="var(--border)"/>
-          <text x="469" y="48" text-anchor="middle" class="s13m">目的系统（接收方）</text>
-          <rect x="408" y="58" width="122" height="26" rx="8" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-opacity="0.4"/>
-          <text x="469" y="75" text-anchor="middle" class="s14b">接收器</text>
-          <rect x="408" y="90" width="122" height="26" rx="8" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-opacity="0.4"/>
-          <text x="469" y="107" text-anchor="middle" class="s14b">终点</text>
-        </svg></div>
-      </figure>
-      <p><b>传输介质</b>：导向＝有线、非导向＝无线，是一件事的两个名字；双绞线、光纤、微波要能归类。</p>
-      <p><b>多路复用技术</b>（P37，简答）：常用的有五种——</p>
-      <figure class="fig" data-visual-id="multiplexing-techniques" data-visual-title="五种多路复用技术" data-visual-type="分类条图" data-visual-relation="同一信道按空间、频率、时间、波长、码字五种方式划分复用：空分、频分、时分、波分、码分" data-visual-source="频分、时分、波分、码分和空分，当然你要写出全称">
-        <div class="figwrap wide"><svg viewBox="0 0 560 110" role="img" aria-label="五种多路复用技术">
-          <text x="280" y="20" text-anchor="middle" class="s13m">一条信道，按不同维度划分出多路</text>
-          <rect x="40" y="34" width="92" height="36" rx="8" fill="var(--accent)" fill-opacity="0.12"/>
-          <rect x="136" y="34" width="92" height="36" rx="8" fill="var(--accent)" fill-opacity="0.20"/>
-          <rect x="232" y="34" width="92" height="36" rx="8" fill="var(--accent)" fill-opacity="0.30"/>
-          <rect x="328" y="34" width="92" height="36" rx="8" fill="var(--accent)" fill-opacity="0.40"/>
-          <rect x="424" y="34" width="92" height="36" rx="8" fill="var(--accent)" fill-opacity="0.52"/>
-          <g text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)">
-            <text x="86" y="57">空分</text><text x="182" y="57">频分</text><text x="278" y="57">时分</text>
-            <text x="374" y="57">波分</text><text x="470" y="57">码分</text>
-          </g>
-          <text x="280" y="98" text-anchor="middle" class="s13m">答题写全称：如「频分复用」「波分复用」</text>
-        </svg></div>
-      </figure>
-    </div>
-
-    <div class="card">
-      <h3>三种通信方式 <span class="badge b-choice">选择</span><span class="ptag">2.1.2</span></h3>
-      <p>差别只在「方向与时间」，给模式要能挑出来：</p>
-      <figure class="fig" data-visual-id="comm-directions" data-visual-title="单工、半双工、全双工通信方向" data-visual-type="方向对照图" data-visual-relation="单工单向发送；半双工同一时间只能一方发；全双工两边可同时发" data-visual-source="单工就是一边向另一边发；全双工两边可以同时都发；半双工同一个时间内只能一边向另一边发">
-        <div class="figwrap wide"><svg viewBox="0 0 520 212" role="img" aria-label="三种通信方式对比">
-          <text x="260" y="20" text-anchor="middle" class="s15b">单工 · 只能一边向另一边发</text>
-          <circle cx="60" cy="40" r="16" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="1.6"/>
-          <circle cx="460" cy="40" r="16" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="1.6"/>
-          <text x="60" y="45" text-anchor="middle" class="s13t">A</text><text x="460" y="45" text-anchor="middle" class="s13t">B</text>
-          <line x1="80" y1="40" x2="434" y2="40" stroke="var(--accent)" stroke-width="2"/>
-          <polygon points="446,40 434,34 434,46" fill="var(--accent)"/>
-          <text x="260" y="86" text-anchor="middle" class="s15b">半双工 · 同一时间只能一方发</text>
-          <circle cx="60" cy="110" r="16" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="1.6"/>
-          <circle cx="460" cy="110" r="16" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="1.6"/>
-          <text x="60" y="115" text-anchor="middle" class="s13t">A</text><text x="460" y="115" text-anchor="middle" class="s13t">B</text>
-          <line x1="80" y1="102" x2="434" y2="102" stroke="var(--accent)" stroke-width="2"/>
-          <polygon points="446,102 434,96 434,108" fill="var(--accent)"/>
-          <line x1="440" y1="118" x2="86" y2="118" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5"/>
-          <polygon points="74,118 86,112 86,124" fill="var(--muted)"/>
-          <text x="260" y="152" text-anchor="middle" class="s15b">全双工 · 两边可同时互发</text>
-          <circle cx="60" cy="180" r="16" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="1.6"/>
-          <circle cx="460" cy="180" r="16" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="1.6"/>
-          <text x="60" y="185" text-anchor="middle" class="s13t">A</text><text x="460" y="185" text-anchor="middle" class="s13t">B</text>
-          <line x1="80" y1="170" x2="434" y2="170" stroke="var(--accent)" stroke-width="2"/>
-          <polygon points="446,170 434,164 434,176" fill="var(--accent)"/>
-          <line x1="440" y1="190" x2="86" y2="190" stroke="var(--accent)" stroke-width="2"/>
-          <polygon points="74,190 86,184 86,196" fill="var(--accent)"/>
-        </svg></div>
-      </figure>
-    </div>
-
-    <div class="card">
-      <h3>数据交换方式：给场景会选 <span class="badge b-choice">选择</span><span class="ptag">P70–71</span></h3>
-      <p>三种方式按「建不建固定通道、整份还是拆分」区分：</p>
-      <figure class="fig" data-visual-id="switching-methods" data-visual-title="电路、报文、分组交换对比" data-visual-type="对比示意图组" data-visual-relation="电路交换先建固定通道再通信后拆除；报文整体存储转发、各跳路线可不同；分组把报文拆成小分组传输" data-visual-source="先申请建立了以后再通信，完事再拆除；报文交换每一个报文走的路线不一样；分组交换把一个报文划分为几个分组">
-        <div class="figwrap wide"><svg viewBox="0 0 560 252" role="img" aria-label="三种交换方式对比">
-          <text x="16" y="49" class="s15b">电路交换</text>
-          <line x1="150" y1="44" x2="510" y2="44" stroke="var(--accent)" stroke-width="2.5"/>
-          <circle cx="150" cy="44" r="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
-          <circle cx="270" cy="44" r="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
-          <circle cx="390" cy="44" r="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
-          <circle cx="510" cy="44" r="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
-          <text x="150" y="48.5" text-anchor="middle" class="s11">A</text><text x="510" y="48.5" text-anchor="middle" class="s11">B</text>
-          <text x="336" y="74" text-anchor="middle" class="s13m">① 建立通道 → ② 通信 → ③ 拆除（线路固定）</text>
-          <text x="16" y="131" class="s15b">报文交换</text>
-          <polyline points="160,126 270,142 390,110 500,126" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="7 5"/>
-          <polyline points="160,126 270,108 390,146 500,126" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="2 5" opacity="0.7"/>
-          <circle cx="150" cy="126" r="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
-          <circle cx="510" cy="126" r="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
-          <text x="150" y="130.5" text-anchor="middle" class="s11">A</text><text x="510" y="130.5" text-anchor="middle" class="s11">B</text>
-          <rect x="322" y="118" width="16" height="11" rx="2" fill="var(--accent)" fill-opacity="0.5"/>
-          <rect x="200" y="112" width="16" height="11" rx="2" fill="var(--muted)" opacity="0.5"/>
-          <text x="336" y="162" text-anchor="middle" class="s13m">整份报文存储转发，各报文路线可以不同</text>
-          <text x="16" y="213" class="s15b">分组交换</text>
-          <line x1="150" y1="208" x2="510" y2="208" stroke="var(--accent)" stroke-width="2.5"/>
-          <circle cx="150" cy="208" r="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
-          <circle cx="270" cy="208" r="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
-          <circle cx="390" cy="208" r="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
-          <circle cx="510" cy="208" r="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
-          <text x="150" y="212.5" text-anchor="middle" class="s11">A</text><text x="510" y="212.5" text-anchor="middle" class="s11">B</text>
-          <g fill="var(--accent)" fill-opacity="0.55">
-            <rect x="200" y="203" width="14" height="10" rx="2"/><rect x="238" y="203" width="14" height="10" rx="2"/>
-            <rect x="304" y="203" width="14" height="10" rx="2"/><rect x="342" y="203" width="14" height="10" rx="2"/>
-            <rect x="424" y="203" width="14" height="10" rx="2"/><rect x="462" y="203" width="14" height="10" rx="2"/>
-          </g>
-          <text x="336" y="240" text-anchor="middle" class="s13m">把报文拆成多个小分组分别传输</text>
-        </svg></div>
-      </figure>
-      <p>电路交换的优点（P70 末段）：<span class="k">通信实时性强，适用于交互式对话</span>——题目要求实时交互，就选电路交换。给日常生活场景，要能判断用的是哪种交换。</p>
-    </div>
-
-    <div class="card">
-      <h3>局域网标准与介质访问 <span class="badge b-choice">选择</span><span class="ptag">P102 · 105 · 255</span></h3>
-      <p>有线局域网标准是 IEEE 802 系列：802.1 一直到 802.21——<span class="k">看到 802.x 就是局域网标准</span>，不是 802.x 就不是。无线局域网单独记一个：<b>IEEE 802.11</b>。</p>
-      <p>介质访问控制分两种（P105）：</p>
-      <div class="duo">
-        <div class="mini"><b>争用型 · CSMA/CD</b><p>用在总线型网络。</p></div>
-        <div class="mini"><b>确定型 · 令牌</b><p>用在环形网络。全网只有一个令牌，谁有令牌谁发数据，所以不会有冲突。</p></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>分层服务与设备层级 <span class="badge b-choice">选择</span><span class="ptag">P103 · 116 · 159</span></h3>
-      <p>分层思想：<span class="k">下层为上层提供服务</span>——物理层为数据链路层提供透明传输服务（4.2.1）。</p>
-      <figure class="fig" data-visual-id="device-layer-map" data-visual-title="设备与所属层级对应" data-visual-type="层级对应图" data-visual-relation="物理层—中继器、传输介质；数据链路层—交换机；网络层—路由器、三层交换机" data-visual-source="数据链路层最主要的就是交换机；网络层最主要的是路由器和三层交换机；中继器扩大信号">
-        <div class="figwrap wide"><svg viewBox="0 0 560 196" role="img" aria-label="设备与层级对应图">
-          <rect x="16" y="16" width="150" height="44" rx="10" fill="var(--accent)" fill-opacity="0.22"/>
-          <text x="91" y="43" text-anchor="middle" class="s15b">网络层</text>
-          <line x1="166" y1="38" x2="186" y2="38" stroke="var(--border)" stroke-width="2"/>
-          <rect x="190" y="24" width="96" height="28" rx="9" fill="var(--surface-2)" stroke="var(--border)"/>
-          <text x="238" y="43" text-anchor="middle" class="s13t">路由器</text>
-          <rect x="298" y="24" width="240" height="28" rx="9" fill="var(--surface-2)" stroke="var(--border)"/>
-          <text x="418" y="43" text-anchor="middle" class="s13t">三层交换机（含路由功能）</text>
-          <rect x="16" y="76" width="150" height="44" rx="10" fill="var(--accent)" fill-opacity="0.14"/>
-          <text x="91" y="103" text-anchor="middle" class="s15b">数据链路层</text>
-          <line x1="166" y1="98" x2="186" y2="98" stroke="var(--border)" stroke-width="2"/>
-          <rect x="190" y="84" width="250" height="28" rx="9" fill="var(--surface-2)" stroke="var(--border)"/>
-          <text x="315" y="103" text-anchor="middle" class="s13t">以太网交换机（也称二层交换机）</text>
-          <rect x="16" y="136" width="150" height="44" rx="10" fill="var(--accent)" fill-opacity="0.08"/>
-          <text x="91" y="163" text-anchor="middle" class="s15b">物理层</text>
-          <line x1="166" y1="158" x2="186" y2="158" stroke="var(--border)" stroke-width="2"/>
-          <rect x="190" y="144" width="168" height="28" rx="9" fill="var(--surface-2)" stroke="var(--border)"/>
-          <text x="274" y="163" text-anchor="middle" class="s13t">中继器（放大信号）</text>
-          <rect x="370" y="144" width="96" height="28" rx="9" fill="var(--surface-2)" stroke="var(--border)"/>
-          <text x="418" y="163" text-anchor="middle" class="s13t">传输介质</text>
-        </svg></div>
-      </figure>
-      <p class="note">考法：问「谁工作在某层」时直接对号；路由器工作在网络层（P159），三层交换机也有路由功能。</p>
-    </div>
-
-    <div class="card">
-      <h3>IP 地址：分类与公私判断 <span class="badge b-choice">选择</span><span class="ptag">P136–137</span></h3>
-      <figure class="fig" data-visual-id="ip-address-ranges" data-visual-title="IP 分类与私有地址范围" data-visual-type="范围条图" data-visual-relation="按第一个字节范围分A/B/C类；各类各有固定私有地址段，范围内为私有、范围外为公有" data-visual-source="按照第一个数去分；A类的10打头的都是私有地址；范围内的是私有的，范围外的是公有的">
-        <div class="figwrap wide"><svg viewBox="0 0 560 236" role="img" aria-label="IP分类与私有地址范围">
-          <text x="30" y="18" class="s13m">按 IP 的第一个字节判断类别</text>
-          <rect x="30" y="28" width="500" height="34" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
-          <rect x="30" y="28" width="248" height="34" fill="var(--accent)" fill-opacity="0.3"/>
-          <rect x="278" y="28" width="124" height="34" fill="var(--accent)" fill-opacity="0.2"/>
-          <rect x="402" y="28" width="62" height="34" fill="var(--accent)" fill-opacity="0.12"/>
-          <text x="154" y="50" text-anchor="middle" class="s14b">A 类</text>
-          <text x="340" y="50" text-anchor="middle" class="s14b">B 类</text>
-          <text x="433" y="50" text-anchor="middle" class="s14b">C 类</text>
-          <text x="497" y="50" text-anchor="middle" class="s11">224+</text>
-          <text x="154" y="78" text-anchor="middle" class="s12">0–127</text>
-          <text x="340" y="78" text-anchor="middle" class="s12">128–191</text>
-          <text x="433" y="78" text-anchor="middle" class="s12">192–223</text>
-          <text x="497" y="78" text-anchor="middle" class="s11">224–255</text>
-          <rect x="30" y="102" width="86" height="26" rx="8" fill="var(--accent)" fill-opacity="0.14"/>
-          <text x="73" y="119" text-anchor="middle" class="s13t">A 类私有</text>
-          <text x="130" y="120" class="s14t">10.0.0.0 ~ 10.255.255.255</text>
-          <rect x="30" y="138" width="86" height="26" rx="8" fill="var(--accent)" fill-opacity="0.14"/>
-          <text x="73" y="155" text-anchor="middle" class="s13t">B 类私有</text>
-          <text x="130" y="156" class="s14t">172.16.0.0 ~ 172.31.255.255</text>
-          <rect x="30" y="174" width="86" height="26" rx="8" fill="var(--accent)" fill-opacity="0.14"/>
-          <text x="73" y="191" text-anchor="middle" class="s13t">C 类私有</text>
-          <text x="130" y="192" class="s14t">192.168.0.0 ~ 192.168.255.255</text>
-          <text x="30" y="224" class="s13m">落在范围内 → 私有地址；范围外 → 公有地址</text>
-        </svg></div>
-      </figure>
-      <p class="note">私有地址是老师补讲的内容（书上没标出），记不住就翻课件 PPT；C 类之后（D、E 类）不用考虑。</p>
-    </div>
-
-    <div class="card">
-      <h3>应用层：DNS 与常用协议 <span class="badge b-choice">选择</span><span class="ptag">P17 · 207–246</span></h3>
-      <p>TCP/IP 各层的主要协议要知道用途（P17）：TCP/IP、DNS（域名系统）、HTTP（超文本传输协议）、PPP（点对点协议）。</p>
-      <figure class="fig" data-visual-id="dns-resolution-flow" data-visual-title="DNS 域名解析的作用" data-visual-type="流程示意图" data-visual-relation="人好记域名、机器只认IP，DNS在中间做域名解析" data-visual-source="它向我们用户提供的是域名解析服务…计算机网络系统不认识域名，只认识IP地址">
-        <div class="figwrap wide"><svg viewBox="0 0 560 112" role="img" aria-label="DNS域名解析流程">
-          <rect x="16" y="30" width="140" height="52" rx="12" fill="var(--surface-2)" stroke="var(--border)"/>
-          <text x="86" y="53" text-anchor="middle" class="s15b">域名</text>
-          <text x="86" y="73" text-anchor="middle" class="s12">人好记</text>
-          <line x1="160" y1="56" x2="220" y2="56" stroke="var(--accent)" stroke-width="2"/>
-          <polygon points="230,56 218,50 218,62" fill="var(--accent)"/>
-          <rect x="234" y="26" width="160" height="60" rx="12" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-opacity="0.5" stroke-width="1.5"/>
-          <text x="314" y="52" text-anchor="middle" class="s16b">DNS</text>
-          <text x="314" y="74" text-anchor="middle" class="s12">域名系统</text>
-          <line x1="398" y1="56" x2="450" y2="56" stroke="var(--accent)" stroke-width="2"/>
-          <polygon points="460,56 448,50 448,62" fill="var(--accent)"/>
-          <rect x="464" y="30" width="80" height="52" rx="12" fill="var(--surface-2)" stroke="var(--border)"/>
-          <text x="504" y="53" text-anchor="middle" class="s15b">IP</text>
-          <text x="504" y="73" text-anchor="middle" class="s12">机器认识</text>
-        </svg></div>
-        <figcaption>DNS 的作用：向用户提供域名解析服务（P207）——人好记域名，机器只认 IP。</figcaption>
-      </figure>
-      <div class="duo">
-        <div class="mini"><b>万维网 3W（P226）</b><p>最基本、最重要、最广的应用，几乎所有用户都借浏览器使用；配合 HTTP——超文本传输协议（P230）。</p></div>
-        <div class="mini"><b>DHCP（P241）</b><p>动态分配网络地址：选「自动获取 IP」就必须装它，否则没法动态分配。</p></div>
-        <div class="mini"><b>Telnet（P246）</b><p>远程登录。例：软件要更新，远程连厂商服务器把更新拿过来。</p></div>
-      </div>
-      <p class="note" style="margin-top:12px">顶级域名只要求掌握（P214）：<span class="dchip">.cn 中国</span><span class="dchip">.hk 香港</span><span class="dchip">台湾 · 老师让自行查证</span></p>
-    </div>
-  </section>
-
-  <section class="part" id="part-02">
-    <div class="part-head">
-      <span class="part-num">PART 02</span><h2>简答题 · 会背</h2>
-      <p class="part-sub">按条数背，该写全称的写全称。</p>
-    </div>
-    <div class="card">
-      <p class="note" style="margin-top:0">考 6 题；老师划过的点比考题多，清单内的都要备——大多把书上列点背下来即可。</p>
-      <ol class="cklist">
-        <li>
-          <div class="ckmain"><b>网络拓扑结构</b><span>写出五种即可（图见选择题部分）</span></div>
-          <div class="ckmeta"><span class="ptag">P9</span><span class="chip">5 种</span></div>
-        </li>
-        <li>
-          <div class="ckmain"><b>常用多路复用技术</b><span>必须写全称，如「频分复用」（图见上）</span></div>
-          <div class="ckmeta"><span class="ptag">P37</span><span class="chip">5 种</span></div>
-        </li>
-        <li>
-          <div class="ckmain"><b>光纤的特点</b><span>第一条是「通信容量大」，再按书补其他特点与缺点</span></div>
-          <div class="ckmeta"><span class="ptag">P37</span></div>
-        </li>
-        <li>
-          <div class="ckmain"><b>HDLC 的特点</b><span>按书上 5 条背</span></div>
-          <div class="ckmeta"><span class="ptag">P63</span><span class="chip">5 条</span></div>
-        </li>
-        <li>
-          <div class="ckmain"><b>RIP 的工作原理</b><span>答案即该段：<b>路由器周期性地向外广播最新的路径信息</b></span></div>
-          <div class="ckmeta"><span class="ptag">P150</span></div>
-        </li>
-        <li>
-          <div class="ckmain"><b>IPv6 的特点</b><span>按书上 6 条背</span></div>
-          <div class="ckmeta"><span class="ptag">P170</span><span class="chip">6 条</span></div>
-        </li>
-        <li>
-          <div class="ckmain"><b>UDP 的主要特点</b><span>按书上 5 条背</span></div>
-          <div class="ckmeta"><span class="ptag">P189</span><span class="chip">5 条</span></div>
-        </li>
-        <li>
-          <div class="ckmain"><b>TCP 的特点</b><span>与 UDP 对照着背</span></div>
-          <div class="ckmeta"><span class="ptag">P194</span></div>
-        </li>
-        <li>
-          <div class="ckmain"><b>网络服务有哪些</b><span>域名系统、电子邮件、万维网服务、文件传输</span></div>
-          <div class="ckmeta"><span class="chip">4 种</span></div>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="part" id="part-03">
-    <div class="part-head">
-      <span class="part-num">PART 03</span><h2>论述题 · 会写</h2>
-      <p class="part-sub">体系结构＋开放题，按要求写足字数。</p>
-    </div>
-
-    <div class="card">
-      <h3>体系结构论述（两问） <span class="badge b-essay">论述</span><span class="chipn">200–300 字</span></h3>
-      <p>第 1 问 <b>OSI 参考模型</b>：七层名称＋每层功能。已明确的两条：物理层——<span class="k">透明比特流传输</span>；数据链路层——<span class="k">差错控制、流量控制</span>；其余各层按课件展开。</p>
-      <p>第 2 问 <b>TCP/IP 参考模型</b>：四层名称＋每层功能＋主要设备（设备与层级的对应见选择题部分）。</p>
-      <figure class="fig" data-visual-id="osi-tcpip-correspondence" data-visual-title="OSI 与 TCP/IP 模型层对应关系" data-visual-type="对照关系图" data-visual-relation="应用层←会话+表示+应用；传输层↔传输层；网络层↔网络层；网络接口层←物理+数据链路" data-visual-source="网络层对网层，传输层对传输层；物理和数联两层对应网络接口层；会话表示应用对应应用层">
-        <div class="figwrap wide"><svg viewBox="0 0 560 300" role="img" aria-label="OSI与TCPIP模型对应关系">
-          <text x="150" y="18" text-anchor="middle" class="s13m">OSI 参考模型 · 7 层</text>
-          <text x="410" y="18" text-anchor="middle" class="s13m">TCP/IP 参考模型 · 4 层</text>
-          <g stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.5">
-            <line x1="240" y1="43" x2="320" y2="79"/>
-            <line x1="240" y1="79" x2="320" y2="79"/>
-            <line x1="240" y1="115" x2="320" y2="79"/>
-            <line x1="240" y1="151" x2="320" y2="151"/>
-            <line x1="240" y1="187" x2="320" y2="187"/>
-            <line x1="240" y1="223" x2="320" y2="241"/>
-            <line x1="240" y1="259" x2="320" y2="241"/>
-          </g>
-          <g fill="var(--accent)" fill-opacity="0.1" stroke="var(--border)">
-            <rect x="60" y="28" width="180" height="30" rx="8"/><rect x="60" y="64" width="180" height="30" rx="8"/>
-            <rect x="60" y="100" width="180" height="30" rx="8"/><rect x="60" y="136" width="180" height="30" rx="8"/>
-            <rect x="60" y="172" width="180" height="30" rx="8"/><rect x="60" y="208" width="180" height="30" rx="8"/>
-            <rect x="60" y="244" width="180" height="30" rx="8"/>
-          </g>
-          <g text-anchor="middle" font-size="14" fill="var(--text)">
-            <text x="150" y="48">应用层</text><text x="150" y="84">表示层</text><text x="150" y="120">会话层</text>
-            <text x="150" y="156">传输层</text><text x="150" y="192">网络层</text>
-            <text x="150" y="228">数据链路层</text><text x="150" y="264">物理层</text>
-          </g>
-          <rect x="320" y="28" width="180" height="102" rx="8" fill="var(--accent)" fill-opacity="0.2" stroke="var(--border)"/>
-          <text x="410" y="84" text-anchor="middle" class="s15b">应用层</text>
-          <rect x="320" y="136" width="180" height="30" rx="8" fill="var(--accent)" fill-opacity="0.12" stroke="var(--border)"/>
-          <text x="410" y="156" text-anchor="middle" class="s14b">传输层</text>
-          <rect x="320" y="172" width="180" height="30" rx="8" fill="var(--accent)" fill-opacity="0.12" stroke="var(--border)"/>
-          <text x="410" y="192" text-anchor="middle" class="s14b">网络层</text>
-          <rect x="320" y="208" width="180" height="66" rx="8" fill="var(--accent)" fill-opacity="0.2" stroke="var(--border)"/>
-          <text x="410" y="236" text-anchor="middle" class="s15b">网络接口层</text>
-          <text x="410" y="256" text-anchor="middle" font-size="11.5" fill="var(--muted)">也叫网络接入层</text>
-        </svg></div>
-      </figure>
-      <p class="note">考法举例：OSI 的网络层对应 TCP/IP 的哪一层？传输层呢？对着图要能直接答出。</p>
-    </div>
-
-    <div class="card">
-      <h3>开放题：结合专业写 <span class="badge b-essay">论述</span></h3>
-      <p>每套卷一道：把<b>课程内容</b>与<b>自己的专业</b>结合着写。两条底线：只写专业不碰课程不行，只写课程不碰专业也不行。</p>
-    </div>
-  </section>
-
-  <section class="part" id="part-04">
-    <div class="part-head">
-      <span class="part-num">PART 04</span><h2>应用题 · 会做</h2>
-      <p class="part-sub">4 道题、3 个类型，都在课上练过。</p>
-    </div>
-
-    <div class="card">
-      <h3>三类题型与子网划分 <span class="badge b-app">应用</span></h3>
-      <div class="duo">
-        <div class="mini"><b>数字数据编码</b><p>黑板练过，把画法再画一遍巩固。</p></div>
-        <div class="mini"><b>CRC 校验</b><p>黑板练过，步骤再走一遍。</p></div>
-        <div class="mini"><b>IP 地址与子网划分</b><p>重头戏，考两个子型（见下）。</p></div>
-      </div>
-      <p style="margin-top:12px"><b>子型一</b>：给一台机器的配置信息，问所在网络；没给子网掩码时，按 IP 推出掩码，再求网络号等。</p>
-      <p><b>子型二</b>：给一个网段和几个单位，划分若干子网——求网络地址、主机号范围等。</p>
-      <p class="note">底层功夫：给你一个 IP，要会手算转成二进制（P138）。</p>
-      <p class="subhead">地址位数与 IPv6 表示（P173 · 课堂补充）</p>
-      <p class="note" style="margin-top:2px">位数要能自己算出来——老师课上就现场提问过。</p>
-      <figure class="fig" data-visual-id="ipv4-ipv6-bits" data-visual-title="IPv4 与 IPv6 的位数计算" data-visual-type="位数对照图" data-visual-relation="IPv4＝4个8位组＝32位；IPv6＝8组×16位＝128位" data-visual-source="四个8位组…32位；IPv6分为八组，一组是16位…8个16位组">
-        <div class="figwrap wide"><svg viewBox="0 0 560 168" role="img" aria-label="IPv4与IPv6位数对照">
-          <text x="158" y="34" text-anchor="middle" class="s16b">IPv4</text>
-          <g fill="var(--accent)" fill-opacity="0.16" stroke="var(--accent)" stroke-opacity="0.5">
-            <rect x="34" y="48" width="56" height="34" rx="6"/><rect x="98" y="48" width="56" height="34" rx="6"/>
-            <rect x="162" y="48" width="56" height="34" rx="6"/><rect x="226" y="48" width="56" height="34" rx="6"/>
-          </g>
-          <g text-anchor="middle" font-size="13" fill="var(--text)">
-            <text x="62" y="70">8 位</text><text x="126" y="70">8 位</text>
-            <text x="190" y="70">8 位</text><text x="254" y="70">8 位</text>
-          </g>
-          <text x="158" y="122" text-anchor="middle" class="s15b">4 × 8 = 32 位</text>
-          <line x1="296" y1="24" x2="296" y2="130" stroke="var(--border)" stroke-width="1.5"/>
-          <text x="429" y="34" text-anchor="middle" class="s16b">IPv6</text>
-          <rect x="330" y="48" width="76" height="34" rx="6" fill="var(--accent)" fill-opacity="0.16" stroke="var(--accent)" stroke-opacity="0.5"/>
-          <text x="368" y="70" text-anchor="middle" class="s13t">8 组</text>
-          <text x="416" y="71" text-anchor="middle" class="s15b">×</text>
-          <rect x="428" y="48" width="100" height="34" rx="6" fill="var(--accent)" fill-opacity="0.16" stroke="var(--accent)" stroke-opacity="0.5"/>
-          <text x="478" y="70" text-anchor="middle" class="s13t">每组 16 位</text>
-          <text x="429" y="122" text-anchor="middle" class="s15b">8 × 16 = 128 位</text>
-          <text x="280" y="156" text-anchor="middle" class="s13m">IPv6 能提供的地址远多于 IPv4 —— 完全够用</text>
-        </svg></div>
-      </figure>
-      <figure class="fig" data-visual-id="ipv6-address-format" data-visual-title="IPv6 地址结构与压缩规则" data-visual-type="结构示意与压缩演示" data-visual-relation="128位=8组×16位；简写：①省略组内前导零，全零组写一个0；②双冒号代替多组连续零且只能出现一次" data-visual-source="128位地址分成了8个组，组和组之间用冒号分开；双冒号只能出现一次">
-        <div class="figwrap wide"><svg viewBox="0 0 560 224" role="img" aria-label="IPv6地址结构">
-          <text x="280" y="16" text-anchor="middle" class="s13m">每组 = 4 个十六进制数 = 16 位</text>
-          <g fill="var(--accent)" fill-opacity="0.1" stroke="var(--accent)" stroke-opacity="0.4">
-            <rect x="20" y="28" width="52" height="38" rx="7"/><rect x="86" y="28" width="52" height="38" rx="7"/>
-            <rect x="152" y="28" width="52" height="38" rx="7"/><rect x="218" y="28" width="52" height="38" rx="7"/>
-            <rect x="284" y="28" width="52" height="38" rx="7"/><rect x="350" y="28" width="52" height="38" rx="7"/>
-            <rect x="416" y="28" width="52" height="38" rx="7"/><rect x="482" y="28" width="52" height="38" rx="7"/>
-          </g>
-          <g text-anchor="middle" font-size="13" fill="var(--muted)">
-            <text x="46" y="52">××××</text><text x="112" y="52">××××</text><text x="178" y="52">××××</text>
-            <text x="244" y="52">××××</text><text x="310" y="52">××××</text><text x="376" y="52">××××</text>
-            <text x="442" y="52">××××</text><text x="508" y="52">××××</text>
-          </g>
-          <g text-anchor="middle" font-size="16" font-weight="700" fill="var(--muted)">
-            <text x="76" y="53">:</text><text x="142" y="53">:</text><text x="208" y="53">:</text><text x="274" y="53">:</text>
-            <text x="340" y="53">:</text><text x="406" y="53">:</text><text x="472" y="53">:</text>
-          </g>
-          <line x1="20" y1="82" x2="534" y2="82" stroke="var(--border)" stroke-width="1.5"/>
-          <text x="280" y="104" text-anchor="middle" class="s15b">冒号十六进制：128 位 = 8 组 × 16 位</text>
-          <text x="280" y="140" text-anchor="middle" class="s14t">① 每组前导零可省：00AE → AE（自动补位）</text>
-          <text x="280" y="162" text-anchor="middle" class="s13m">全零组「0000」直接写成一个 0</text>
-          <text x="280" y="194" text-anchor="middle" class="s14t">② 连续全零组用双冒号 :: 代替</text>
-          <text x="280" y="216" text-anchor="middle" class="s13m">双冒号在整个地址里只能出现一次</text>
-        </svg></div>
-      </figure>
-    </div>
-  </section>
-
-  <section class="part" id="part-05">
-    <div class="part-head">
-      <span class="part-num">PART 05</span><h2>考场提醒</h2>
-    </div>
-    <div class="card warn-card">
-      <h3><span class="warnmark">!</span>考场纪律：别拿学位证冒险</h3>
-      <p>本科期末查得<b>相当严</b>：只要作弊被抓，带着不诚信考试的处分，<span class="kw">学位证永远拿不到</span>。</p>
-      <p>简答题背一背就能过——宁可考 50 来分，也绝不冒这个险。</p>
-    </div>
-  </section>
-
-</div>
-
-<template id="share-cover"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" fill="#f4f6fb"/><g stroke="#b9c6ee" stroke-width="9" stroke-linecap="round"><line x1="256" y1="256" x2="256" y2="126"/><line x1="256" y1="256" x2="373" y2="220"/><line x1="256" y1="256" x2="327" y2="352"/><line x1="256" y1="256" x2="185" y2="352"/><line x1="256" y1="256" x2="139" y2="220"/></g><circle cx="256" cy="256" r="42" fill="#3355d1"/><circle cx="256" cy="126" r="22" fill="#3355d1"/><circle cx="373" cy="220" r="22" fill="#3355d1"/><circle cx="327" cy="352" r="22" fill="#3355d1"/><circle cx="185" cy="352" r="22" fill="#3355d1"/><circle cx="139" cy="220" r="22" fill="#3355d1"/></svg></template>
-</section>
 <section class="doc-view doc-data-py" id="doc-data-py" hidden>
 <div class="wrap">
 <header class="top">
@@ -6408,12 +5565,7 @@ s.t.　x₁ + x₆ ≥ 60　（班次1在岗：第6班上班者与第1班上班�
   <h1>《数据采集与处理：基于Python》</h1>
   <p class="sub">期末复习材料 · 答案版 ｜ 第一章至第九章 ｜ 单选 / 多选 / 简答 / 编程题（共 106 题）</p>
 </header>
-<div class="bar">
-  
-  <button type="button" class="btn" id="hideAll-py">隐藏全部答案</button>
-  <input id="search-py" type="search" placeholder="搜题：输入关键词 / 知识点…">
-  <span class="status" id="status-py">显示 106 / 106 题</span>
-</div>
+<input id="search-py" type="search" hidden aria-hidden="true" tabindex="-1">
 <div class="navrow" id="chNav"><button type="button" class="nav-btn" data-ch="ch1">第一章 概述1</button><button type="button" class="nav-btn" data-ch="ch2">第二章 Python基础3</button><button type="button" class="nav-btn" data-ch="ch3">第三章 numpy与pandas基础6</button><button type="button" class="nav-btn" data-ch="ch4">第四章 数据可视化9</button><button type="button" class="nav-btn" data-ch="ch5">第五章 文件读写与操作11</button><button type="button" class="nav-btn" data-ch="ch6">第六章 统计与概率基础14</button><button type="button" class="nav-btn" data-ch="ch7">第七章 数据清洗与预处理16</button><button type="button" class="nav-btn" data-ch="ch8">第八章 网络数据采集20</button><button type="button" class="nav-btn" data-ch="ch9">第九章 关系型数据库连接与访问23</button><button type="button" class="nav-btn" data-ch="ch10">第一章 概述</button><button type="button" class="nav-btn" data-ch="ch11">第二章 Python基础</button><button type="button" class="nav-btn" data-ch="ch12">第三章 numpy与pandas基础</button><button type="button" class="nav-btn" data-ch="ch13">第四章 数据可视化</button><button type="button" class="nav-btn" data-ch="ch14">第五章 文件读写与操作</button><button type="button" class="nav-btn" data-ch="ch15">第六章 统计与概率基础</button><button type="button" class="nav-btn" data-ch="ch16">第七章 数据清洗与预处理</button><button type="button" class="nav-btn" data-ch="ch17">第八章 网络数据采集</button><button type="button" class="nav-btn" data-ch="ch18">第九章 关系型数据库连接与访问</button></div>
 <div class="quickrow" id="quickNav"><span class="chip-lb">快跳：</span><button type="button" class="chip" data-goto="q1">10-1</button><button type="button" class="chip" data-goto="q2">10-2</button><button type="button" class="chip" data-goto="q3">10-3</button><button type="button" class="chip" data-goto="q4">10-4</button><button type="button" class="chip" data-goto="q5">10-5</button><button type="button" class="chip" data-goto="q6">10-6</button><button type="button" class="chip" data-goto="q7">10-1</button><button type="button" class="chip" data-goto="q8">10-2</button><button type="button" class="chip" data-goto="q9">10-3</button><button type="button" class="chip" data-goto="q10">11-1</button><button type="button" class="chip" data-goto="q11">11-2</button><button type="button" class="chip" data-goto="q12">11-3</button><button type="button" class="chip" data-goto="q13">11-4</button><button type="button" class="chip" data-goto="q14">11-5</button><button type="button" class="chip" data-goto="q15">11-6</button><button type="button" class="chip" data-goto="q16">11-1</button><button type="button" class="chip" data-goto="q17">11-2</button><button type="button" class="chip" data-goto="q18">11-3</button><button type="button" class="chip" data-goto="q19">11-4</button><button type="button" class="chip" data-goto="q20">11-1</button><button type="button" class="chip" data-goto="q21">12-1</button><button type="button" class="chip" data-goto="q22">12-2</button><button type="button" class="chip" data-goto="q23">12-3</button><button type="button" class="chip" data-goto="q24">12-4</button><button type="button" class="chip" data-goto="q25">12-5</button><button type="button" class="chip" data-goto="q26">12-6</button><button type="button" class="chip" data-goto="q27">12-6</button><button type="button" class="chip" data-goto="q28">12-1</button><button type="button" class="chip" data-goto="q29">12-2</button><button type="button" class="chip" data-goto="q30">12-3</button><button type="button" class="chip" data-goto="q31">12-4</button><button type="button" class="chip" data-goto="q32">12-5</button><button type="button" class="chip" data-goto="q33">12-6</button><button type="button" class="chip" data-goto="q34">12-1</button><button type="button" class="chip" data-goto="q35">12-1</button><button type="button" class="chip" data-goto="q36">12-2</button><button type="button" class="chip" data-goto="q37">13-1</button><button type="button" class="chip" data-goto="q38">13-2</button><button type="button" class="chip" data-goto="q39">13-3</button><button type="button" class="chip" data-goto="q40">13-4</button><button type="button" class="chip" data-goto="q41">13-5</button><button type="button" class="chip" data-goto="q42">13-7</button><button type="button" class="chip" data-goto="q43">13-1</button><button type="button" class="chip" data-goto="q44">13-2</button><button type="button" class="chip" data-goto="q45">13-3</button><button type="button" class="chip" data-goto="q46">13-4</button><button type="button" class="chip" data-goto="q47">13-1</button><button type="button" class="chip" data-goto="q48">13-2</button><button type="button" class="chip" data-goto="q49">14-1</button><button type="button" class="chip" data-goto="q50">14-2</button><button type="button" class="chip" data-goto="q51">14-3</button><button type="button" class="chip" data-goto="q52">14-1</button><button type="button" class="chip" data-goto="q53">14-2</button><button type="button" class="chip" data-goto="q54">14-1</button><button type="button" class="chip" data-goto="q55">15-1</button><button type="button" class="chip" data-goto="q56">15-2</button><button type="button" class="chip" data-goto="q57">15-3</button><button type="button" class="chip" data-goto="q58">15-4</button><button type="button" class="chip" data-goto="q59">15-5</button><button type="button" class="chip" data-goto="q60">15-6</button><button type="button" class="chip" data-goto="q61">15-1</button><button type="button" class="chip" data-goto="q62">15-2</button><button type="button" class="chip" data-goto="q63">15-3</button><button type="button" class="chip" data-goto="q64">15-4</button><button type="button" class="chip" data-goto="q65">16-1</button><button type="button" class="chip" data-goto="q66">16-2</button><button type="button" class="chip" data-goto="q67">16-3</button><button type="button" class="chip" data-goto="q68">16-4</button><button type="button" class="chip" data-goto="q69">16-5</button><button type="button" class="chip" data-goto="q70">16-6</button><button type="button" class="chip" data-goto="q71">16-7</button><button type="button" class="chip" data-goto="q72">16-8</button><button type="button" class="chip" data-goto="q73">16-9</button><button type="button" class="chip" data-goto="q74">16-1</button><button type="button" class="chip" data-goto="q75">16-2</button><button type="button" class="chip" data-goto="q76">16-3</button><button type="button" class="chip" data-goto="q77">16-4</button><button type="button" class="chip" data-goto="q78">16-5</button><button type="button" class="chip" data-goto="q79">16-1</button><button type="button" class="chip" data-goto="q80">16-2</button><button type="button" class="chip" data-goto="q81">16-1</button><button type="button" class="chip" data-goto="q82">16-2</button><button type="button" class="chip" data-goto="q83">17-1</button><button type="button" class="chip" data-goto="q84">17-2</button><button type="button" class="chip" data-goto="q85">17-3</button><button type="button" class="chip" data-goto="q86">17-4</button><button type="button" class="chip" data-goto="q87">17-5</button><button type="button" class="chip" data-goto="q88">17-6</button><button type="button" class="chip" data-goto="q89">17-7</button><button type="button" class="chip" data-goto="q90">17-8</button><button type="button" class="chip" data-goto="q91">17-1</button><button type="button" class="chip" data-goto="q92">17-2</button><button type="button" class="chip" data-goto="q93">17-3</button><button type="button" class="chip" data-goto="q94">17-4</button><button type="button" class="chip" data-goto="q95">17-1</button><button type="button" class="chip" data-goto="q96">17-2</button><button type="button" class="chip" data-goto="q97">17-1</button><button type="button" class="chip" data-goto="q98">17-2</button><button type="button" class="chip" data-goto="q99">18-1</button><button type="button" class="chip" data-goto="q100">18-2</button><button type="button" class="chip" data-goto="q101">18-3</button><button type="button" class="chip" data-goto="q102">18-4</button><button type="button" class="chip" data-goto="q103">18-5</button><button type="button" class="chip" data-goto="q104">18-1</button><button type="button" class="chip" data-goto="q105">18-2</button><button type="button" class="chip" data-goto="q106">18-3</button></div>
 <main>
@@ -7006,18 +6158,11 @@ for a in soup.find_all(&quot;a&quot;, href=True):
 </div>
 </section>
 <section class="doc-view doc-xjj" id="doc-xjj" hidden>
-<div class="bar">
-  <div class="bar-in">
-    <button class="btn" id="dupBtn" type="button">只看三份重复</button>
-    <button class="btn" id="quizBtn" type="button">挖空自测</button>
-  </div>
-</div>
-
 <div class="wrap">
 
 <header class="cover">
   <div class="kicker">期末复习 · 极简背诵版 · 三份习必背重复标注</div>
-  <h1>习近平知识点<br><span class="thin">42 考点 · 极简背诵</span></h1>
+  <h1>习近平新时代中国特色社会主义思想概论<br><span class="thin">42 考点 · 极简背诵</span></h1>
   <p class="lead">把 42 个考点压成<b>写得上卷面的采分点</b>：答案正文从 6,326 字压到 3,551 字，删掉铺垫和长句，只留阅卷要找的关键词，再配一句口诀锁住顺序。已合并《习必背1》《习必背2》《习必背3》，<b>每题都标出在哪几份里重复出现</b>。</p>
   <div class="stats">
     <div class="stat"><b>42</b><span>个考点 · 全部保留</span></div>
@@ -7039,7 +6184,6 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     <span class="lg"><i class="star">★</i> 目录与口诀速览中的三份重复标记</span>
   </div>
   <div class="dup-tools">
-    <button class="dup-btn" id="dupBtn2" type="button">只看三份重复（28 题）</button>
     <span class="dup-hint">默认显示全部 42 题，打印时始终全部输出</span>
   </div>
   <div class="t1-chips"><span class="t1-t">三份重复 ∩ 第一梯队（11 题 · 最该先背）：</span><a href="#c5">05 中国式现代化特色</a><a href="#c6">06 党的领导三个定位</a><a href="#c7">07 为什么坚持党的领导</a><a href="#c14">14 全面深化改革总目标</a><a href="#c15">15 改革开放正确方法论</a><a href="#c16">16 新发展理念</a><a href="#c22">22 全过程人民民主</a><a href="#c24">24 法治道路核心要义</a><a href="#c37">37 一国两制科学内涵</a><a href="#c41">41 自我革命第二个答案</a><a href="#c42">42 自我革命引领社会革命</a></div>
@@ -7580,251 +6724,8 @@ for a in soup.find_all(&quot;a&quot;, href=True):
 
 </div>
 </section>
-<section class="doc-view doc-transport" id="doc-transport" hidden>
-<div class="sticky-head"><div class="head-in">
-  <span class="owner">郑龙浩</span>
-  <nav class="navrow">
-    <a href="#s0">0 考什么</a><a href="#s1">1 背规则</a><a href="#s2">2 总流程</a>
-    <a href="#s3">3 例题一</a><a href="#s4">4 例题二</a><a href="#s5">5 不平衡</a>
-    <a href="#s6">6 易错</a><a href="#s7">7 自测</a>
-  </nav>
-  <div class="btnrow">
-    <button class="btn" id="btnOpenAll-tp">展开自测答案</button>
-    <button class="btn" id="btnCloseAll-tp">收起</button>
-    <button class="btn" id="btnPrint-tp">打印</button>
-  </div>
-</div></div>
-<div class="wrap">
 
-<header class="hero">
-  <div class="kicker">郑龙浩 · 管理运筹学专题 · 零基础友好</div>
-  <h1>运输问题：从零到会（拿真题一步一步算）</h1>
-  <p>只学一条主线：<b>最小元素法 → 位势法 → 闭回路调整</b>。不贪多、不绕弯，两道你卷子里的原题带你从头走到尾。</p>
-  <div class="hero-badges">
-    <span>📌 主教材：知识测验第 9 题（246 → 244，含闭回路调整）</span>
-    <span>📌 进阶：作业 5 第 11 题（退化补 0 有数格）</span>
-    <span>📱 手机电脑自适应 · 离线单文件 · 无外链</span>
-  </div>
-</header>
-
-<section id="s0">
-<h2>0. 这题在卷子上到底怎么考</h2>
-<div class="panel">
-<p class="desc">老师给的范围是「<b>运输问题最优值、最优解 15 分</b>」；别班重点点名的也是闭回路、有数格、空格、检验数、产销平衡。说白了，就是给你一张<b>产地→销地的单位运费表</b>，让你求<b>总运费最小的调运方案</b>。</p>
-<div class="formula">题目形式：m 个产地（A₁…Aₘ）有各自产量，n 个销地（B₁…Bₙ）有各自销量，格子里的数字是「从 Aᵢ 运 1 单位到 Bⱼ 的运费」。<br>求：每个格子运多少（xᵢⱼ），使 <b>总运费 Z = Σ cᵢⱼ·xᵢⱼ 最小</b>，且产量、销量都刚好用完。</div>
-<p>别被名字吓到呀～ 它其实就是线性规划的一种特例，但<b>不用列大表单纯形法</b>，直接在运费表上打格子的「表上作业法」就够啦。</p>
-</div>
-</section>
-<section id="s1">
-<h2>1. 动笔前先背死这 6 条规则</h2>
-<div class="grid2">
-  <div class="rule"><b>① 产销必须先平衡</b><br>总产量 = 总销量才能开始。<br>供 &gt; 需 → 补一个<b>虚销地</b>（需求 = 差额，运费全 0）；<br>供 &lt; 需 → 补一个<b>虚产地</b>（产量 = 差额，运费全 0）。</div>
-  <div class="rule"><b>② 有数格 / 空格</b><br>表里填了运量的格子叫<b>有数格</b>，它就是<b>基变量</b>；<br>没填运量的叫<b>空格</b>，就是<b>非基变量</b>（取值 0）。</div>
-  <div class="rule"><b>③ 有数格个数 = m + n − 1</b><br>3 个产地、4 个销地就必须有 <code>3+4−1 = 6</code> 个有数格。<br>少了就是<b>退化</b>，要补 0 个有数格（见例题二）。</div>
-  <div class="rule warn"><b>④ 最优判据（求最小运费）</b><br>空格检验数 <code>σᵢⱼ = cᵢⱼ − (uᵢ + vⱼ)</code>。<br><b>所有 σ ≥ 0 → 已经最优</b>；<br>有 σ &lt; 0 → 还能更省；有 σ = 0 → <b>多重最优解</b>。</div>
-  <div class="rule warn"><b>⑤ 闭回路调整</b><br>从负 σ 的空格出发，<b>横竖交替、只走有数格</b>绕一圈回原点；<br>空格标 (+)，沿路 (−)(+) 交替；<br><code>θ = 所有 (−) 格中最小的运量</code>，(+) 加 θ、(−) 减 θ。</div>
-  <div class="rule"><b>⑥ 写答案三件套</b><br>最优调运方案（表里每个 xᵢⱼ）、<br>最小总运费 Z（逐格相乘求和）、<br>必要时写「是否唯一 / 多重最优解」。</div>
-</div>
-</section>
-<section id="s2">
-<h2>2. 四步总流程（一张图记死）</h2>
-<div class="svgbox">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 210" role="img">
-<title>表上作业法四步流程</title>
-<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-<g><rect x="20" y="30" width="190" height="66" rx="9" fill="var(--softblue)" stroke="var(--blue)" stroke-width="1"/><text x="115" y="58" text-anchor="middle" font-size="15" font-weight="700" fill="var(--blue2)">① 产销平衡</text><text x="115" y="80" text-anchor="middle" font-size="12.5" fill="var(--ink)">不等就加虚产地 / 虚销地</text></g>
-<line x1="214" y1="63" x2="246" y2="63" stroke="var(--blue)" stroke-width="1.5" marker-end="url(#ar)"/>
-<g><rect x="250" y="30" width="190" height="66" rx="9" fill="var(--softblue)" stroke="var(--blue)" stroke-width="1"/><text x="345" y="58" text-anchor="middle" font-size="15" font-weight="700" fill="var(--blue2)">② 最小元素法</text><text x="345" y="80" text-anchor="middle" font-size="12.5" fill="var(--ink)">每次挑最便宜的格填数</text></g>
-<line x1="444" y1="63" x2="476" y2="63" stroke="var(--blue)" stroke-width="1.5" marker-end="url(#ar)"/>
-<g><rect x="480" y="30" width="190" height="66" rx="9" fill="var(--softblue)" stroke="var(--blue)" stroke-width="1"/><text x="575" y="58" text-anchor="middle" font-size="15" font-weight="700" fill="var(--blue2)">③ 位势法算 σ</text><text x="575" y="80" text-anchor="middle" font-size="12.5" fill="var(--ink)">σ = c − u − v，全 ≥0 停</text></g>
-<line x1="674" y1="63" x2="706" y2="63" stroke="var(--blue)" stroke-width="1.5" marker-end="url(#ar)"/>
-<g><rect x="710" y="30" width="170" height="66" rx="9" fill="var(--softblue)" stroke="var(--blue)" stroke-width="1"/><text x="795" y="58" text-anchor="middle" font-size="15" font-weight="700" fill="var(--blue2)">④ 闭回路调整</text><text x="795" y="80" text-anchor="middle" font-size="12.5" fill="var(--ink)">负 σ 入基，改 θ</text></g>
-<path d="M795 100 C795 148 575 148 575 100" fill="none" stroke="var(--amber)" stroke-width="1.8" marker-end="url(#ar)"/>
-<text x="685" y="140" text-anchor="middle" font-size="12.5" fill="var(--amber)">还有 σ &lt; 0 就回③</text>
-<text x="20" y="188" font-size="13" fill="var(--muted)">主线：最小元素法 ＋ 位势法 ＋ 闭回路调整 ｜ 西北角法、Vogel 法、闭回路法求 σ 都不用主攻</text>
-</svg>
-</div>
-<div class="panel">
-<h3>为什么只学这一个组合呀？</h3>
-<div class="tblwrap"><table>
-<tr><th>环节</th><th>可选方法</th><th>给你的建议（真实评估）</th></tr>
-<tr><td>初始方案</td><td>最小元素法 / 西北角法 / 伏格尔(Vogel)</td><td><b>主攻最小元素法</b>：最便宜的先填，步骤少又接近最优。西北角法不看运费，后续要改很多轮；Vogel 要算每行每列罚金，无基础容易算错。</td></tr>
-<tr><td>求检验数</td><td>位势法(MODI) / 闭回路法</td><td><b>主攻位势法</b>：解 m+n 个位势，全场 σ 一遍出，还顺带学会对偶变量。闭回路法逐个空格画圈，小表能用，大表太慢。</td></tr>
-<tr><td>改进方案</td><td>闭回路调整</td><td><b>必学，只有这一种</b>：别班重点原话点名的就是它。</td></tr>
-</table></div>
-<div class="tip">位势法里解出来的 <code>uᵢ、vⱼ</code> 就是对偶变量，你再学「对偶问题」时会发现是同一张表——一份功夫抵两份呢～</div>
-</div>
-</section>
-<section id="s3">
-<h2>3. 例题一（主教材）：知识测验第 9 题，从头算到尾</h2>
-<p class="desc">这道 3×4 的题把「初始方案 → 位势验算 → 闭回路调整 → 再验最优 → 多重最优解」全走了一遍，吃透它，运输大题就通了。</p>
-
-<div class="panel">
-<h3><span class="step">第 0 步</span>读题 + 核对产销平衡</h3>
-<div class="tblwrap"><table class="ctab"><tr><th>产地\销地</th><th>B1</th><th>B2</th><th>B3</th><th>B4</th><th>产量</th></tr><tr><td class=""><b>A1</b></td><td class="">4</td><td class="">12</td><td class="">4</td><td class="">11</td><td class=""><b>16</b></td></tr><tr><td class=""><b>A2</b></td><td class="">2</td><td class="">10</td><td class="">3</td><td class="">9</td><td class=""><b>10</b></td></tr><tr><td class=""><b>A3</b></td><td class="">8</td><td class="">5</td><td class="">11</td><td class="">6</td><td class=""><b>22</b></td></tr><tr><td class="foot"><b>销量</b></td><td class="foot"><b>8</b></td><td class="foot"><b>14</b></td><td class="foot"><b>12</b></td><td class="foot"><b>14</b></td><td class="foot"><b>48</b></td></tr></table></div>
-<div class="formula">总产量 = 16 + 10 + 22 = <b>48</b>；总销量 = 8 + 14 + 12 + 14 = <b>48</b> → 相等，<b>不用加虚拟产地/销地</b>，直接开算。</div>
-</div>
-
-<div class="panel">
-<h3><span class="step">第 1 步</span>最小元素法：每次挑全表最便宜的格子填</h3>
-<p>规则：在所有<b>还没被划掉的行、列</b>里找最小运费 <code>cᵢⱼ</code>，填 <code>min(该行剩余产量, 该列剩余销量)</code>；谁用完就划掉谁，直到全填完。</p>
-<div class="tblwrap"><table>
-<tr><th>轮次</th><th>挑中的最小格</th><th>运费</th><th>填多少 = min(剩余产, 剩余销)</th><th>划掉</th><th>还剩</th></tr>
-<tr><td>1</td><td>A2 → B1</td><td>2</td><td>min(10, 8) = <b>8</b> → x₂₁=8</td><td>B1 列（销量 8 用完）</td><td>A2 剩 2</td></tr>
-<tr><td>2</td><td>A2 → B3</td><td>3</td><td>min(2, 12) = <b>2</b> → x₂₃=2</td><td>A2 行（产量 10 用完）</td><td>B3 剩 10</td></tr>
-<tr><td>3</td><td>A1 → B3</td><td>4</td><td>min(16, 10) = <b>10</b> → x₁₃=10</td><td>B3 列（销量 12 用完）</td><td>A1 剩 6</td></tr>
-<tr><td>4</td><td>A3 → B2</td><td>5</td><td>min(22, 14) = <b>14</b> → x₃₂=14</td><td>B2 列（销量 14 用完）</td><td>A3 剩 8</td></tr>
-<tr><td>5</td><td>A3 → B4</td><td>6</td><td>min(8, 14) = <b>8</b> → x₃₄=8</td><td>A3 行（产量 22 用完）</td><td>B4 剩 6</td></tr>
-<tr><td>6</td><td>A1 → B4</td><td>11</td><td>只剩这一格，<b>6</b> → x₁₄=6</td><td>全用完</td><td>0</td></tr>
-</table></div>
-<p>数一下有数格：6 个 = m+n−1 = 3+4−1 ✅ 是个合格的初始基可行解。</p>
-<div class="tblwrap"><table class="ctab"><tr><th>产地\销地</th><th>B1</th><th>B2</th><th>B3</th><th>B4</th><th>产量</th></tr><tr><td class=""><b>A1</b></td><td class=""><span class="c">4</span><div class="x">·</div></td><td class=""><span class="c">12</span><div class="x">·</div></td><td class="cell-b"><span class="c">4</span><div class="x">10</div></td><td class="cell-b"><span class="c">11</span><div class="x">6</div></td><td class=""><b>16</b></td></tr><tr><td class=""><b>A2</b></td><td class="cell-b"><span class="c">2</span><div class="x">8</div></td><td class=""><span class="c">10</span><div class="x">·</div></td><td class="cell-b"><span class="c">3</span><div class="x">2</div></td><td class=""><span class="c">9</span><div class="x">·</div></td><td class=""><b>10</b></td></tr><tr><td class=""><b>A3</b></td><td class=""><span class="c">8</span><div class="x">·</div></td><td class="cell-b"><span class="c">5</span><div class="x">14</div></td><td class=""><span class="c">11</span><div class="x">·</div></td><td class="cell-b"><span class="c">6</span><div class="x">8</div></td><td class=""><b>22</b></td></tr><tr><td class="foot"><b>销量</b></td><td class="foot"><b>8</b></td><td class="foot"><b>14</b></td><td class="foot"><b>12</b></td><td class="foot"><b>14</b></td><td class="foot"><b>48</b></td></tr></table></div>
-<div class="formula">初始总运费 Z₀ = 8×2 + 2×3 + 10×4 + 14×5 + 8×6 + 6×11 = 16+6+40+70+48+66 = <b>246</b></div>
-<p>它是不是最省呀？得算检验数才知道～</p>
-</div>
-
-<div class="panel">
-<h3><span class="step">第 2 步</span>位势法求检验数：找出「还能更便宜」的空格</h3>
-<p>给每个产地配一个 <code>uᵢ</code>、每个销地配一个 <code>vⱼ</code>。<b>对每个有数格</b>都满足 <code>uᵢ + vⱼ = cᵢⱼ</code>；方程比未知数少 1 个，所以可以<b>随便令一个为 0</b>（这里取 <code>u₁ = 0</code>），其余全解出来：</p>
-<div class="formula">
-u₁ + v₃ = 4 → <b>v₃ = 4</b>　｜　u₁ + v₄ = 11 → <b>v₄ = 11</b><br>
-u₂ + v₃ = 3 → <b>u₂ = −1</b>　｜　u₂ + v₁ = 2 → <b>v₁ = 3</b><br>
-u₃ + v₄ = 6 → <b>u₃ = −5</b>　｜　u₃ + v₂ = 5 → <b>v₂ = 10</b><br>
-得到 <b>u = (0, −1, −5)</b>，<b>v = (3, 10, 4, 11)</b>
-</div>
-<p>再对每个<b>空格</b>算 <code>σᵢⱼ = cᵢⱼ − (uᵢ + vⱼ)</code>，比如 σ₂₄ = 9 − (−1 + 11) = <b>−1</b>：</p>
-<div class="tblwrap"><table class="ctab"><tr><th>产地\销地</th><th>B1</th><th>B2</th><th>B3</th><th>B4</th><th>产量</th></tr><tr><td class=""><b>A1</b></td><td class=""><span class="c">4</span><div class="x">—</div><div class="sg ">σ=1</div></td><td class=""><span class="c">12</span><div class="x">—</div><div class="sg ">σ=2</div></td><td class="cell-b"><span class="c">4</span><div class="x">x=10</div><div class="sg ">σ=B</div></td><td class="cell-b"><span class="c">11</span><div class="x">x=6</div><div class="sg ">σ=B</div></td><td class=""><b>16</b></td></tr><tr><td class=""><b>A2</b></td><td class="cell-b"><span class="c">2</span><div class="x">x=8</div><div class="sg ">σ=B</div></td><td class=""><span class="c">10</span><div class="x">—</div><div class="sg ">σ=1</div></td><td class="cell-b"><span class="c">3</span><div class="x">x=2</div><div class="sg ">σ=B</div></td><td class="cell-e"><span class="c">9</span><div class="x">—</div><div class="sg neg">σ=-1</div></td><td class=""><b>10</b></td></tr><tr><td class=""><b>A3</b></td><td class=""><span class="c">8</span><div class="x">—</div><div class="sg ">σ=10</div></td><td class="cell-b"><span class="c">5</span><div class="x">x=14</div><div class="sg ">σ=B</div></td><td class=""><span class="c">11</span><div class="x">—</div><div class="sg ">σ=12</div></td><td class="cell-b"><span class="c">6</span><div class="x">x=8</div><div class="sg ">σ=B</div></td><td class=""><b>22</b></td></tr><tr><td class="foot"><b>销量</b></td><td class="foot"><b>8</b></td><td class="foot"><b>14</b></td><td class="foot"><b>12</b></td><td class="foot"><b>14</b></td><td class="foot"><b>48</b></td></tr></table></div>
-<div class="warn"><b>发现负数 σ₂₄ = −1 &lt; 0</b>：说明让 A2 往 B4 运货还能再省钱，<b>246 不是最优</b>，进入第 3 步调整！（σ 格显示 B 的是有数格，不用算。）</div>
-</div>
-
-<div class="panel">
-<h3><span class="step">第 3 步</span>闭回路调整：把 σ₂₄ 这个空格变成有数格</h3>
-<p>从负检验数格 <b>(A2, B4)</b> 出发，横竖交替、<b>只能拐在有数格上</b>，绕一圈回到起点：</p>
-<div class="formula">
-<b>(2,4) (+)</b> → <b>(2,3) (−)</b> → <b>(1,3) (+)</b> → <b>(1,4) (−)</b> → 回到 (2,4)<br>
-θ = min{ 减号格的运量 } = min{ x₂₃ = 2, x₁₄ = 6 } = <b>2</b><br>
-调整：x₂₄ = 0+2 = <b>2</b>，x₂₃ = 2−2 = <b>0</b>（出基），x₁₃ = 10+2 = <b>12</b>，x₁₄ = 6−2 = <b>4</b>
-</div>
-<div class="tip">为什么减号格要取最小的那个？因为减到 0 就停，保证每个格子的运量都 ≥ 0，同时恰好换出一个基变量～</div>
-<div class="tblwrap"><table class="ctab"><tr><th>产地\销地</th><th>B1</th><th>B2</th><th>B3</th><th>B4</th><th>产量</th></tr><tr><td class=""><b>A1</b></td><td class=""><span class="c">4</span><div class="x">·</div></td><td class=""><span class="c">12</span><div class="x">·</div></td><td class="cell-b"><span class="c">4</span><div class="x">12</div></td><td class="cell-b"><span class="c">11</span><div class="x">4</div></td><td class=""><b>16</b></td></tr><tr><td class=""><b>A2</b></td><td class="cell-b"><span class="c">2</span><div class="x">8</div></td><td class=""><span class="c">10</span><div class="x">·</div></td><td class=""><span class="c">3</span><div class="x">·</div></td><td class="cell-b"><span class="c">9</span><div class="x">2</div></td><td class=""><b>10</b></td></tr><tr><td class=""><b>A3</b></td><td class=""><span class="c">8</span><div class="x">·</div></td><td class="cell-b"><span class="c">5</span><div class="x">14</div></td><td class=""><span class="c">11</span><div class="x">·</div></td><td class="cell-b"><span class="c">6</span><div class="x">8</div></td><td class=""><b>22</b></td></tr><tr><td class="foot"><b>销量</b></td><td class="foot"><b>8</b></td><td class="foot"><b>14</b></td><td class="foot"><b>12</b></td><td class="foot"><b>14</b></td><td class="foot"><b>48</b></td></tr></table></div>
-<div class="formula">新总运费 Z₁ = 12×4 + 4×11 + 8×2 + 2×9 + 14×5 + 8×6 = 48+44+16+18+70+48 = <b>244</b>（比 246 少了 2，正好 = |σ₂₄| × θ = 1×2 ✅）</div>
-</div>
-
-<div class="panel">
-<h3><span class="step">第 4 步</span>再位势验一次：全 ≥ 0 才停</h3>
-<p>用新的 6 个有数格重解位势（仍取 u₁ = 0）：</p>
-<div class="formula">
-u₁+v₃=4 → v₃=4；u₁+v₄=11 → v₄=11；u₂+v₄=9 → <b>u₂=−2</b>；<br>
-u₂+v₁=2 → <b>v₁=4</b>；u₃+v₄=6 → <b>u₃=−5</b>；u₃+v₂=5 → <b>v₂=10</b><br>
-得 <b>u = (0, −2, −5)</b>，<b>v = (4, 10, 4, 11)</b>
-</div>
-<div class="tblwrap"><table class="ctab"><tr><th>产地\销地</th><th>B1</th><th>B2</th><th>B3</th><th>B4</th><th>产量</th></tr><tr><td class=""><b>A1</b></td><td class=""><span class="c">4</span><div class="x">—</div><div class="sg ">σ=0</div></td><td class=""><span class="c">12</span><div class="x">—</div><div class="sg ">σ=2</div></td><td class="cell-b"><span class="c">4</span><div class="x">x=12</div><div class="sg ">σ=B</div></td><td class="cell-b"><span class="c">11</span><div class="x">x=4</div><div class="sg ">σ=B</div></td><td class=""><b>16</b></td></tr><tr><td class=""><b>A2</b></td><td class="cell-b"><span class="c">2</span><div class="x">x=8</div><div class="sg ">σ=B</div></td><td class=""><span class="c">10</span><div class="x">—</div><div class="sg ">σ=2</div></td><td class=""><span class="c">3</span><div class="x">—</div><div class="sg ">σ=1</div></td><td class="cell-b"><span class="c">9</span><div class="x">x=2</div><div class="sg ">σ=B</div></td><td class=""><b>10</b></td></tr><tr><td class=""><b>A3</b></td><td class=""><span class="c">8</span><div class="x">—</div><div class="sg ">σ=9</div></td><td class="cell-b"><span class="c">5</span><div class="x">x=14</div><div class="sg ">σ=B</div></td><td class=""><span class="c">11</span><div class="x">—</div><div class="sg ">σ=12</div></td><td class="cell-b"><span class="c">6</span><div class="x">x=8</div><div class="sg ">σ=B</div></td><td class=""><b>22</b></td></tr><tr><td class="foot"><b>销量</b></td><td class="foot"><b>8</b></td><td class="foot"><b>14</b></td><td class="foot"><b>12</b></td><td class="foot"><b>14</b></td><td class="foot"><b>48</b></td></tr></table></div>
-<div class="final">全部空格 σ ≥ 0（最小的是 σ₁₁ = 0）→ <b>已最优，最小总运费 Z* = 244</b>。<br>
-最优调运方案：<b>x₁₃=12, x₁₄=4, x₂₁=8, x₂₄=2, x₃₂=14, x₃₄=8</b>，其余为 0。</div>
-<div class="warn">注意 <b>σ₁₁ = 0</b>！这不只说明最优，还说明<b>存在多重最优解</b>～ 从 (1,1) 再画一次闭回路就能拿到另一个最优方案：</div>
-<div class="formula">(1,1)(+) → (1,4)(−) → (2,4)(+) → (2,1)(−)，θ = min{x₁₄=4, x₂₁=8} = 4<br>
-得另一方案：<b>x₁₁=4, x₁₃=12, x₂₁=4, x₂₄=6, x₃₂=14, x₃₄=8</b>，运费同样是 <b>244</b>。</div>
-</div>
-
-<div class="panel">
-<h3><span class="step">第 5 步</span>卷面上照这个格式写就行</h3>
-<div class="formula">
-① 总产量 = 总销量 = 48，产销平衡。<br>
-② 最小元素法得初始方案，Z₀ = 246；位势 u=(0,−1,−5), v=(3,10,4,11)，σ₂₄ = −1 &lt; 0。<br>
-③ 闭回路 (2,4)+−(2,3)−(1,3)+(1,4)−，θ=2，调整后 Z₁ = 244。<br>
-④ 新位势 u=(0,−2,−5), v=(4,10,4,11)，各空格 σ ≥ 0，故为最优解；又 σ₁₁=0，存在多重最优解。<br>
-⑤ 最优解 X* = (x₁₃=12, x₁₄=4, x₂₁=8, x₂₄=2, x₃₂=14, x₃₄=8)，<b>Z* = 244</b>。
-</div>
-</div>
-</section>
-<section id="s4">
-<h2>4. 例题二：作业 5 第 11 题——「退化」和补 0 有数格</h2>
-<p class="desc">这题运费最低的格子刚好凑出最优解，但<b>有数格只有 5 个，不够 6 个</b>，位势方程解不开，老师就爱考这个坑。</p>
-<div class="panel">
-<h3><span class="step">第 1 步</span>最小元素法走一遍</h3>
-<div class="tblwrap"><table class="ctab"><tr><th>产地\销地</th><th>B1</th><th>B2</th><th>B3</th><th>B4</th><th>产量</th></tr><tr><td class=""><b>A1</b></td><td class="">2</td><td class="">1</td><td class="">3</td><td class="">5</td><td class=""><b>50</b></td></tr><tr><td class=""><b>A2</b></td><td class="">2</td><td class="">2</td><td class="">4</td><td class="">1</td><td class=""><b>30</b></td></tr><tr><td class=""><b>A3</b></td><td class="">1</td><td class="">4</td><td class="">3</td><td class="">2</td><td class=""><b>70</b></td></tr><tr><td class="foot"><b>销量</b></td><td class="foot"><b>40</b></td><td class="foot"><b>50</b></td><td class="foot"><b>25</b></td><td class="foot"><b>35</b></td><td class="foot"><b>150</b></td></tr></table></div>
-<div class="formula">
-最小格依次：<b>(1,2)</b> 运费 1 → 填 min(50,50)=50，A1、B2 同时用完；<br>
-<b>(2,4)</b> 运费 1 → 填 min(30,35)=30，A2 用完，B4 剩 5；<br>
-<b>(3,1)</b> 运费 1 → 填 min(70,40)=40，B1 用完，A3 剩 30；<br>
-<b>(3,4)</b> 运费 2 → 填 min(30,5)=5，B4 用完，A3 剩 25；<br>
-<b>(3,3)</b> 运费 3 → 填 25，全用完。
-</div>
-<div class="tblwrap"><table class="ctab"><tr><th>产地\销地</th><th>B1</th><th>B2</th><th>B3</th><th>B4</th><th>产量</th></tr><tr><td class=""><b>A1</b></td><td class=""><span class="c">2</span><div class="x">·</div></td><td class="cell-b"><span class="c">1</span><div class="x">50</div></td><td class=""><span class="c">3</span><div class="x">·</div></td><td class=""><span class="c">5</span><div class="x">·</div></td><td class=""><b>50</b></td></tr><tr><td class=""><b>A2</b></td><td class=""><span class="c">2</span><div class="x">·</div></td><td class=""><span class="c">2</span><div class="x">·</div></td><td class=""><span class="c">4</span><div class="x">·</div></td><td class="cell-b"><span class="c">1</span><div class="x">30</div></td><td class=""><b>30</b></td></tr><tr><td class=""><b>A3</b></td><td class="cell-b"><span class="c">1</span><div class="x">40</div></td><td class=""><span class="c">4</span><div class="x">·</div></td><td class="cell-b"><span class="c">3</span><div class="x">25</div></td><td class="cell-b"><span class="c">2</span><div class="x">5</div></td><td class=""><b>70</b></td></tr><tr><td class="foot"><b>销量</b></td><td class="foot"><b>40</b></td><td class="foot"><b>50</b></td><td class="foot"><b>25</b></td><td class="foot"><b>35</b></td><td class="foot"><b>150</b></td></tr></table></div>
-<div class="formula">Z = 50×1 + 30×1 + 40×1 + 25×3 + 5×2 = <b>205</b></div>
-<div class="warn"><b>退化出现了</b>：只有 <b>5</b> 个有数格，而 m+n−1 = 3+4−1 = <b>6</b>。少一个方程，位势 u、v 解不出来！</div>
-</div>
-
-<div class="panel">
-<h3><span class="step">第 2 步</span>补一个「0 有数格」，把个数凑到 6</h3>
-<p>在空格里挑一格填 <b>0</b>，当它是有数格（运量 0 不影响总运费）。<b>要求：补上后这些有数格不能连成闭回路</b>，否则不算基。比如补 <b>(1,1)=0</b>：</p>
-<div class="formula">
-6 个有数格：(1,1)=0, (1,2)=50, (2,4)=30, (3,1)=40, (3,3)=25, (3,4)=5<br>
-取 u₃ = 0：由 (3,1)=1 得 v₁=1；(3,3)=3 得 v₃=3；(3,4)=2 得 v₄=2；<br>
-由 (2,4)=1 得 u₂=−1；由 (1,1)=2 得 u₁=1；由 (1,2)=1 得 v₂=0。<br>
-即 <b>u=(1,−1,0), v=(1,0,3,2)</b>（整体平移后等价于 u=(0,−2,−1), v=(2,1,4,3)）
-</div>
-<div class="tblwrap"><table class="ctab"><tr><th>产地\销地</th><th>B1</th><th>B2</th><th>B3</th><th>B4</th><th>产量</th></tr><tr><td class=""><b>A1</b></td><td class=""><span class="c">2</span><div class="x">—</div><div class="sg ">σ=B</div></td><td class="cell-b"><span class="c">1</span><div class="x">x=50</div><div class="sg ">σ=B</div></td><td class="cell-e"><span class="c">3</span><div class="x">—</div><div class="sg neg">σ=-1</div></td><td class=""><span class="c">5</span><div class="x">—</div><div class="sg ">σ=2</div></td><td class=""><b>50</b></td></tr><tr><td class=""><b>A2</b></td><td class=""><span class="c">2</span><div class="x">—</div><div class="sg ">σ=2</div></td><td class=""><span class="c">2</span><div class="x">—</div><div class="sg ">σ=3</div></td><td class=""><span class="c">4</span><div class="x">—</div><div class="sg ">σ=2</div></td><td class="cell-b"><span class="c">1</span><div class="x">x=30</div><div class="sg ">σ=B</div></td><td class=""><b>30</b></td></tr><tr><td class=""><b>A3</b></td><td class="cell-b"><span class="c">1</span><div class="x">x=40</div><div class="sg ">σ=B</div></td><td class=""><span class="c">4</span><div class="x">—</div><div class="sg ">σ=4</div></td><td class="cell-b"><span class="c">3</span><div class="x">x=25</div><div class="sg ">σ=B</div></td><td class="cell-b"><span class="c">2</span><div class="x">x=5</div><div class="sg ">σ=B</div></td><td class=""><b>70</b></td></tr><tr><td class="foot"><b>销量</b></td><td class="foot"><b>40</b></td><td class="foot"><b>50</b></td><td class="foot"><b>25</b></td><td class="foot"><b>35</b></td><td class="foot"><b>150</b></td></tr></table></div>
-<div class="warn">出现 <b>σ₁₃ = −1 &lt; 0</b>！要沿闭回路 (1,3)(+) → (3,3)(−) → (3,1)(+) → (1,1)(−) 调整，<br>
-但 θ = min{ x₃₃=25, <b>x₁₁=0</b> } = <b>0</b> —— 运量一点没变，只是把那个「0 有数格」从 (1,1) 换到了 (1,3)。</div>
-</div>
-
-<div class="panel">
-<h3><span class="step">第 3 步</span>换完 0 格再验，全 &gt; 0 就是唯一最优</h3>
-<div class="tblwrap"><table class="ctab"><tr><th>产地\销地</th><th>B1</th><th>B2</th><th>B3</th><th>B4</th><th>产量</th></tr><tr><td class=""><b>A1</b></td><td class=""><span class="c">2</span><div class="x">—</div><div class="sg ">σ=1</div></td><td class="cell-b"><span class="c">1</span><div class="x">x=50</div><div class="sg ">σ=B</div></td><td class=""><span class="c">3</span><div class="x">—</div><div class="sg ">σ=B</div></td><td class=""><span class="c">5</span><div class="x">—</div><div class="sg ">σ=3</div></td><td class=""><b>50</b></td></tr><tr><td class=""><b>A2</b></td><td class=""><span class="c">2</span><div class="x">—</div><div class="sg ">σ=2</div></td><td class=""><span class="c">2</span><div class="x">—</div><div class="sg ">σ=2</div></td><td class=""><span class="c">4</span><div class="x">—</div><div class="sg ">σ=2</div></td><td class="cell-b"><span class="c">1</span><div class="x">x=30</div><div class="sg ">σ=B</div></td><td class=""><b>30</b></td></tr><tr><td class=""><b>A3</b></td><td class="cell-b"><span class="c">1</span><div class="x">x=40</div><div class="sg ">σ=B</div></td><td class=""><span class="c">4</span><div class="x">—</div><div class="sg ">σ=3</div></td><td class="cell-b"><span class="c">3</span><div class="x">x=25</div><div class="sg ">σ=B</div></td><td class="cell-b"><span class="c">2</span><div class="x">x=5</div><div class="sg ">σ=B</div></td><td class=""><b>70</b></td></tr><tr><td class="foot"><b>销量</b></td><td class="foot"><b>40</b></td><td class="foot"><b>50</b></td><td class="foot"><b>25</b></td><td class="foot"><b>35</b></td><td class="foot"><b>150</b></td></tr></table></div>
-<div class="final">所有空格 σ &gt; 0（没有等于 0 的）→ <b>最优解唯一</b>：<br>
-x₁₂=50, x₂₄=30, x₃₁=40, x₃₃=25, x₃₄=5，<b>Z* = 205</b>。</div>
-<div class="tip">记住这个套路呀：有数格不够 m+n−1 就补 0；若调整时 θ=0，别慌，那只是「0 有数格换位置」，运费不变，再验一次就好～</div>
-</div>
-</section>
-<section id="s5">
-<h2>5. 产销不平衡怎么办（别班重点常考判断）</h2>
-<div class="panel">
-<div class="grid2">
-<div class="rule warn"><b>总产量 &gt; 总销量</b><br>货多了没地方去 → 加一个<b>虚销地 B_{n+1}</b>，销量 = 产量−销量，<b>各产地到它的运费全填 0</b>（等于就地不运，不花钱）。</div>
-<div class="rule warn"><b>总产量 &lt; 总销量</b><br>货不够卖 → 加一个<b>虚产地 A_{m+1}</b>，产量 = 销量−产量，<b>它到各销地的运费全填 0</b>。</div>
-</div>
-<h3>小例子：供 &gt; 需</h3>
-<div class="tblwrap"><table>
-<tr><th>产地\销地</th><th>B1</th><th>B2</th><th>虚销地 B3</th><th>产量</th></tr>
-<tr><td>A1</td><td>3</td><td>5</td><td><b>0</b></td><td>30</td></tr>
-<tr><td>A2</td><td>4</td><td>2</td><td><b>0</b></td><td>20</td></tr>
-<tr><td>销量</td><td>10</td><td>25</td><td><b>15</b></td><td>50</td></tr>
-</table></div>
-<p>原来供 50、需 35，差 15 → 补虚销地需求 15。之后按正常表上作业法做就行；<b>虚销地那列的运量只是「卖不出去的库存」，不算实际运费</b>～</p>
-</div>
-</section>
-<section id="s6">
-<h2>6. 最容易丢分的 7 个坑（对着你卷子的考点）</h2>
-<div class="panel">
-<div class="tblwrap"><table>
-<tr><th>坑</th><th>正确做法</th></tr>
-<tr><td>闭回路拐到空格上</td><td>只能<b>横竖交替、在有数格拐弯</b>，起点是那个负 σ 空格，其余顶点全是有数格。</td></tr>
-<tr><td>θ 取了 (+) 格</td><td>θ = 所有 <b>(−) 格</b>里最小的运量，不是 (+) 格。</td></tr>
-<tr><td>σ 公式符号写反</td><td>本卷用 <code>σᵢⱼ = cᵢⱼ − (uᵢ + vⱼ)</code>，最小化问题 <b>σ ≥ 0 才最优</b>；有负就继续调。</td></tr>
-<tr><td>位势基准选错</td><td>uᵢ、vⱼ 可以<b>任取一个为 0</b>（u₁=0 或 v₁=0 都行），答案数值会整体平移，但所有 σ 不变。</td></tr>
-<tr><td>有数格数错</td><td>恒为 <code>m + n − 1</code>；少了就是退化，补 0 个有数格（且不能形成闭回路）。</td></tr>
-<tr><td>σ = 0 当成没用</td><td>全 σ ≥ 0 且有 σ=0 → <b>多重最优解</b>，能再画一次 θ&gt;0 的闭回路得到另一组最优方案（例题一 σ₁₁=0）。</td></tr>
-<tr><td>把有数格当非基变量</td><td>别班原话考点：<b>有数格 = 基变量，空格 = 非基变量</b>；空格检验数才需要算，有数格 σ 恒为 0。</td></tr>
-</table></div>
-</div>
-</section>
-<section id="s7">
-<h2>7. 三道自测（先自己答，再点开）</h2>
-<details class="q"><summary>① 3 个产地、4 个销地的运输表，必须有几个有数格？有数格和空格分别是什么变量？</summary>
-<div class="a">m+n−1 = 3+4−1 = <b>6 个有数格</b>；<b>有数格 = 基变量</b>，<b>空格 = 非基变量</b>（取值 0）。</div></details>
-<details class="q"><summary>② 例题一初始方案 Z=246，算出 σ₂₄=−1，闭回路是 (2,4)+ → (2,3)− → (1,3)+ → (1,4)−，其中 x₂₃=2、x₁₄=6，θ 是多少？调整后运费降多少？</summary>
-<div class="a">θ = min{2, 6} = <b>2</b>；运费下降 |σ₂₄|×θ = 1×2 = <b>2</b>，从 246 降到 <b>244</b>。</div></details>
-<details class="q"><summary>③ 最终表所有空格 σ ≥ 0，且 σ₁₁ = 0，说明什么？</summary>
-<div class="a">已达到<b>最优解</b>，且存在<b>多重最优解</b>：从 (1,1) 画一次 θ&gt;0 的闭回路可得到另一组同样运费的最优调运方案。</div></details>
-<details class="q"><summary>④ 总产量 50、总销量 35，怎么把它变平衡？</summary>
-<div class="a">供 &gt; 需，加一个<b>虚销地</b>，销量 = 50−35 = <b>15</b>，各产地到虚销地的单位运费全填 <b>0</b>。</div></details>
-</section>
-
-<div class="footer">郑龙浩 ☁️ ｜ 依本目录《管理运筹学》知识测验第 9 题、作业 5 第 11 题与官方答案独立验算 ｜ 离线单文件，原资料未做修改</div>
-</div>
-</section>
-  <div class="plat-copy" id="platCopy" role="contentinfo"><span class="pc-txt" id="platCopyTxt">© 2026 郑龙浩 · 期末复习平台 v2.0 ｜ 版权与署名声明：作者署名「郑龙浩」不可删除、遮挡或替换；未经许可不得篡改内容、冒名发布或用于商业传播；转载请保留出处。</span><span class="sig-wm" aria-hidden="true">​‌​‌‌​‌​​‌​​‌‌​​​‌​​‌​​​​​‌​‌‌​‌​​‌‌​​‌​​​‌‌​​​​​​‌‌​​‌​​​‌‌​‌‌​​​‌​‌‌​‌​‌‌‌​‌‌​​​‌‌​​‌​​​‌​‌‌‌​​​‌‌​​​​​​‌​‌‌​‌​‌​‌‌​‌​​‌​​‌‌​​​‌​​‌​​​​‌​‌‌​​‌​‌​​​‌​​⁠</span></div>
+  <div class="plat-copy" id="platCopy" role="contentinfo"><span class="pc-txt" id="platCopyTxt">© 2026 郑龙浩 · 期末复习平台 v3.0 ｜ 版权与署名声明：作者署名「郑龙浩」不可删除、遮挡或替换；未经许可不得篡改内容、冒名发布或用于商业传播；转载请保留出处。</span><span class="sig-wm" aria-hidden="true">​‌​‌‌​‌​​‌​​‌‌​​​‌​​‌​​​​​‌​‌‌​‌​​‌‌​​‌​​​‌‌​​​​​​‌‌​​‌​​​‌‌​‌‌​​​‌​‌‌​‌​‌‌‌​‌‌​​​‌‌​​‌‌​​‌​‌‌‌​​​‌‌​​​​​​‌​‌‌​‌​‌​‌‌​‌​​‌​​‌‌​​​‌​​‌​​​​‌​‌‌​​‌​‌​​​‌​​⁠</span></div>
   </main>
 </div>
 <script>
@@ -8066,7 +6967,8 @@ x₁₂=50, x₂₄=30, x₃₁=40, x₃₃=25, x₃₄=5，<b>Z* = 205</b>。</
     toolBtn.addEventListener('click', openSheet);
     document.getElementById('toolMask').addEventListener('click', closeSheet);
     document.getElementById('btnToolsClose').addEventListener('click', closeSheet);
-    document.getElementById('btnTopSheet').addEventListener('click', function(){
+    var topSheetBtn = document.getElementById('btnTopSheet');
+    if(topSheetBtn) topSheetBtn.addEventListener('click', function(){
       closeSheet();
       window.scrollTo({top:0, behavior:'smooth'});
     });
@@ -8075,7 +6977,7 @@ x₁₂=50, x₂₄=30, x₃₁=40, x₃₃=25, x₃₄=5，<b>Z* = 205</b>。</
       var g = document.getElementById('guideMask');
       if(g) g.classList.add('open');
     });
-    sheetSearch.addEventListener('input', function(){
+    if(sheetSearch) sheetSearch.addEventListener('input', function(){
       var g = document.getElementById('globalSearch');
       if(!g) return;
       g.value = sheetSearch.value;
@@ -8095,10 +6997,9 @@ x₁₂=50, x₂₄=30, x₃₁=40, x₃₃=25, x₃₄=5，<b>Z* = 205</b>。</
   var mode='lite', cat='全部', allHidden=false, hlOn=true, query='';
   var root=document.getElementById('doc-cn-inter');
   var panes={lite:document.getElementById('pane-lite'),full:document.getElementById('pane-full')};
-  var modeBtns=root.querySelectorAll('.seg-btn');
+  var modeBtns=document.querySelectorAll('.seg-btn[data-mode]');
   var catWrap=document.getElementById('catNav');
   var quickWrap=document.getElementById('quickNavCn');
-  var hideBtn=document.getElementById('hideAll');
   var hlBtn=document.getElementById('hlToggle');
 
   function activeCards(){
@@ -8176,7 +7077,6 @@ x₁₂=50, x₂₄=30, x₃₁=40, x₃₃=25, x₃₄=5，<b>Z* = 205</b>。</
       var b=c.querySelector('.ans-btn');
       if(b) b.textContent=v?'显示答案':'隐藏答案';
     });
-    hideBtn.textContent=v?'显示全部答案':'隐藏全部答案';
   }
   document.addEventListener('click',function(e){
     var b=e.target.closest('.ans-btn');
@@ -8189,7 +7089,7 @@ x₁₂=50, x₂₄=30, x₃₁=40, x₃₃=25, x₃₄=5，<b>Z* = 205</b>。</
     var seg=e.target.closest('.seg-btn');
     if(seg){setMode(seg.getAttribute('data-mode'))}
   });
-  hideBtn.onclick=function(){setAllHidden(!allHidden)};
+  window.__zlhCnCtl={setAllHidden:function(v){setAllHidden(!!v);},isAllHidden:function(){return allHidden;}};
   hlBtn.onclick=function(){
     hlOn=!hlOn;body.classList.toggle('hl-on',hlOn);
     hlBtn.textContent=hlOn?'重点高亮：开':'重点高亮：关';
@@ -8214,44 +7114,40 @@ x₁₂=50, x₂₄=30, x₃₁=40, x₃₃=25, x₃₄=5，<b>Z* = 205</b>。</
   'use strict';
   var body = document.body;
   var META = {
+    'home': {title:'期末复习平台 · 选择科目', nav:'', selftest:false},
     'or': {title:'期末复习平台 · 管理运筹学', nav:'nav-or', selftest:true},
     'cn-inter': {title:'期末复习平台 · 计算机网络（互动背诵版）', nav:'nav-cn-inter', selftest:true},
-    'cn-overview': {title:'期末复习平台 · 计算机网络（考点全览）', nav:'nav-cn-overview', selftest:false},
     'data-py': {title:'期末复习平台 · 数据采集与处理', nav:'nav-data-py', selftest:true},
-    'xjj': {title:'期末复习平台 · 习近平知识点', nav:'nav-xjj', selftest:false},
-    'transport': {title:'期末复习平台 · 运输问题：从零到会', nav:'nav-transport', selftest:false}
+    'xjj': {title:'期末复习平台 · 习近平新时代中国特色社会主义思想概论', nav:'nav-xjj', selftest:false}
   };
-  var ORDER = ['or','cn-inter','cn-overview','data-py','xjj','transport'];
+  var ORDER = ['or','cn-inter','data-py','xjj'];
   var LASTKEY = 'zlh_v2_last_doc', SCROLLKEY = 'zlh_v2_scroll_pos';
   var cur = 'or';
   var gs = document.getElementById('globalSearch');
   var selfBtn = document.getElementById('btnSelfTest');
-  var toolOr = document.getElementById('toolbar-or');
+  var toolbarDoc = document.getElementById('toolbarDoc');
   var pop = document.getElementById('searchPop');
   var sheetPop = document.getElementById('msheetPop');
   var IDX = null, popTimer = null, scrollSaveTick = null, spJump = false;
   var scrollPos = {};
   try { scrollPos = JSON.parse(localStorage.getItem(SCROLLKEY) || '{}') || {}; } catch(e){ scrollPos = {}; }
 
+  function setDocAllHidden(doc, on){
+    if(doc === 'cn-inter' && window.__zlhCnCtl) window.__zlhCnCtl.setAllHidden(!!on);
+    if(doc === 'data-py' && window.__zlhDataCtl) window.__zlhDataCtl.setAllHidden(!!on);
+  }
   function resetSelfTest(){
     body.classList.remove('self-test');
     selfBtn.classList.remove('active');
     selfBtn.textContent = '自测模式';
-    if(cur === 'cn-inter' || cur === 'data-py'){
-      var ha = document.getElementById(cur === 'data-py' ? 'hideAll-py' : 'hideAll');
-      if(ha && ha.textContent.indexOf('显示') === 0) ha.click();
-    }
+    if(cur === 'cn-inter' || cur === 'data-py') setDocAllHidden(cur, false);
   }
   function setSelfTest(on){
     body.classList.toggle('self-test', !!on);
     selfBtn.classList.toggle('active', !!on);
     selfBtn.textContent = on ? '退出自测' : '自测模式';
     if(cur === 'cn-inter' || cur === 'data-py'){
-      var ha = document.getElementById(cur === 'data-py' ? 'hideAll-py' : 'hideAll');
-      if(ha){
-        var hidden = ha.textContent.indexOf('显示') === 0;
-        if(!!on !== hidden) ha.click();
-      }
+      setDocAllHidden(cur, !!on);
     } else if(on){
       document.querySelectorAll('#doc-or details.answer-box').forEach(function(d){ d.open = false; });
     }
@@ -8270,15 +7166,33 @@ x₁₂=50, x₂₄=30, x₃₁=40, x₃₃=25, x₃₄=5，<b>Z* = 205</b>。</
     });
     var mSub = document.getElementById('mobileSub');
     if(mSub) mSub.textContent = META[id].title.replace(/^期末复习平台\s*·\s*/, '');
-    toolOr.hidden = (id !== 'or');
+    selfBtn.hidden = !META[id].selftest;
+    var anyDocAct = !selfBtn.hidden;
+    document.querySelectorAll('#toolbarDoc .tb-doc').forEach(function(g){
+      var on = g.getAttribute('data-for') === id;
+      g.hidden = !on;
+      if(on) anyDocAct = true;
+    });
+    toolbarDoc.hidden = !anyDocAct;
     var pOr = document.getElementById('progress-or');
     if(pOr) pOr.hidden = (id !== 'or');
     var act = document.querySelector('.doc-item[data-doc="' + id + '"]');
     document.querySelectorAll('.subj-block').forEach(function(b){ b.classList.toggle('on', !!(act && b.contains(act))); });
-    selfBtn.hidden = !META[id].selftest;
     gs.value = '';
     resetSelfTest();
-    if(id === 'or'){
+    if(id === 'home'){
+      document.querySelectorAll('#doc-home .home-card').forEach(function(c){ c.style.display = ''; });
+      var hr = document.getElementById('homeResume');
+      if(hr){
+        var ld = null;
+        try { ld = localStorage.getItem(LASTKEY); } catch(e){}
+        if(ld && META[ld] && ld !== 'home'){
+          var hn = document.getElementById('homeResumeName');
+          if(hn) hn.textContent = META[ld].title.replace(/^期末复习平台\s*·\s*/, '');
+          hr.hidden = false;
+        } else { hr.hidden = true; }
+      }
+    } else if(id === 'or'){
       var rf = document.getElementById('btnResetFilter');
       if(rf) rf.click();
     } else if(id === 'cn-inter'){
@@ -8286,15 +7200,9 @@ x₁₂=50, x₂₄=30, x₃₁=40, x₃₃=25, x₃₄=5，<b>Z* = 205</b>。</
       if(rc) rc.dispatchEvent(new CustomEvent('cn-search', {detail: ''}));
       var firstCat = document.querySelector('#catNav .nav-btn');
       if(firstCat) firstCat.click();
-    } else if(id === 'cn-overview'){
-      document.querySelectorAll('#doc-cn-overview .card').forEach(function(c){ c.classList.remove('hidden'); });
-      document.querySelectorAll('#doc-cn-overview .part').forEach(function(p){ p.classList.remove('hidden'); });
     } else if(id === 'data-py'){
       var sp = document.getElementById('search-py');
       if(sp){ sp.value = ''; sp.dispatchEvent(new Event('input')); }
-    } else if(id === 'transport'){
-      document.querySelectorAll('#doc-transport section').forEach(function(s){ s.style.display = ''; });
-      document.querySelectorAll('#doc-transport details.q').forEach(function(d){ d.open = false; });
     } else if(id === 'xjj'){
       var dx = document.getElementById('doc-xjj');
       dx.classList.remove('only-dup3','quiz');
@@ -8302,7 +7210,7 @@ x₁₂=50, x₂₄=30, x₃₁=40, x₃₃=25, x₃₄=5，<b>Z* = 205</b>。</
       if(qb){ qb.classList.remove('on'); qb.textContent = '挖空自测'; }
       dx.querySelectorAll('.card,.group').forEach(function(el){ el.style.display = ''; });
     }
-    try { localStorage.setItem(LASTKEY, id); } catch(e){}
+    if(id !== 'home'){ try { localStorage.setItem(LASTKEY, id); } catch(e){} }
     if(!opts.noHash) setHash(id, null);
     hidePop();
     window.scrollTo({top:0, behavior:'instant'});
@@ -8331,8 +7239,21 @@ x₁₂=50, x₂₄=30, x₃₁=40, x₃₃=25, x₃₄=5，<b>Z* = 205</b>。</
   document.querySelectorAll('.doc-item[data-doc]').forEach(function(a){
     a.addEventListener('click', function(e){ e.preventDefault(); showDoc(a.getAttribute('data-doc')); });
   });
+  document.querySelectorAll('#doc-home .home-card[data-goto]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); showDoc(a.getAttribute('data-goto')); });
+  });
+  var homeResumeBtn = document.getElementById('homeResumeBtn');
+  if(homeResumeBtn) homeResumeBtn.addEventListener('click', function(){
+    var ld = null; try { ld = localStorage.getItem(LASTKEY); } catch(e){}
+    if(ld && META[ld] && ld !== 'home') showDoc(ld);
+  });
   gs.addEventListener('input', function(){
-    if(cur === 'cn-inter'){
+    if(cur === 'home'){
+      var qh = gs.value.trim().toLowerCase();
+      document.querySelectorAll('#doc-home .home-card').forEach(function(c){
+        c.style.display = (!qh || c.textContent.toLowerCase().indexOf(qh) >= 0) ? '' : 'none';
+      });
+    } else if(cur === 'cn-inter'){
       var rc = document.getElementById('doc-cn-inter');
       if(rc) rc.dispatchEvent(new CustomEvent('cn-search', {detail: gs.value}));
     } else if(cur === 'data-py'){
@@ -8347,19 +7268,6 @@ x₁₂=50, x₂₄=30, x₃₁=40, x₃₃=25, x₃₄=5，<b>Z* = 205</b>。</
         var vis = 0;
         g.querySelectorAll('.card').forEach(function(c){ if(c.style.display !== 'none') vis++; });
         g.style.display = vis ? '' : 'none';
-      });
-    } else if(cur === 'transport'){
-      var q = gs.value.trim().toLowerCase();
-      document.querySelectorAll('#doc-transport section').forEach(function(s){
-        s.style.display = (!q || s.textContent.toLowerCase().indexOf(q) >= 0) ? '' : 'none';
-      });
-    } else if(cur === 'cn-overview'){
-      var q = gs.value.trim().toLowerCase();
-      document.querySelectorAll('#doc-cn-overview .card').forEach(function(c){
-        c.classList.toggle('hidden', !!q && c.textContent.toLowerCase().indexOf(q) < 0);
-      });
-      document.querySelectorAll('#doc-cn-overview .part').forEach(function(p){
-        p.classList.toggle('hidden', p.querySelectorAll('.card:not(.hidden)').length === 0 && !!q);
       });
     }
     if(!spJump) schedulePop();
@@ -8432,10 +7340,6 @@ x₁₂=50, x₂₄=30, x₃₁=40, x₃₃=25, x₃₄=5，<b>Z* = 205</b>。</
       var t = c.querySelector('.q-text');
       push('cn-inter', c, shortTxt(t ? t.textContent : '背诵题', 46));
     });
-    document.querySelectorAll('#doc-cn-overview .card').forEach(function(c){
-      var h = c.querySelector('h3');
-      push('cn-overview', c, shortTxt(h ? h.textContent : '考点', 46));
-    });
     document.querySelectorAll('#doc-data-py .card').forEach(function(c){
       var t = c.querySelector('.q-text');
       push('data-py', c, shortTxt(t ? t.textContent : '题目', 46));
@@ -8443,10 +7347,6 @@ x₁₂=50, x₂₄=30, x₃₁=40, x₃₃=25, x₃₄=5，<b>Z* = 205</b>。</
     document.querySelectorAll('#doc-xjj .card').forEach(function(c){
       var t = c.querySelector('.q');
       push('xjj', c, (c.getAttribute('data-n') ? '第 ' + c.getAttribute('data-n') + ' 题 · ' : '') + shortTxt(t ? t.textContent : '考点', 42));
-    });
-    document.querySelectorAll('#doc-transport section').forEach(function(sec){
-      var h = sec.querySelector('h2');
-      push('transport', sec, shortTxt(h ? h.textContent : '章节', 46));
     });
     IDX = out;
     return out;
@@ -8547,33 +7447,19 @@ x₁₂=50, x₂₄=30, x₃₁=40, x₃₃=25, x₃₄=5，<b>Z* = 205</b>。</
     if(pop.contains(e.target) || e.target === gs) return;
     pop.hidden = true;
   });
-  var btnToolsEl = document.getElementById('btnTools');
-  if(btnToolsEl) btnToolsEl.addEventListener('click', function(){
-    setTimeout(function(){ renderPop(gs.value); }, 80);
-  });
 
-  /* ── 初始化：hash > 上次资料 > 默认 or；恢复滚动位置 ── */
+  /* ── 初始化：URL 带 #doc=… 时直达；否则一律先进平台主页（选科目）── */
   var hp = parseHash(location.hash);
-  var initDoc = 'or', initSec = null, hasHash = false;
+  var initDoc = 'home', initSec = null, hasHash = false;
   if(hp && META[hp.doc]){
     initDoc = hp.doc; initSec = hp.sec || null; hasHash = true;
   } else if(location.hash && location.hash.indexOf('#sec-') === 0){
     initDoc = 'or'; initSec = location.hash.slice(1); hasHash = true;
-  } else {
-    try { var lastDoc = localStorage.getItem(LASTKEY); if(lastDoc && META[lastDoc]) initDoc = lastDoc; } catch(e){}
   }
   if(hasHash){
     showDoc(initDoc, {sec: initSec, noSave: true, noHash: true, restore: !initSec});
-  } else if(initDoc !== 'or'){
-    showDoc(initDoc, {noSave: true, noHash: true, restore: true});
   } else {
-    var y0 = scrollPos['or'] || 0;
-    if(y0 > 0){
-      setTimeout(function(){
-        var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        window.scrollTo({top: Math.min(y0, maxY), behavior: 'instant'});
-      }, 80);
-    }
+    showDoc('home', {noSave: true, noHash: true});
   }
   window.addEventListener('hashchange', function(){
     var h = location.hash || '';
@@ -8601,7 +7487,6 @@ x₁₂=50, x₂₄=30, x₃₁=40, x₃₃=25, x₃₄=5，<b>Z* = 205</b>。</
   var chBtns=Array.prototype.slice.call(document.querySelectorAll('#doc-data-py .nav-btn'));
   var quickBtns=Array.prototype.slice.call(document.querySelectorAll('#doc-data-py .chip'));
   var search=document.getElementById('search-py'), status=document.getElementById('status-py');
-  var hideBtn=document.getElementById('hideAll-py');
   // 标记多选卡片
   cards.forEach(function(c){
     var v=c.querySelector('.ans-val');
@@ -8645,7 +7530,6 @@ x₁₂=50, x₂₄=30, x₃₁=40, x₃₃=25, x₃₄=5，<b>Z* = 205</b>。</
       c.classList.toggle('hide',v);
       var b=c.querySelector('.ans-btn'); if(b) b.textContent=v?'显示答案':'隐藏答案';
     });
-    hideBtn.textContent=v?'显示全部答案':'隐藏全部答案';
   }
   document.addEventListener('click',function(e){
     var b=e.target.closest('#doc-data-py .ans-btn');
@@ -8664,7 +7548,7 @@ x₁₂=50, x₂₄=30, x₃₁=40, x₃₃=25, x₃₄=5，<b>Z* = 205</b>。</
       }
     }
   });
-  hideBtn.onclick=function(){setAllHidden(!allHidden)};
+  window.__zlhDataCtl={setAllHidden:function(v){setAllHidden(!!v);},isAllHidden:function(){return allHidden;}};
   search.oninput=applyFilter;
   applyFilter();
 })();
@@ -8728,12 +7612,12 @@ x₁₂=50, x₂₄=30, x₃₁=40, x₃₃=25, x₃₄=5，<b>Z* = 205</b>。</
       g.style.display = vis ? '' : 'none';
     });
   }
-  var dupBtns = [document.getElementById('dupBtn'), document.getElementById('dupBtn2')].filter(Boolean);
+  var dupBtns = [document.getElementById('dupBtn')].filter(Boolean);
   function syncDup(){
     var on = root.classList.contains('only-dup3');
     dupBtns.forEach(function(b){
       b.classList.toggle('on', on);
-      b.textContent = on ? '显示全部 42 题' : (b.id === 'dupBtn2' ? '只看三份重复（' + root.querySelectorAll('.card.dup3').length + ' 题）' : '只看三份重复');
+      b.textContent = on ? '显示全部 42 题' : '只看三份重复';
     });
     syncGroups();
   }
@@ -8755,16 +7639,16 @@ x₁₂=50, x₂₄=30, x₃₁=40, x₃₃=25, x₃₄=5，<b>Z* = 205</b>。</
 <div class="guide-mask" id="guideMask" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
   <div class="guide-box">
     <div class="guide-head">
-      <h2 id="guideTitle">平台使用步骤<span class="guide-ver">v2.0</span></h2>
+      <h2 id="guideTitle">平台使用步骤<span class="guide-ver">v3.0</span></h2>
       <button class="guide-close" id="btnGuideClose" type="button" aria-label="关闭使用步骤">✕</button>
     </div>
-    <div class="guide-step"><span class="guide-num">1</span><div class="guide-txt"><b>选科目 / 资料</b>：电脑端点左侧「科目与资料」；手机端点左上角 ☰ 打开抽屉。系统会记住你上次看的资料和滚动位置，下次打开接着看。</div></div>
-    <div class="guide-step"><span class="guide-num">2</span><div class="guide-txt"><b>找内容</b>：顶部「全局搜题」输入关键词或题号（如 最小生成树 / TCP / C09 / D08）：当前资料即时筛选；输满 2 个字会列出<b>全平台命中</b>，点结果直接跳到对应资料并定位高亮。手机端可在顶栏右侧「复习工具」里同样搜索。左侧下方是当前资料的章节目录；电脑端按 / 可直接聚焦搜索框。</div></div>
-    <div class="guide-step"><span class="guide-num">3</span><div class="guide-txt"><b>背与自测</b>：顶部「自测模式」一键隐藏答案（运筹学 / 计网互动版 / 数据采集可用）；运筹学可勾「已背会」并「只看未背会」；计网互动背诵版可切「精简版 / 全面版」、隐藏全部答案、开关重点高亮；数据采集可「隐藏全部答案」、点代码块「复制代码」；习近平知识点可「挖空自测」「只看三份重复」；运输问题可「展开 / 收起自测答案」「打印」。</div></div>
-    <div class="guide-step"><span class="guide-num">4</span><div class="guide-txt"><b>调显示</b>：A− / 100% / A+ 调字号（长按可连续微调，点 100% 恢复默认）；点「切换深浅色」换主题；手机端这些都在顶栏右侧「复习工具」里。运筹学还可「打印（展开全部答案）」。</div></div>
+    <div class="guide-step"><span class="guide-num">1</span><div class="guide-txt"><b>选科目</b>：打开就是平台主页，点科目卡片进入（共 4 个科目：管理运筹学、计算机网络·互动背诵版、数据采集与处理、习近平新时代中国特色社会主义思想概论）；电脑端点左侧「平台主页」随时回来，手机端点左上角 ☰ 打开抽屉。系统会记住你上次看的科目与滚动位置，主页会显示「继续上次」。</div></div>
+    <div class="guide-step"><span class="guide-num">2</span><div class="guide-txt"><b>找内容</b>：页眉「全局搜题」固定在最上方，输入关键词或题号（如 最小生成树 / TCP / C09 / D08）：当前资料即时筛选；输满 2 个字会列出<b>全平台命中</b>，点结果直接跳到对应资料并定位高亮。手机端搜索框同样固定在页眉，不用回到页面顶部；左侧下方是当前资料的章节目录；电脑端按 / 可直接聚焦搜索框。</div></div>
+    <div class="guide-step"><span class="guide-num">3</span><div class="guide-txt"><b>背与自测</b>：页眉第二行固定显示当前科目的功能按钮——「自测模式」一键隐藏或显示全部答案（运筹学 / 计网互动版 / 数据采集可用）；运筹学可勾「已背会」并「只看未背会」；计网互动背诵版可切「精简版 / 全面版」、开关重点高亮；数据采集显示当前筛选题数、可点代码块「复制代码」；习近平新时代中国特色社会主义思想概论可「挖空自测」「只看三份重复」。</div></div>
+    <div class="guide-step"><span class="guide-num">4</span><div class="guide-txt"><b>调显示</b>：页眉 A− / 100% / A+ 调字号（长按可连续微调，点 100% 恢复默认），手机端也固定在页眉；点「切换深浅色」换主题，手机端在右上角「复习工具」里；运筹学还可「打印（展开全部答案）」。</div></div>
     <div class="guide-step"><span class="guide-num">5</span><div class="guide-txt"><b>进度与直达</b>：左侧栏底部显示背诵进度；主题、字号、已背会记录、上次资料与滚动位置都存在本机浏览器，下次打开仍在。地址栏 #doc=…&amp;sec=… 可直达某份资料的某一题/章节。</div></div>
-    <div class="guide-pc">💻 <b>电脑端与手机端显示不一样</b>：电脑端排版更舒展（左侧固定目录 + 正文同宽对齐、表格列更宽、可看大图），<b>建议用电脑端浏览器查看</b>；手机端是窄屏精简版，目录收在左上角 ☰，字号 / 主题 / 使用步骤收在右上角工具按钮里。</div>
-    <div class="guide-tip">作者：郑龙浩 · 大数据管理与应用专业专用 ｜ 单文件离线可用，无外部依赖。点击遮罩、右上角 ✕ 或按 Esc 关闭本说明。</div>
+    <div class="guide-pc">💻 <b>电脑端与手机端显示不一样</b>：电脑端排版更舒展（左侧固定目录 + 正文同宽对齐、表格列更宽、可看大图），<b>建议用电脑端浏览器查看</b>；手机端是窄屏精简版，目录收在左上角 ☰，搜索框与字号固定在顶部页眉，主题 / 使用步骤收在右上角工具按钮里。</div>
+    <div class="guide-tip">作者：郑龙浩 ｜ 单文件离线可用，无外部依赖。点击遮罩、右上角 ✕ 或按 Esc 关闭本说明。</div>
   </div>
 </div>
 <script>
@@ -8780,37 +7664,38 @@ x₁₂=50, x₂₄=30, x₃₁=40, x₃₃=25, x₃₄=5，<b>Z* = 205</b>。</
 </script>
 <script>
 (function(){
-  var root=document.getElementById('doc-transport');
-  if(!root) return;
-  var q=function(id){ return root.querySelector('#'+id); };
-  var openA=q('btnOpenAll-tp'), closeA=q('btnCloseAll-tp'), printA=q('btnPrint-tp');
-  if(openA) openA.addEventListener('click',function(){ root.querySelectorAll('details.q').forEach(function(d){ d.open=true; }); });
-  if(closeA) closeA.addEventListener('click',function(){ root.querySelectorAll('details.q').forEach(function(d){ d.open=false; }); });
-  if(printA) printA.addEventListener('click',function(){ root.querySelectorAll('details.q').forEach(function(d){ d.open=true; }); setTimeout(function(){ window.print(); },120); });
-})();
-</script>
-<script>
-(function(){
-  /* 动态头部高度：让吸顶条、筛选条、锚点偏移始终贴着工具栏下沿，不再写死 px */
+  /* 动态页眉高度：电脑端工具栏吸顶，手机端整条页眉固定在顶部（顶栏 + 搜索/字号/科目工具） */
   var root = document.documentElement;
   var toolbar = document.querySelector('.main > .toolbar');
+  var mbar = document.querySelector('.mobile-bar');
   function syncHeaderVars(){
     var mobile = window.innerWidth <= 860;
-    var h = 54;
-    if(!mobile && toolbar){
-      var r = toolbar.getBoundingClientRect();
-      if(r.height > 20) h = Math.round(r.height);
-      else h = 96;
+    var mbh = 54;
+    if(mobile && mbar){
+      var mr = mbar.getBoundingClientRect();
+      if(mr.height > 20) mbh = Math.round(mr.height);
     }
-    root.style.setProperty('--toolbar-h', h + 'px');
-    root.style.setProperty('--anchor-off', (h + 12) + 'px');
-    root.style.setProperty('--sticky-top', h + 'px');
+    var th = 96;
+    if(toolbar){
+      var r = toolbar.getBoundingClientRect();
+      if(r.height > 20) th = Math.round(r.height);
+    }
+    var total = mobile ? (mbh + th) : th;
+    root.style.setProperty('--mbar-h', mbh + 'px');
+    root.style.setProperty('--mtoolbar-h', th + 'px');
+    root.style.setProperty('--toolbar-h', total + 'px');
+    root.style.setProperty('--anchor-off', (total + 12) + 'px');
+    root.style.setProperty('--sticky-top', (mobile ? total : th) + 'px');
   }
   syncHeaderVars();
   window.addEventListener('resize', syncHeaderVars);
   window.addEventListener('load', syncHeaderVars);
-  if(window.ResizeObserver && toolbar){
-    try { new ResizeObserver(syncHeaderVars).observe(toolbar); } catch(e){}
+  if(window.ResizeObserver){
+    try {
+      var ro = new ResizeObserver(syncHeaderVars);
+      if(toolbar) ro.observe(toolbar);
+      if(mbar) ro.observe(mbar);
+    } catch(e){}
   }
   /* 电脑端：按 / 快速聚焦搜索框 */
   document.addEventListener('keydown', function(e){
@@ -8828,7 +7713,7 @@ x₁₂=50, x₂₄=30, x₃₁=40, x₃₃=25, x₃₄=5，<b>Z* = 205</b>。</
 <script>
 /* 署名守护（第一层署名冗余 + 第二层运行时守护 + 隐形水印）｜敏感文本以 base64 存储，脚本内不含明文姓名 */
 (function(){
-  var B=["6YOR6b6Z5rWp","5L2c6ICF77ya6YOR6b6Z5rWpIMK3IOWkp+aVsOaNrueuoeeQhuS4juW6lOeUqOS4k+S4muS4k+eUqA==","6YOR6b6Z5rWp","6YOR6b6Z5rWpIMK3IOaVtOeQhu+8muS6keactSDimIHvuI8g772cIOS+neaNruacrOebruW9leWOn+Wni+S9nOS4muOAgea1i+mqjOOAgeacn+S4reOAgeWumOaWueetlOahiOS4juiAg+ivlemHjeeCueS6pOWPieaguOWvuSDvvZwg5Y2V5paH5Lu256a757q/IEhUTUzvvIzljp/otYTmlpnmnKrlgZrku7vkvZXkv67mlLk=","6YOR6b6Z5rWp","6YOR6b6Z5rWp","6YOR6b6Z5rWp","6YOR6b6Z5rWp","6YOR6b6Z5rWpIMK3IOeuoeeQhui/kOetueWtpuS4k+mimCDCtyDpm7bln7rnoYDlj4vlpb0=","6YOR6b6Z5rWpIOKYge+4jyDvvZwg5L6d5pys55uu5b2V44CK566h55CG6L+Q56255a2m44CL55+l6K+G5rWL6aqM56ysIDkg6aKY44CB5L2c5LiaIDUg56ysIDExIOmimOS4juWumOaWueetlOahiOeLrOeri+mqjOeulyDvvZwg56a757q/5Y2V5paH5Lu277yM5Y6f6LWE5paZ5pyq5YGa5L+u5pS5","5L2c6ICF77ya6YOR6b6Z5rWpIMK3IOWkp+aVsOaNrueuoeeQhuS4juW6lOeUqOS4k+S4muS4k+eUqCDvvZwg5Y2V5paH5Lu256a757q/5Y+v55So77yM5peg5aSW6YOo5L6d6LWW44CC54K55Ye76YGu572p44CB5Y+z5LiK6KeSIOKclSDmiJbmjIkgRXNjIOWFs+mXreacrOivtOaYjuOAgg==","wqkgMjAyNiDpg5Hpvpnmtakgwrcg5pyf5pyr5aSN5Lmg5bmz5Y+wIHYyLjAg772cIOeJiOadg+S4jue9suWQjeWjsOaYju+8muS9nOiAhee9suWQjeOAjOmDkem+mea1qeOAjeS4jeWPr+WIoOmZpOOAgemBruaMoeaIluabv+aNou+8m+acque7j+iuuOWPr+S4jeW+l+evoeaUueWGheWuueOAgeWGkuWQjeWPkeW4g+aIlueUqOS6juWVhuS4muS8oOaSre+8m+i9rOi9veivt+S/neeVmeWHuuWkhOOAgg==","6YOR6b6Z5rWp","wqkgMjAyNiDpg5Hpvpnmtakgwrcg5L+d55WZ5omA5pyJ5p2D5Yip77yI572y5ZCN5LiN5Y+v5Yig6Zmk44CB5YaF5a655LiN5Y+v56+h5pS577yJ","6YOR6b6Z5rWpIMK3IOWkp+S4ieS4iuacn+acq+WkjeS5oOW5s+WPsCB2Mi4wIO+9nCDnrqHnkIbov5DnrbnlraYgLyDorqHnrpfmnLrnvZHnu5wgLyDmlbDmja7ph4fpm4bkuI7lpITnkIYgLyDkuaDov5HlubPnn6Xor4bngrkgLyDov5DovpPpl67popggwrcg5Y2V5paH5Lu256a757q/IEhUTUw=","5pyf5pyr5aSN5Lmg5bmz5Y+wIHYyLjAgwrcg6YOR6b6Z5rWp","6YOR6b6Z5rWpIMK3IOWkp+S4ieS4iuacn+acq+WkjeS5oOW5s+WPsCB2Mi4wIO+9nCDljZXmlofku7bnprvnur8gSFRNTA==","5pyf5pyr5aSN5Lmg5bmz5Y+wIHYyLjAgwrcg6YOR6b6Z5rWpLeacn+acq+WkjeS5oC3lpKfkuInkuIot5aSn5pWw5o2u566h55CG5LiO5bqU55So5LiT55So"];
+  var B=["6YOR6b6Z5rWp", "5L2c6ICF77ya6YOR6b6Z5rWp", "6YOR6b6Z5rWp", "6YOR6b6Z5rWpIMK3IOaVtOeQhu+8muS6keactSDimIHvuI8g772cIOS+neaNruacrOebruW9leWOn+Wni+S9nOS4muOAgea1i+mqjOOAgeacn+S4reOAgeWumOaWueetlOahiOS4juiAg+ivlemHjeeCueS6pOWPieaguOWvuSDvvZwg5Y2V5paH5Lu256a757q/IEhUTUzvvIzljp/otYTmlpnmnKrlgZrku7vkvZXkv67mlLk=", "6YOR6b6Z5rWp", "6YOR6b6Z5rWp", "6YOR6b6Z5rWp", "6YOR6b6Z5rWp", "6YOR6b6Z5rWpIMK3IOeuoeeQhui/kOetueWtpuS4k+mimCDCtyDpm7bln7rnoYDlj4vlpb0=", "6YOR6b6Z5rWpIOKYge+4jyDvvZwg5L6d5pys55uu5b2V44CK566h55CG6L+Q56255a2m44CL55+l6K+G5rWL6aqM56ysIDkg6aKY44CB5L2c5LiaIDUg56ysIDExIOmimOS4juWumOaWueetlOahiOeLrOeri+mqjOeulyDvvZwg56a757q/5Y2V5paH5Lu277yM5Y6f6LWE5paZ5pyq5YGa5L+u5pS5", "5L2c6ICF77ya6YOR6b6Z5rWpIO+9nCDljZXmlofku7bnprvnur/lj6/nlKjvvIzml6DlpJbpg6jkvp3otZbjgILngrnlh7vpga7nvanjgIHlj7PkuIrop5Ig4pyVIOaIluaMiSBFc2Mg5YWz6Zet5pys6K+05piO44CC", "wqkgMjAyNiDpg5Hpvpnmtakgwrcg5pyf5pyr5aSN5Lmg5bmz5Y+wIHYzLjAg772cIOeJiOadg+S4jue9suWQjeWjsOaYju+8muS9nOiAhee9suWQjeOAjOmDkem+mea1qeOAjeS4jeWPr+WIoOmZpOOAgemBruaMoeaIluabv+aNou+8m+acque7j+iuuOWPr+S4jeW+l+evoeaUueWGheWuueOAgeWGkuWQjeWPkeW4g+aIlueUqOS6juWVhuS4muS8oOaSre+8m+i9rOi9veivt+S/neeVmeWHuuWkhOOAgg==", "6YOR6b6Z5rWp", "wqkgMjAyNiDpg5Hpvpnmtakgwrcg5L+d55WZ5omA5pyJ5p2D5Yip77yI572y5ZCN5LiN5Y+v5Yig6Zmk44CB5YaF5a655LiN5Y+v56+h5pS577yJ", "6YOR6b6Z5rWpIMK3IOWkp+S4ieS4iuacn+acq+WkjeS5oOW5s+WPsCB2My4wIO+9nCDnrqHnkIbov5DnrbnlraYgLyDorqHnrpfmnLrnvZHnu5wgLyDmlbDmja7ph4fpm4bkuI7lpITnkIYgLyDkuaDov5HlubPmlrDml7bku6PkuK3lm73nibnoibLnpL7kvJrkuLvkuYnmgJ3mg7PmpoLorrogwrcg5Y2V5paH5Lu256a757q/IEhUTUw=", "5pyf5pyr5aSN5Lmg5bmz5Y+wIHYzLjAgwrcg6YOR6b6Z5rWp", "6YOR6b6Z5rWpIMK3IOWkp+S4ieS4iuacn+acq+WkjeS5oOW5s+WPsCB2My4wIO+9nCDljZXmlofku7bnprvnur8gSFRNTA==", "5pyf5pyr5aSN5Lmg5bmz5Y+wIHYzLjAgwrcg6YOR6b6Z5rWp"];
   function dec(b){
     try{
       if(window.TextDecoder){ var s=atob(b), u=new Uint8Array(s.length); for(var i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return new TextDecoder('utf-8').decode(u); }
@@ -8837,7 +7722,7 @@ x₁₂=50, x₂₄=30, x₃₁=40, x₃₃=25, x₃₄=5，<b>Z* = 205</b>。</
   }
   var C=[];
   function D(i){ if(C[i]===undefined){ C[i]=dec(B[i]); } return C[i]; }
-  var SIGS=[{s:".mt-owner",t:D(0),g:"span",c:"mt-owner",p:[".mt-row1"],w:"prepend"},{s:".plat-sub",t:D(1),g:"div",c:"plat-sub",p:[".plat-brand-txt"],w:"append"},{s:"#doc-or .hero-owner",t:D(2),g:"div",c:"hero-owner",p:["#doc-or .hero"],w:"prepend"},{s:"#doc-or .footer",t:D(3),g:"div",c:"footer",p:["#doc-or"],w:"append"},{s:"#doc-cn-inter .owner",t:D(4),g:"div",c:"owner",p:["#doc-cn-inter .wrap header.top","#doc-cn-inter .wrap"],w:"prepend"},{s:"#doc-cn-overview .owner",t:D(5),g:"div",c:"owner",p:["#doc-cn-overview .wrap"],w:"prepend"},{s:"#doc-data-py .owner",t:D(6),g:"div",c:"owner",p:["#doc-data-py .wrap header.top","#doc-data-py .wrap"],w:"prepend"},{s:"#doc-transport .sticky-head .owner",t:D(7),g:"span",c:"owner",p:["#doc-transport .head-in"],w:"prepend"},{s:"#doc-transport .hero .kicker",t:D(8),g:"div",c:"kicker",p:["#doc-transport .hero"],w:"prepend"},{s:"#doc-transport .footer",t:D(9),g:"div",c:"footer",p:["#doc-transport .wrap"],w:"append"},{s:"#guideMask .guide-tip",t:D(10),g:"div",c:"guide-tip",p:["#guideMask .guide-box"],w:"append"},{s:"#platCopyTxt",t:D(11),g:"span",c:"pc-txt",p:["#platCopy",".main"],w:"append"}];
+  var SIGS=[{s:".mt-owner",t:D(0),g:"span",c:"mt-owner",p:[".mt-row1"],w:"prepend"},{s:".plat-sub",t:D(1),g:"div",c:"plat-sub",p:[".plat-brand-txt"],w:"append"},{s:"#doc-or .hero-owner",t:D(2),g:"div",c:"hero-owner",p:["#doc-or .hero"],w:"prepend"},{s:"#doc-or .footer",t:D(3),g:"div",c:"footer",p:["#doc-or"],w:"append"},{s:"#doc-cn-inter .owner",t:D(4),g:"div",c:"owner",p:["#doc-cn-inter .wrap header.top","#doc-cn-inter .wrap"],w:"prepend"},{s:"#doc-data-py .owner",t:D(6),g:"div",c:"owner",p:["#doc-data-py .wrap header.top","#doc-data-py .wrap"],w:"prepend"},{s:"#guideMask .guide-tip",t:D(10),g:"div",c:"guide-tip",p:["#guideMask .guide-box"],w:"append"},{s:"#platCopyTxt",t:D(11),g:"span",c:"pc-txt",p:["#platCopy",".main"],w:"append"}];
   var METAS=[{a:"name",k:"author",v:D(12)},{a:"name",k:"copyright",v:D(13)},{a:"name",k:"description",v:D(14)},{a:"property",k:"og:title",v:D(15)},{a:"property",k:"og:description",v:D(16)}];
   var TITLE=D(17);
   var busy=false;
