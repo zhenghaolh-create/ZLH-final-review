@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1c1b19">
 <link rel="icon" href="data:,">
-<title>期末复习平台 v3.0 · 郑龙浩</title>
+<title>期末复习平台 v3.1 · 郑龙浩</title>
 <meta name="author" content="郑龙浩">
 <meta name="copyright" content="© 2026 郑龙浩 · 保留所有权利（署名不可删除、内容不可篡改）">
-<meta name="description" content="郑龙浩 · 大三上期末复习平台 v3.0 ｜ 管理运筹学 / 计算机网络 / 数据采集与处理 / 习近平新时代中国特色社会主义思想概论 · 单文件离线 HTML">
+<meta name="description" content="郑龙浩 · 大三上期末复习平台 v3.1 ｜ 管理运筹学 / 计算机网络 / 数据采集与处理 / 习近平新时代中国特色社会主义思想概论 · 单文件离线 HTML">
 <meta property="og:type" content="website">
-<meta property="og:title" content="期末复习平台 v3.0 · 郑龙浩">
-<meta property="og:description" content="郑龙浩 · 大三上期末复习平台 v3.0 ｜ 单文件离线 HTML">
-<!-- © 2026 郑龙浩 · 原创署名水印 · ZLH-2026-v3.0-ZLHYD · 禁止删除署名或篡改内容 -->
+<meta property="og:title" content="期末复习平台 v3.1 · 郑龙浩">
+<meta property="og:description" content="郑龙浩 · 大三上期末复习平台 v3.1 ｜ 单文件离线 HTML">
+<!-- © 2026 郑龙浩 · 原创署名水印 · ZLH-2026-v3.1-ZLHYD · 禁止删除署名或篡改内容 -->
 <style>
 :root{
   --fs-scale:1; --px:calc(1rem / 16); --read-w:920px;
@@ -586,6 +586,57 @@ html[data-theme="dark"] .doc-data-py .q-num{color:#161b22}
 .doc-data-py .t-bi{color:var(--t-bi)}
 .doc-data-py .t-op{color:var(--t-op)}
 .doc-data-py .t-pl{color:var(--t-pl)}
+
+/* ── v3.1 数据采集简答题：结构化答案（表格 / 分点 / 流程图示） ── */
+.doc-data-py .ans-essay.sa{padding:10px 13px}
+.doc-data-py .sa-lead{margin:2px 0 8px;line-height:1.75}
+.doc-data-py .sa-h{display:block;font-size:calc(12.5 * var(--px));font-weight:800;color:var(--blue2);letter-spacing:.5px;margin:11px 0 5px;padding-left:7px;border-left:3px solid var(--blue);line-height:1.5}
+.doc-data-py .sa-lead + .sa-h{margin-top:7px}
+.doc-data-py .sa-list{list-style:none;margin:4px 0;padding:0}
+.doc-data-py .sa-list li{position:relative;padding-left:18px;margin:3px 0;line-height:1.72}
+.doc-data-py .sa-list li::before{content:"";position:absolute;left:4px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.doc-data-py .sa-list li b{font-weight:800}
+.doc-data-py .sa-ol{list-style:none;margin:5px 0 2px;padding:0;counter-reset:sa}
+.doc-data-py .sa-ol li{position:relative;padding-left:26px;margin:5px 0;line-height:1.72;counter-increment:sa}
+.doc-data-py .sa-ol li::before{content:counter(sa);position:absolute;left:0;top:.18em;width:18px;height:18px;border-radius:50%;background:var(--blue);color:#fffdf8;font-size:calc(11 * var(--px));font-weight:800;line-height:18px;text-align:center}
+html[data-theme="dark"] .doc-data-py .sa-ol li::before{color:#161b22}
+.doc-data-py .sa-tw{overflow-x:auto;margin:6px 0 8px;border:1px solid var(--line);border-radius:9px;background:var(--card);-webkit-overflow-scrolling:touch}
+.doc-data-py .sa-tbl{width:100%;min-width:440px;border-collapse:collapse;font-size:calc(13 * var(--px));line-height:1.62;color:var(--ink)}
+.doc-data-py .sa-tbl th{background:var(--softblue);color:var(--blue2);font-weight:800;text-align:left;padding:6px 9px;border-bottom:1.5px solid var(--line2);font-size:calc(12.4 * var(--px));white-space:nowrap}
+.doc-data-py .sa-tbl td{padding:6px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+.doc-data-py .sa-tbl tr:last-child td{border-bottom:none}
+.doc-data-py .sa-tbl td:first-child{font-weight:700;color:var(--blue2);white-space:nowrap}
+.doc-data-py .sa-tbl-chart td:first-child{white-space:normal;min-width:88px}
+.doc-data-py .sa-tbl-chart td:nth-child(2){width:52px;text-align:center;vertical-align:middle}
+.doc-data-py .ans-essay.sa code{font-family:"Cascadia Code","Consolas","Courier New",monospace;font-size:calc(12 * var(--px));background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px;white-space:nowrap;color:var(--ink)}
+.doc-data-py .sa-note{margin:7px 0 2px;padding:7px 10px;border-radius:8px;background:var(--amberbg);border-left:3px solid var(--amber);font-size:calc(12.8 * var(--px));line-height:1.68;color:var(--ink)}
+.doc-data-py .sa-note b{color:var(--red)}
+.doc-data-py .sa-fig{margin:6px 0 8px;padding:8px 6px 6px;border:1px solid var(--line);border-radius:9px;background:var(--card);overflow-x:auto}
+.doc-data-py .sa-fig svg{display:block;width:100%;max-width:640px;height:auto;margin:0 auto}
+.doc-data-py .sa-fig figcaption{text-align:center;font-size:calc(11.5 * var(--px));color:var(--muted);margin-top:5px;line-height:1.5}
+.sa-fig .s-box{fill:var(--card2);stroke:var(--line2);stroke-width:1.3}
+.sa-fig .s-box.s-hi{fill:var(--softblue);stroke:var(--blue);stroke-width:1.5}
+.sa-fig .s-box.s-warn{fill:var(--amberbg);stroke:var(--amber);stroke-width:1.4}
+.sa-fig text{font-family:inherit;fill:var(--ink);font-size:13px;font-weight:700}
+.sa-fig text.s-mut{fill:var(--muted);font-size:10.5px;font-weight:400}
+.sa-fig text.s-lab{fill:var(--blue2);font-size:12px;font-weight:800}
+.sa-fig .s-ar{stroke:var(--blue);stroke-width:1.7;fill:none}
+.sa-fig .s-loop{stroke:var(--amber);stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.sa-fig .s-ah{fill:var(--blue)}
+.sa-fig .s-aha{fill:var(--amber)}
+.sa-fig .s-axis{stroke:var(--line2);stroke-width:1.3;fill:none}
+.sa-fig .s-line{fill:none;stroke:var(--blue);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sa-fig .f-b{fill:var(--blue)}
+.sa-fig .f-a{fill:var(--amber)}
+.sa-fig .f-r{fill:var(--red)}
+@media (max-width:640px){
+  .doc-data-py .sa-fig svg{min-width:560px}
+  .doc-data-py .ans-essay.sa::after{content:"↔ 表格 / 图示较宽，可左右滑动查看";display:block;margin-top:6px;font-size:calc(11.5 * var(--px));color:var(--muted);font-style:italic;line-height:1.5}
+}
+@media print{
+  .doc-data-py .sa-tw{overflow:visible}
+  .doc-data-py .sa-tbl{min-width:0}
+}
 @media (max-width:860px){
   .doc-data-py .top{padding:14px 15px;border-radius:12px}
   .doc-data-py .top h1{font-size:calc(20 * var(--px))}
@@ -804,7 +855,7 @@ html[data-theme="dark"] .doc-xjj .mn .tag{color:#161b22}
 .main > .plat-copy .pc-txt{display:block}
 .sig-wm{font-size:0 !important;line-height:0 !important;letter-spacing:0;color:transparent;user-select:none;-webkit-user-select:none;speak:none}
 @media print{.main > .plat-copy{max-width:none;margin-top:18px}}
-/* ── v3.0 平台主页（选择科目）── */
+/* ── v3.1 平台主页（选择科目）── */
 .doc-home{padding-bottom:8px}
 .home-hero p{max-width:46em}
 .home-pc-note{display:flex;gap:12px;align-items:flex-start;padding:12px 15px;margin:0 0 16px;background:var(--amberbg);border:1px solid var(--amber);border-left:5px solid var(--amber);border-radius:12px;color:var(--ink);line-height:1.65}
@@ -842,6 +893,26 @@ html[data-theme="dark"] .home-card:hover{box-shadow:0 8px 22px rgba(0,0,0,.38)}
 @media print{
   .doc-home .home-pc-note,.doc-home .home-resume,.doc-home .home-tip{display:none}
 }
+/* ── 第15轮：数据采集页 题型分类（选择题 / 简答题 / 代码题）+ 手机端导航单行横滑 ── */
+.doc-data-py .kind-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:7px;padding:4px 10px;font-size:calc(12.5 * var(--px));font-weight:700;white-space:nowrap;line-height:1.4}
+.doc-data-py .kind-btn:hover{border-color:var(--blue);color:var(--blue2)}
+.doc-data-py .kind-btn.on,.doc-data-py .kind-btn.on:hover{background:var(--blue);border-color:var(--blue);color:#fffdf8}
+html[data-theme="dark"] .doc-data-py .kind-btn.on,html[data-theme="dark"] .doc-data-py .kind-btn.on:hover{color:#161b22}
+.doc-data-py .kind-btn .k-cnt{font-size:calc(10.5 * var(--px));font-weight:800;line-height:1;padding:2px 5px;border-radius:99px;background:rgba(0,0,0,.10);color:inherit}
+.doc-data-py .kind-btn.on .k-cnt{background:rgba(255,255,255,.20)}
+html[data-theme="dark"] .doc-data-py .kind-btn .k-cnt{background:rgba(255,255,255,.12)}
+html[data-theme="dark"] .doc-data-py .kind-btn.on .k-cnt{background:rgba(0,0,0,.18)}
+.doc-data-py .nav-btn.dim{opacity:.45}
+.doc-data-py .quickrow[hidden]{display:none !important}
+.doc-data-py .chip[hidden]{display:none !important}
+@media (max-width:860px){
+  .doc-data-py .kind-btn{min-height:36px;padding-top:6px;padding-bottom:6px}
+  .doc-data-py .navrow,.doc-data-py .quickrow{flex-wrap:nowrap;max-width:100%;-webkit-overflow-scrolling:touch}
+  .doc-data-py .navrow>*,.doc-data-py .quickrow>*{flex:0 0 auto}
+  .doc-data-py .navrow.typenav{gap:5px}
+  .doc-data-py .navrow.typenav .kind-btn{padding-left:7px;padding-right:7px;gap:4px}
+  .doc-data-py .navrow.typenav .kind-btn .k-cnt{padding-left:4px;padding-right:4px}
+}
 </style>
 </head>
 <body>
@@ -849,7 +920,7 @@ html[data-theme="dark"] .home-card:hover{box-shadow:0 8px 22px rgba(0,0,0,.38)}
 <button type="button" class="totop-fab" id="btnToTop" aria-label="回到顶部" title="回到顶部">↑</button><div class="mobile-bar">
   <button class="icon-btn" id="btnDrawer" type="button" aria-label="打开导航菜单">☰</button>
   <div class="mobile-title">
-    <div class="mt-row1"><span class="mt-owner">郑龙浩</span><span class="mt-plat">期末复习平台</span><span class="mt-ver">v3.0</span></div>
+    <div class="mt-row1"><span class="mt-owner">郑龙浩</span><span class="mt-plat">期末复习平台</span><span class="mt-ver">v3.1</span></div>
     <div class="mt-sub" id="mobileSub">管理运筹学</div>
   </div>
   <button class="icon-btn" id="btnTools" type="button" aria-label="打开复习工具" title="复习工具" aria-expanded="false" aria-controls="mobileTools"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1H4a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09a1.7 1.7 0 0 0 1-1.56V4a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.56 1H20a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg></button>
@@ -5596,6 +5667,7 @@ s.t.　x₁ + x₆ ≥ 60　（班次1在岗：第6班上班者与第1班上班�
 </header>
 <input id="search-py" type="search" hidden aria-hidden="true" tabindex="-1">
 <div class="navrow" id="chNav"><button type="button" class="nav-btn" data-ch="ch10">第一章 概述</button><button type="button" class="nav-btn" data-ch="ch11">第二章 Python基础</button><button type="button" class="nav-btn" data-ch="ch12">第三章 numpy与pandas基础</button><button type="button" class="nav-btn" data-ch="ch13">第四章 数据可视化</button><button type="button" class="nav-btn" data-ch="ch14">第五章 文件读写与操作</button><button type="button" class="nav-btn" data-ch="ch15">第六章 统计与概率基础</button><button type="button" class="nav-btn" data-ch="ch16">第七章 数据清洗与预处理</button><button type="button" class="nav-btn" data-ch="ch17">第八章 网络数据采集</button><button type="button" class="nav-btn" data-ch="ch18">第九章 关系型数据库连接与访问</button></div>
+<div class="navrow typenav" id="typeNav" role="group" aria-label="按题型分类"><span class="chip-lb">题型：</span><button type="button" class="kind-btn on" data-kind="all" aria-pressed="true" title="显示全部题目">全部<span class="k-cnt">106</span></button><button type="button" class="kind-btn" data-kind="choice" aria-pressed="false" title="只看选择题（单选 + 多选）">选择题<span class="k-cnt">91</span></button><button type="button" class="kind-btn" data-kind="essay" aria-pressed="false" title="只看简答题">简答题<span class="k-cnt">9</span></button><button type="button" class="kind-btn" data-kind="code" aria-pressed="false" title="只看代码题（编程题）">代码题<span class="k-cnt">6</span></button></div>
 <div class="quickrow" id="quickNav"><span class="chip-lb">快跳：</span><button type="button" class="chip" data-goto="q1">10-1</button><button type="button" class="chip" data-goto="q2">10-2</button><button type="button" class="chip" data-goto="q3">10-3</button><button type="button" class="chip" data-goto="q4">10-4</button><button type="button" class="chip" data-goto="q5">10-5</button><button type="button" class="chip" data-goto="q6">10-6</button><button type="button" class="chip" data-goto="q7">10-1</button><button type="button" class="chip" data-goto="q8">10-2</button><button type="button" class="chip" data-goto="q9">10-3</button><button type="button" class="chip" data-goto="q10">11-1</button><button type="button" class="chip" data-goto="q11">11-2</button><button type="button" class="chip" data-goto="q12">11-3</button><button type="button" class="chip" data-goto="q13">11-4</button><button type="button" class="chip" data-goto="q14">11-5</button><button type="button" class="chip" data-goto="q15">11-6</button><button type="button" class="chip" data-goto="q16">11-1</button><button type="button" class="chip" data-goto="q17">11-2</button><button type="button" class="chip" data-goto="q18">11-3</button><button type="button" class="chip" data-goto="q19">11-4</button><button type="button" class="chip" data-goto="q20">11-1</button><button type="button" class="chip" data-goto="q21">12-1</button><button type="button" class="chip" data-goto="q22">12-2</button><button type="button" class="chip" data-goto="q23">12-3</button><button type="button" class="chip" data-goto="q24">12-4</button><button type="button" class="chip" data-goto="q25">12-5</button><button type="button" class="chip" data-goto="q26">12-6</button><button type="button" class="chip" data-goto="q27">12-6</button><button type="button" class="chip" data-goto="q28">12-1</button><button type="button" class="chip" data-goto="q29">12-2</button><button type="button" class="chip" data-goto="q30">12-3</button><button type="button" class="chip" data-goto="q31">12-4</button><button type="button" class="chip" data-goto="q32">12-5</button><button type="button" class="chip" data-goto="q33">12-6</button><button type="button" class="chip" data-goto="q34">12-1</button><button type="button" class="chip" data-goto="q35">12-1</button><button type="button" class="chip" data-goto="q36">12-2</button><button type="button" class="chip" data-goto="q37">13-1</button><button type="button" class="chip" data-goto="q38">13-2</button><button type="button" class="chip" data-goto="q39">13-3</button><button type="button" class="chip" data-goto="q40">13-4</button><button type="button" class="chip" data-goto="q41">13-5</button><button type="button" class="chip" data-goto="q42">13-7</button><button type="button" class="chip" data-goto="q43">13-1</button><button type="button" class="chip" data-goto="q44">13-2</button><button type="button" class="chip" data-goto="q45">13-3</button><button type="button" class="chip" data-goto="q46">13-4</button><button type="button" class="chip" data-goto="q47">13-1</button><button type="button" class="chip" data-goto="q48">13-2</button><button type="button" class="chip" data-goto="q49">14-1</button><button type="button" class="chip" data-goto="q50">14-2</button><button type="button" class="chip" data-goto="q51">14-3</button><button type="button" class="chip" data-goto="q52">14-1</button><button type="button" class="chip" data-goto="q53">14-2</button><button type="button" class="chip" data-goto="q54">14-1</button><button type="button" class="chip" data-goto="q55">15-1</button><button type="button" class="chip" data-goto="q56">15-2</button><button type="button" class="chip" data-goto="q57">15-3</button><button type="button" class="chip" data-goto="q58">15-4</button><button type="button" class="chip" data-goto="q59">15-5</button><button type="button" class="chip" data-goto="q60">15-6</button><button type="button" class="chip" data-goto="q61">15-1</button><button type="button" class="chip" data-goto="q62">15-2</button><button type="button" class="chip" data-goto="q63">15-3</button><button type="button" class="chip" data-goto="q64">15-4</button><button type="button" class="chip" data-goto="q65">16-1</button><button type="button" class="chip" data-goto="q66">16-2</button><button type="button" class="chip" data-goto="q67">16-3</button><button type="button" class="chip" data-goto="q68">16-4</button><button type="button" class="chip" data-goto="q69">16-5</button><button type="button" class="chip" data-goto="q70">16-6</button><button type="button" class="chip" data-goto="q71">16-7</button><button type="button" class="chip" data-goto="q72">16-8</button><button type="button" class="chip" data-goto="q73">16-9</button><button type="button" class="chip" data-goto="q74">16-1</button><button type="button" class="chip" data-goto="q75">16-2</button><button type="button" class="chip" data-goto="q76">16-3</button><button type="button" class="chip" data-goto="q77">16-4</button><button type="button" class="chip" data-goto="q78">16-5</button><button type="button" class="chip" data-goto="q79">16-1</button><button type="button" class="chip" data-goto="q80">16-2</button><button type="button" class="chip" data-goto="q81">16-1</button><button type="button" class="chip" data-goto="q82">16-2</button><button type="button" class="chip" data-goto="q83">17-1</button><button type="button" class="chip" data-goto="q84">17-2</button><button type="button" class="chip" data-goto="q85">17-3</button><button type="button" class="chip" data-goto="q86">17-4</button><button type="button" class="chip" data-goto="q87">17-5</button><button type="button" class="chip" data-goto="q88">17-6</button><button type="button" class="chip" data-goto="q89">17-7</button><button type="button" class="chip" data-goto="q90">17-8</button><button type="button" class="chip" data-goto="q91">17-1</button><button type="button" class="chip" data-goto="q92">17-2</button><button type="button" class="chip" data-goto="q93">17-3</button><button type="button" class="chip" data-goto="q94">17-4</button><button type="button" class="chip" data-goto="q95">17-1</button><button type="button" class="chip" data-goto="q96">17-2</button><button type="button" class="chip" data-goto="q97">17-1</button><button type="button" class="chip" data-goto="q98">17-2</button><button type="button" class="chip" data-goto="q99">18-1</button><button type="button" class="chip" data-goto="q100">18-2</button><button type="button" class="chip" data-goto="q101">18-3</button><button type="button" class="chip" data-goto="q102">18-4</button><button type="button" class="chip" data-goto="q103">18-5</button><button type="button" class="chip" data-goto="q104">18-1</button><button type="button" class="chip" data-goto="q105">18-2</button><button type="button" class="chip" data-goto="q106">18-3</button></div>
 <main>
 <section class="sec" id="ch1" data-ch="ch1">
@@ -5716,7 +5788,23 @@ s.t.　x₁ + x₆ ≥ 60　（班次1在岗：第6班上班者与第1班上班�
 <article class="card" id="q18" data-ch="ch11" data-search="3.下列属于 Python 内置数据类型的有（　　）。 A. 整数（int）　　B. 浮点数（float）　C. 字符串（str）　　 D. 布尔值（bool）　 E. 复数（complex）"><div class="card-head"><div class="q-title"><span class="q-num">3</span>3.下列属于 Python 内置数据类型的有（　　）。<span class="q-tag">选择</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="opts"><div class="opt">A. 整数（int）　　B. 浮点数（float）　C. 字符串（str）　　</div><div class="opt">D. 布尔值（bool）　 E. 复数（complex）</div></div><div class="answer"><div class="ans-line"><span class="ans-badge">答案</span><b class="ans-val">ABCDE</b></div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
 <article class="card" id="q19" data-ch="ch11" data-search="4.下列关于函数的说法，正确的有（　　）。 A. 用 def 定义　　B. 可有参数　　C. 可用 return 返回值　　 D. 函数不能被重复调用　　E. 可以有默认参数"><div class="card-head"><div class="q-title"><span class="q-num">4</span>4.下列关于函数的说法，正确的有（　　）。<span class="q-tag">选择</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="opts"><div class="opt">A. 用 def 定义　　B. 可有参数　　C. 可用 return 返回值　　</div><div class="opt">D. 函数不能被重复调用　　E. 可以有默认参数</div></div><div class="answer"><div class="ans-line"><span class="ans-badge">答案</span><b class="ans-val">ABCE</b></div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
 <h3 class="qsec-title">（三）简答题</h3>
-<article class="card" id="q20" data-ch="ch11" data-search="1. 简述 Python 异常处理机制中各语句块（try、except、else、finally）的作用。 "><div class="card-head"><div class="q-title"><span class="q-num">1</span>1. 简述 Python 异常处理机制中各语句块（try、except、else、finally）的作用。<span class="q-tag">简答</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="answer"><div class="ans-essay"><span class="ans-badge">参考答案</span><p>try 块中放置可能出错的代码；except 捕获并处理指定类型的异常，可设多个分支分别处理不同异常；else 在未发生异常时执行，位于所有 except 之后；finally 无论是否发生异常都会执行，常用于释放文件、数据库连接等资源。此外可用 raise 主动抛出异常、assert 做断言检查，用 with 语句自动管理上下文资源。</p></div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
+<article class="card" id="q20" data-ch="ch11" data-search="1. 简述 Python 异常处理机制中各语句块（try、except、else、finally）的作用。 "><div class="card-head"><div class="q-title"><span class="q-num">1</span>1. 简述 Python 异常处理机制中各语句块（try、except、else、finally）的作用。<span class="q-tag">简答</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="answer"><div class="ans-essay sa"><span class="ans-badge">参考答案</span>
+<div class="sa-h">一、四个语句块的作用与执行时机</div>
+<div class="sa-tw"><table class="sa-tbl">
+<thead><tr><th>语句块</th><th>作用</th><th>执行时机 / 要点</th></tr></thead>
+<tbody>
+<tr><td><code>try</code></td><td>放置可能出错的代码</td><td>最先执行；一旦抛出异常，块内后续语句不再执行</td></tr>
+<tr><td><code>except</code></td><td>捕获并处理指定类型的异常</td><td>可写多个分支，分别处理不同异常</td></tr>
+<tr><td><code>else</code></td><td>未发生异常时执行</td><td>位于所有 <code>except</code> 之后，只有 <code>try</code> 没抛异常才会执行</td></tr>
+<tr><td><code>finally</code></td><td>收尾清理，无论是否发生异常都会执行</td><td>常用于释放文件、数据库连接等资源</td></tr>
+</tbody></table></div>
+<div class="sa-h">二、补充机制</div>
+<ul class="sa-list">
+<li><b>raise</b>：主动抛出异常。</li>
+<li><b>assert</b>：断言检查，条件不成立时抛出 <code>AssertionError</code>。</li>
+<li><b>with</b>：上下文管理，自动获取与释放资源（如文件自动关闭）。</li>
+</ul>
+</div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
 </section>
 <section class="sec" id="ch12" data-ch="ch12">
 <div class="sec-head"><h2>第三章 numpy与pandas基础</h2><span class="sec-count">第 12 章</span></div>
@@ -5757,7 +5845,24 @@ s.t.　x₁ + x₆ ≥ 60　（班次1在岗：第6班上班者与第1班上班�
 <article class="card" id="q32" data-ch="ch12" data-search="5. pandas中可用于数据合并或重塑的方法有（    ）。 A. concat　B. merge　C. pivot_table　D. stack　E. sort_values"><div class="card-head"><div class="q-title"><span class="q-num">5</span>5. pandas中可用于数据合并或重塑的方法有（    ）。<span class="q-tag">选择</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="opts"><div class="opt">A. concat　B. merge　C. pivot_table　D. stack　E. sort_values</div></div><div class="answer"><div class="ans-line"><span class="ans-badge">答案</span><b class="ans-val">ABCD</b></div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
 <article class="card" id="q33" data-ch="ch12" data-search="6.pandas的核心数据结构包括（　　）。 A. Series　　B. DataFrame　　C. ndarray　　 D. list　　    E. Index"><div class="card-head"><div class="q-title"><span class="q-num">6</span>6.pandas的核心数据结构包括（　　）。<span class="q-tag">选择</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="opts"><div class="opt">A. Series　　B. DataFrame　　C. ndarray　　</div><div class="opt">D. list　　    E. Index</div></div><div class="answer"><div class="ans-line"><span class="ans-badge">答案</span><b class="ans-val">AB</b></div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
 <h3 class="qsec-title">（三）简答题</h3>
-<article class="card" id="q34" data-ch="ch12" data-search="1.简述numpy与pandas的区别与联系。 "><div class="card-head"><div class="q-title"><span class="q-num">1</span>1.简述numpy与pandas的区别与联系。<span class="q-tag">简答</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="answer"><div class="ans-essay"><span class="ans-badge">参考答案</span><p>区别：NumPy 的核心是 ndarray 多维数组，元素类型一致、内存连续，侧重向量化数值与矩阵计算，支持广播；pandas 的核心是 Series（一维带索引）与 DataFrame（二维表格），侧重带标签的表格型数据处理，提供缺失值处理、分组聚合、合并重塑与时间序列等功能。联系：pandas 基于 NumPy 构建，Series/DataFrame 底层以 ndarray 存储，二者可相互转换（如 df.values、np.array(df)），实际使用中常先用 pandas 读取与清洗数据，再用 NumPy 完成数值计算。</p></div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
+<article class="card" id="q34" data-ch="ch12" data-search="1.简述numpy与pandas的区别与联系。 "><div class="card-head"><div class="q-title"><span class="q-num">1</span>1.简述numpy与pandas的区别与联系。<span class="q-tag">简答</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="answer"><div class="ans-essay sa"><span class="ans-badge">参考答案</span>
+<p class="sa-lead">一句话：<b>NumPy 管“数值数组”，pandas 管“带标签的表格”</b>。</p>
+<div class="sa-h">一、区别</div>
+<div class="sa-tw"><table class="sa-tbl">
+<thead><tr><th>对比维度</th><th>NumPy</th><th>pandas</th></tr></thead>
+<tbody>
+<tr><td>核心数据结构</td><td><code>ndarray</code>（多维数组）</td><td><code>Series</code>（一维、带索引）、<code>DataFrame</code>（二维表格）</td></tr>
+<tr><td>数据特点</td><td>元素类型一致、内存连续</td><td>行 / 列带标签，各列可存不同类型的数据</td></tr>
+<tr><td>侧重点</td><td>向量化数值计算、矩阵运算</td><td>带标签的表格型数据处理</td></tr>
+<tr><td>关键能力</td><td>广播、ufunc、线性代数等</td><td>缺失值处理、分组聚合、合并重塑、时间序列等</td></tr>
+</tbody></table></div>
+<div class="sa-h">二、联系</div>
+<ul class="sa-list">
+<li><b>底层依赖</b>：pandas 基于 NumPy 构建，<code>Series</code> / <code>DataFrame</code> 底层以 <code>ndarray</code> 存储。</li>
+<li><b>相互转换</b>：<code>df.values</code>、<code>np.array(df)</code> 可转为 ndarray；ndarray 也能构造 Series / DataFrame。</li>
+<li><b>常见协作</b>：先用 pandas 读取与清洗数据，再用 NumPy 完成数值计算。</li>
+</ul>
+</div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
 <h3 class="qsec-title">（四）编程题（共4题）</h3>
 <article class="card" id="q35" data-ch="ch12" data-search="1.使用numpy创建一个3×4的数组，将第2行第3列（索引 [1,2]）的元素改为 9，并计算每列的平均值。 "><div class="card-head"><div class="q-title"><span class="q-num">1</span>1.使用numpy创建一个3×4的数组，将第2行第3列（索引 [1,2]）的元素改为 9，并计算每列的平均值。<span class="q-tag">编程</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="answer"><div class="code-wrap"><div class="code-bar"><span>Python · 语法高亮</span><button type="button" class="copy-btn" data-code="import numpy as np
 
@@ -5831,8 +5936,37 @@ print(&quot;最小值：&quot;, arr.min())">复制代码</button></div><pre clas
 <article class="card" id="q45" data-ch="ch13" data-search="3，下列可用于Python数据可视化的库有（　　）。 A. matplotlib　B. pyecharts　　C. seaborn　　 D. Excel　　 E. Bokeh"><div class="card-head"><div class="q-title"><span class="q-num">3</span>3，下列可用于Python数据可视化的库有（　　）。<span class="q-tag">选择</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="opts"><div class="opt">A. matplotlib　B. pyecharts　　C. seaborn　　</div><div class="opt">D. Excel　　 E. Bokeh</div></div><div class="answer"><div class="ans-line"><span class="ans-badge">答案</span><b class="ans-val">ABCE</b></div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
 <article class="card" id="q46" data-ch="ch13" data-search="4. matplotlib 中，用于完善图表的函数有（　　）。 A. plt.title()　　B. plt.xlabel()　　C. plt.legend()　　 D. plt.grid()　　   E. plt.figure()"><div class="card-head"><div class="q-title"><span class="q-num">4</span>4. matplotlib 中，用于完善图表的函数有（　　）。<span class="q-tag">选择</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="opts"><div class="opt">A. plt.title()　　B. plt.xlabel()　　C. plt.legend()　　</div><div class="opt">D. plt.grid()　　   E. plt.figure()</div></div><div class="answer"><div class="ans-line"><span class="ans-badge">答案</span><b class="ans-val">ABCDE</b></div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
 <h3 class="qsec-title">（三）简答题</h3>
-<article class="card" id="q47" data-ch="ch13" data-search="1. 简述数据可视化的作用及常用工具。 "><div class="card-head"><div class="q-title"><span class="q-num">1</span>1. 简述数据可视化的作用及常用工具。<span class="q-tag">简答</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="answer"><div class="ans-essay"><span class="ans-badge">参考答案</span><p>作用：用图形、图表直观表达数据，帮助发现规律、趋势、异常与相关关系，清晰有效地传达分析结论，并支撑结果解释与决策。常用工具：Matplotlib（基础绘图，提供 pyplot 与面向对象接口）、Seaborn（基于 Matplotlib 的统计绘图与主题美化）、Pyecharts（基于 ECharts 的交互图表与地图）、Plotly / Bokeh（交互式图表）、pandas 内置 df.plot() 快速绘图，以及 Tableau、Power BI 等交互式 BI 仪表盘工具。</p></div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
-<article class="card" id="q48" data-ch="ch13" data-search="2.  数据可视化中，柱状图、折线图、饼图和散点图各适用于展示什么类型的数据？请分别简述其适用场景。 "><div class="card-head"><div class="q-title"><span class="q-num">2</span>2.  数据可视化中，柱状图、折线图、饼图和散点图各适用于展示什么类型的数据？请分别简述其适用场景。<span class="q-tag">简答</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="answer"><div class="ans-essay"><span class="ans-badge">参考答案</span><p>柱状图（条形图）：适用于类别之间的数值比较，突出各类别差异；折线图：适用于展示指标随时间等连续变量的变化趋势；饼图：适用于展示各部分占整体的构成比例，类别不宜过多；散点图：适用于展示两个数值变量之间的相关关系与分布形态。补充：直方图用于展示单变量分布，箱线图用于分布形态与离群点识别。</p></div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
+<article class="card" id="q47" data-ch="ch13" data-search="1. 简述数据可视化的作用及常用工具。 "><div class="card-head"><div class="q-title"><span class="q-num">1</span>1. 简述数据可视化的作用及常用工具。<span class="q-tag">简答</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="answer"><div class="ans-essay sa"><span class="ans-badge">参考答案</span>
+<div class="sa-h">一、数据可视化的作用</div>
+<ul class="sa-list">
+<li><b>直观表达</b>：用图形、图表把数据直观地表达出来。</li>
+<li><b>发现规律</b>：帮助发现数据中的规律、趋势、异常与相关关系。</li>
+<li><b>传达结论</b>：清晰有效地传达分析结论。</li>
+<li><b>支撑决策</b>：为结果解释与决策提供依据。</li>
+</ul>
+<div class="sa-h">二、常用工具</div>
+<div class="sa-tw"><table class="sa-tbl">
+<thead><tr><th>工具</th><th>定位与特点</th></tr></thead>
+<tbody>
+<tr><td>Matplotlib</td><td>基础绘图库，提供 <code>pyplot</code> 与面向对象接口</td></tr>
+<tr><td>Seaborn</td><td>基于 Matplotlib，偏统计绘图与主题美化</td></tr>
+<tr><td>Pyecharts</td><td>基于 ECharts，交互式图表与地图</td></tr>
+<tr><td>Plotly / Bokeh</td><td>交互式图表</td></tr>
+<tr><td>pandas <code>df.plot()</code></td><td>内置的快速绘图方式</td></tr>
+<tr><td>Tableau / Power BI</td><td>交互式 BI 仪表盘工具</td></tr>
+</tbody></table></div>
+</div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
+<article class="card" id="q48" data-ch="ch13" data-search="2.  数据可视化中，柱状图、折线图、饼图和散点图各适用于展示什么类型的数据？请分别简述其适用场景。 "><div class="card-head"><div class="q-title"><span class="q-num">2</span>2.  数据可视化中，柱状图、折线图、饼图和散点图各适用于展示什么类型的数据？请分别简述其适用场景。<span class="q-tag">简答</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="answer"><div class="ans-essay sa"><span class="ans-badge">参考答案</span>
+<div class="sa-tw"><table class="sa-tbl sa-tbl-chart">
+<thead><tr><th>图表类型</th><th>示意</th><th>适用数据</th><th>典型场景</th></tr></thead>
+<tbody>
+<tr><td>柱状图（条形图）</td><td><svg viewBox="0 0 40 28" width="40" height="28" aria-hidden="true"><line x1="3" y1="24" x2="37" y2="24" class="s-axis"/><rect x="6" y="12" width="6" height="12" rx="1" class="f-b"/><rect x="16" y="6" width="6" height="18" rx="1" class="f-a"/><rect x="26" y="16" width="6" height="8" rx="1" class="f-b"/></svg></td><td>类别之间的数值比较</td><td>突出各类别之间的差异</td></tr>
+<tr><td>折线图</td><td><svg viewBox="0 0 40 28" width="40" height="28" aria-hidden="true"><line x1="3" y1="24" x2="37" y2="24" class="s-axis"/><polyline points="5,19 13,11 21,15 35,5" class="s-line"/><circle cx="35" cy="5" r="2" class="f-r"/></svg></td><td>指标随时间等连续变量的变化</td><td>展示变化趋势</td></tr>
+<tr><td>饼图</td><td><svg viewBox="0 0 40 28" width="40" height="28" aria-hidden="true"><circle cx="20" cy="14" r="9.5" class="f-b"/><path d="M20,14 L20,4.5 A9.5,9.5 0 0 1 29.5,14 Z" class="f-a"/></svg></td><td>各部分占整体的构成比例</td><td>看构成占比，类别不宜过多</td></tr>
+<tr><td>散点图</td><td><svg viewBox="0 0 40 28" width="40" height="28" aria-hidden="true"><line x1="3" y1="24" x2="37" y2="24" class="s-axis"/><circle cx="8" cy="19" r="2.2" class="f-b"/><circle cx="14" cy="10" r="2.2" class="f-a"/><circle cx="21" cy="15" r="2.2" class="f-b"/><circle cx="28" cy="7" r="2.2" class="f-r"/><circle cx="33" cy="18" r="2.2" class="f-b"/><circle cx="19" cy="22" r="2.2" class="f-a"/></svg></td><td>两个数值变量</td><td>看相关关系与分布形态</td></tr>
+</tbody></table></div>
+<div class="sa-note"><b>补充：</b>直方图用于展示单变量分布；箱线图用于分布形态与离群点识别。</div>
+</div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
 </section>
 <section class="sec" id="ch14" data-ch="ch14">
 <div class="sec-head"><h2>第五章 文件读写与操作</h2><span class="sec-count">第 14 章</span></div>
@@ -5893,7 +6027,19 @@ print(&quot;最小值：&quot;, arr.min())">复制代码</button></div><pre clas
 <article class="card" id="q52" data-ch="ch14" data-search="1.  下列属于常见数据文件格式的有（　　）。 A.CSV　　B. JSON　　C. XML　　 D. HDF　E. Parquet"><div class="card-head"><div class="q-title"><span class="q-num">1</span>1.  下列属于常见数据文件格式的有（　　）。<span class="q-tag">选择</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="opts"><div class="opt">A.CSV　　B. JSON　　C. XML　　</div><div class="opt">D. HDF　E. Parquet</div></div><div class="answer"><div class="ans-line"><span class="ans-badge">答案</span><b class="ans-val">ABCDE</b></div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
 <article class="card" id="q53" data-ch="ch14" data-search="2.  pandas 支持读取的文件格式有（　　）。 A. CSV　　B. Excel　　C. JSON　　D. HDF　　E. SQL"><div class="card-head"><div class="q-title"><span class="q-num">2</span>2.  pandas 支持读取的文件格式有（　　）。<span class="q-tag">选择</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="opts"><div class="opt">A. CSV　　B. Excel　　C. JSON　　D. HDF　　E. SQL</div></div><div class="answer"><div class="ans-line"><span class="ans-badge">答案</span><b class="ans-val">ABCDE</b></div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
 <h3 class="qsec-title">（三）简答题</h3>
-<article class="card" id="q54" data-ch="ch14" data-search="1. 简述CSV 文件与 JSON 文件各自的特点及适用场景 "><div class="card-head"><div class="q-title"><span class="q-num">1</span>1. 简述CSV 文件与 JSON 文件各自的特点及适用场景<span class="q-tag">简答</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="answer"><div class="ans-essay"><span class="ans-badge">参考答案</span><p>CSV 是以分隔符（常用逗号）分隔字段的纯文本表格，结构扁平、体积小、易被 Excel 与 pandas 读写，适合二维结构化表格数据；但不表达数据类型与层级关系，读写时需注意编码、分隔符、引号转义与缺失值标记。JSON 是轻量级文本交换格式，由对象 {}、数组 []、字符串、数字、布尔值、null 组成，支持嵌套的半结构化数据，键必须用双引号、不支持注释与尾随逗号，适合 Web API 数据交换与配置文件；Python 用 json.dumps/dump 序列化、json.loads/load 反序列化，输出中文常用 ensure_ascii=False。</p></div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
+<article class="card" id="q54" data-ch="ch14" data-search="1. 简述CSV 文件与 JSON 文件各自的特点及适用场景 "><div class="card-head"><div class="q-title"><span class="q-num">1</span>1. 简述CSV 文件与 JSON 文件各自的特点及适用场景<span class="q-tag">简答</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="answer"><div class="ans-essay sa"><span class="ans-badge">参考答案</span>
+<p class="sa-lead">一句话：<b>CSV 存“扁平表格”，JSON 存“带层级的对象”</b>。</p>
+<div class="sa-tw"><table class="sa-tbl">
+<thead><tr><th>对比维度</th><th>CSV</th><th>JSON</th></tr></thead>
+<tbody>
+<tr><td>本质</td><td>用分隔符（常用逗号）分隔字段的纯文本表格</td><td>轻量级文本交换格式</td></tr>
+<tr><td>结构</td><td>扁平二维表格（行 / 列）</td><td>对象 <code>{}</code>、数组 <code>[]</code>，可嵌套，支持半结构化数据</td></tr>
+<tr><td>数据类型</td><td>不表达数据类型，都是文本</td><td>字符串、数字、布尔值、<code>null</code></td></tr>
+<tr><td>语法要点</td><td>常以首行作表头，逗号分隔字段</td><td>键必须用双引号；不支持注释与尾随逗号</td></tr>
+<tr><td>适用场景</td><td>二维结构化表格数据；体积小，Excel 与 pandas 易读写</td><td>Web API 数据交换、配置文件</td></tr>
+<tr><td>使用注意</td><td>编码、分隔符、引号转义、缺失值标记</td><td>Python 用 <code>json.dumps / dump</code> 序列化、<code>json.loads / load</code> 反序列化；输出中文常加 <code>ensure_ascii=False</code></td></tr>
+</tbody></table></div>
+</div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
 </section>
 <section class="sec" id="ch15" data-ch="ch15">
 <div class="sec-head"><h2>第六章 统计与概率基础</h2><span class="sec-count">第 15 章</span></div>
@@ -5984,8 +6130,39 @@ print(&quot;最小值：&quot;, arr.min())">复制代码</button></div><pre clas
 <article class="card" id="q77" data-ch="ch16" data-search="4. 常见的数据变换操作有（　　）。 A. 归一化　　B. 标准化　　C. 离散化　 D. 聚合　　E. 对数变换"><div class="card-head"><div class="q-title"><span class="q-num">4</span>4. 常见的数据变换操作有（　　）。<span class="q-tag">选择</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="opts"><div class="opt">A. 归一化　　B. 标准化　　C. 离散化　</div><div class="opt">D. 聚合　　E. 对数变换</div></div><div class="answer"><div class="ans-line"><span class="ans-badge">答案</span><b class="ans-val">ABCE</b></div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
 <article class="card" id="q78" data-ch="ch16" data-search=" 5.数据整合（合并）常用的 pandas 方法有（　　）。 A. merge()　　B. concat()　　C. join()　　D. plot()　　E. groupby()"><div class="card-head"><div class="q-title"><span class="q-num">5</span> 5.数据整合（合并）常用的 pandas 方法有（　　）。<span class="q-tag">选择</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="opts"><div class="opt">A. merge()　　B. concat()　　C. join()　　D. plot()　　E. groupby()</div></div><div class="answer"><div class="ans-line"><span class="ans-badge">答案</span><b class="ans-val">ABC</b></div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
 <h3 class="qsec-title">（三）简答题</h3>
-<article class="card" id="q79" data-ch="ch16" data-search="1.简述数据清洗的主要任务。 "><div class="card-head"><div class="q-title"><span class="q-num">1</span>1.简述数据清洗的主要任务。<span class="q-tag">简答</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="answer"><div class="ans-essay"><span class="ans-badge">参考答案</span><p>主要任务包括：① 缺失值处理（删除，或用均值/中位数/众数/固定值/前后向填充、插值填充，必要时建模预测）；② 重复值检测与去除（duplicated()、drop_duplicates()）；③ 异常值检测与处理（3σ 原则、箱线图 IQR 法、业务规则，采用删除、截尾/缩尾、分箱或保留核查）；④ 格式与单位统一（astype 类型转换、to_datetime、去空格、大小写统一、正则表达式清洗）；⑤ 修正逻辑矛盾，使数据达到完整、一致、规范、可用的状态。</p></div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
-<article class="card" id="q80" data-ch="ch16" data-search="2.简述缺失值产生的原因及常用处理策略。 "><div class="card-head"><div class="q-title"><span class="q-num">2</span>2.简述缺失值产生的原因及常用处理策略。<span class="q-tag">简答</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="answer"><div class="ans-essay"><span class="ans-badge">参考答案</span><p>产生原因：采集或人工录入时的遗漏、设备故障与网络中断、接口或日志字段缺失、多表合并时字段不对齐、用户未填写或无效值被转换为缺失值（如 NaN）等。处理策略：缺失比例过高时删除该字段或整行（dropna）；缺失较少时可用均值、中位数、众数、固定值、前后向填充（ffill/bfill）或插值填充（fillna/interpolate），也可建模预测填补；必要时保留缺失标记作为特征，避免盲目填充引入偏差。</p></div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
+<article class="card" id="q79" data-ch="ch16" data-search="1.简述数据清洗的主要任务。 "><div class="card-head"><div class="q-title"><span class="q-num">1</span>1.简述数据清洗的主要任务。<span class="q-tag">简答</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="answer"><div class="ans-essay sa"><span class="ans-badge">参考答案</span>
+<div class="sa-tw"><table class="sa-tbl">
+<thead><tr><th>清洗任务</th><th>常用方法 / 工具</th></tr></thead>
+<tbody>
+<tr><td>① 缺失值处理</td><td>删除；均值 / 中位数 / 众数 / 固定值填充；前向、后向填充；插值填充；必要时建模预测</td></tr>
+<tr><td>② 重复值处理</td><td>检测 <code>duplicated()</code>，去除 <code>drop_duplicates()</code></td></tr>
+<tr><td>③ 异常值处理</td><td><b>检测</b>：3σ 原则、箱线图 IQR 法、业务规则；<b>处理</b>：删除、截尾 / 缩尾、分箱、保留核查</td></tr>
+<tr><td>④ 格式与单位统一</td><td><code>astype</code> 类型转换、<code>to_datetime</code>、去空格、大小写统一、正则表达式清洗</td></tr>
+<tr><td>⑤ 修正逻辑矛盾</td><td>按业务规则校验并修正相互矛盾的数据</td></tr>
+</tbody></table></div>
+<div class="sa-note"><b>目标：</b>使数据达到<b>完整、一致、规范、可用</b>的状态。</div>
+</div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
+<article class="card" id="q80" data-ch="ch16" data-search="2.简述缺失值产生的原因及常用处理策略。 "><div class="card-head"><div class="q-title"><span class="q-num">2</span>2.简述缺失值产生的原因及常用处理策略。<span class="q-tag">简答</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="answer"><div class="ans-essay sa"><span class="ans-badge">参考答案</span>
+<div class="sa-h">一、缺失值的产生原因</div>
+<ul class="sa-list">
+<li>采集或人工录入时遗漏；</li>
+<li>设备故障、网络中断；</li>
+<li>接口或日志字段缺失；</li>
+<li>多表合并时字段不对齐；</li>
+<li>用户未填写，或无效值被转换为缺失值（如 <code>NaN</code>）。</li>
+</ul>
+<div class="sa-h">二、常用处理策略</div>
+<div class="sa-tw"><table class="sa-tbl">
+<thead><tr><th>策略</th><th>适用情形</th><th>做法</th></tr></thead>
+<tbody>
+<tr><td>删除</td><td>缺失比例过高</td><td>删除该字段或整行（<code>dropna</code>）</td></tr>
+<tr><td>统计量填充</td><td>缺失较少</td><td>均值、中位数、众数或固定值填充</td></tr>
+<tr><td>前后向填充</td><td>缺失较少、数据有序</td><td><code>ffill</code> 前向填充 / <code>bfill</code> 后向填充</td></tr>
+<tr><td>插值 / 预测</td><td>数据有规律可循</td><td><code>fillna</code> / <code>interpolate</code> 插值；必要时建模预测填补</td></tr>
+<tr><td>保留缺失标记</td><td>缺失本身可能带信息</td><td>不盲目填充，把缺失标记作为特征</td></tr>
+</tbody></table></div>
+<div class="sa-note"><b>提醒：</b>避免盲目填充，以免引入偏差。</div>
+</div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
 <h3 class="qsec-title">（四）编程题（共4题）</h3>
 <article class="card" id="q81" data-ch="ch16" data-search="1. 使用pandas读取data.csv，用各数值列的均值填充缺失值，再按&quot;类别&quot;列分组统计&quot;销售额&quot;的总和并输出。 "><div class="card-head"><div class="q-title"><span class="q-num">1</span>1. 使用pandas读取data.csv，用各数值列的均值填充缺失值，再按&quot;类别&quot;列分组统计&quot;销售额&quot;的总和并输出。<span class="q-tag">编程</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="answer"><div class="code-wrap"><div class="code-bar"><span>Python · 语法高亮</span><button type="button" class="copy-btn" data-code="import pandas as pd
 
@@ -6087,8 +6264,88 @@ print(avg)">复制代码</button></div><pre class="code"><code><span class="ln">
 <article class="card" id="q93" data-ch="ch17" data-search="3.以下HTTP状态码中，哪些表示客户端请求可能出了问题（    ）。 A.200B.404C.302 D.403E.500"><div class="card-head"><div class="q-title"><span class="q-num">3</span>3.以下HTTP状态码中，哪些表示客户端请求可能出了问题（    ）。<span class="q-tag">选择</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="opts"><div class="opt">A.200B.404C.302</div><div class="opt">D.403E.500</div></div><div class="answer"><div class="ans-line"><span class="ans-badge">答案</span><b class="ans-val">BD</b></div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
 <article class="card" id="q94" data-ch="ch17" data-search=" 4.静态网页爬取常用的技术有（　　）。 A. requests　　B. BeautifulSoup　　C. XPath　　 D. 正则表达式　　E. Selenium"><div class="card-head"><div class="q-title"><span class="q-num">4</span> 4.静态网页爬取常用的技术有（　　）。<span class="q-tag">选择</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="opts"><div class="opt">A. requests　　B. BeautifulSoup　　C. XPath　　</div><div class="opt">D. 正则表达式　　E. Selenium</div></div><div class="answer"><div class="ans-line"><span class="ans-badge">答案</span><b class="ans-val">ABCD</b></div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
 <h3 class="qsec-title">（三）简答题</h3>
-<article class="card" id="q95" data-ch="ch17" data-search="1. 简述网络爬虫的工作流程。 "><div class="card-head"><div class="q-title"><span class="q-num">1</span>1. 简述网络爬虫的工作流程。<span class="q-tag">简答</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="answer"><div class="ans-essay"><span class="ans-badge">参考答案</span><p>确定起始 URL → 发送 HTTP 请求（携带请求头、Cookie/Session，控制访问频率并遵守 robots.txt）→ 获取并判断响应（状态码、编码、内容）→ 解析页面提取目标数据（BeautifulSoup、XPath、正则，或直接请求抓包得到的 JSON 接口）→ 存储数据（CSV/JSON/数据库）→ 从页面中提取新 URL 入队继续跟进；过程中需做好异常捕获、重试与限速，并遵守法律法规与网站服务条款。</p></div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
-<article class="card" id="q96" data-ch="ch17" data-search="2. 简述静态网页与动态网页的差异，以及采集动态网页内容的两种主要思路。 "><div class="card-head"><div class="q-title"><span class="q-num">2</span>2. 简述静态网页与动态网页的差异，以及采集动态网页内容的两种主要思路。<span class="q-tag">简答</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="answer"><div class="ans-essay"><span class="ans-badge">参考答案</span><p>差异：静态网页的目标内容直接包含在服务器返回的 HTML 中，用 requests 获取响应后即可解析；动态网页由 JavaScript 异步加载或前端框架渲染，直接请求 HTML 往往得不到目标数据。采集动态网页的两种主要思路：① 抓包分析（F12 Network 面板查看 XHR/Fetch 真实数据接口），直接请求接口返回的 JSON，效率最高；② 使用 Selenium、Playwright 等浏览器自动化工具驱动真实浏览器执行 JS，再定位并提取渲染后的元素，通常配合显式等待与合理限速。</p></div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
+<article class="card" id="q95" data-ch="ch17" data-search="1. 简述网络爬虫的工作流程。 "><div class="card-head"><div class="q-title"><span class="q-num">1</span>1. 简述网络爬虫的工作流程。<span class="q-tag">简答</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="answer"><div class="ans-essay sa"><span class="ans-badge">参考答案</span>
+<figure class="sa-fig"><svg viewBox="0 0 640 384" role="img" aria-label="网络爬虫工作流程图">
+<defs>
+<marker id="ar95" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" class="s-ah"/></marker>
+<marker id="ar95a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" class="s-aha"/></marker>
+</defs>
+<rect x="175" y="8" width="290" height="46" rx="10" class="s-box s-hi"/>
+<text x="320" y="36" text-anchor="middle">① 确定起始 URL</text>
+<line x1="320" y1="55" x2="320" y2="67" class="s-ar" marker-end="url(#ar95)"/>
+<rect x="175" y="70" width="290" height="46" rx="10" class="s-box"/>
+<text x="320" y="98" text-anchor="middle">② 发送 HTTP 请求</text>
+<text x="478" y="88" class="s-mut">请求头 · Cookie / Session</text>
+<text x="478" y="104" class="s-mut">控制访问频率 · robots.txt</text>
+<line x1="320" y1="117" x2="320" y2="129" class="s-ar" marker-end="url(#ar95)"/>
+<rect x="175" y="132" width="290" height="46" rx="10" class="s-box"/>
+<text x="320" y="160" text-anchor="middle">③ 获取并判断响应</text>
+<text x="478" y="160" class="s-mut">状态码 · 编码 · 内容</text>
+<line x1="320" y1="179" x2="320" y2="191" class="s-ar" marker-end="url(#ar95)"/>
+<rect x="175" y="194" width="290" height="46" rx="10" class="s-box"/>
+<text x="320" y="222" text-anchor="middle">④ 解析页面，提取目标数据</text>
+<text x="478" y="216" class="s-mut">BeautifulSoup · XPath · 正则</text>
+<text x="478" y="232" class="s-mut">或直接请求抓包到的 JSON 接口</text>
+<line x1="320" y1="241" x2="320" y2="253" class="s-ar" marker-end="url(#ar95)"/>
+<rect x="175" y="256" width="290" height="46" rx="10" class="s-box"/>
+<text x="320" y="284" text-anchor="middle">⑤ 存储数据</text>
+<text x="478" y="284" class="s-mut">CSV / JSON / 数据库</text>
+<line x1="320" y1="303" x2="320" y2="315" class="s-ar" marker-end="url(#ar95)"/>
+<rect x="175" y="318" width="290" height="46" rx="10" class="s-box s-warn"/>
+<text x="320" y="346" text-anchor="middle">⑥ 提取新 URL 入队，继续跟进</text>
+<path d="M175,341 H138 V93 H171" class="s-loop" marker-end="url(#ar95a)"/>
+<text x="128" y="217" text-anchor="middle" transform="rotate(-90 128 217)" class="s-mut">循环跟进</text>
+</svg><figcaption>图：网络爬虫工作流程（实线为主流程，虚线为循环跟进）</figcaption></figure>
+<div class="sa-h">关键要点</div>
+<ul class="sa-list">
+<li><b>请求</b>：携带请求头、Cookie / Session；控制访问频率，遵守 <code>robots.txt</code>。</li>
+<li><b>响应</b>：检查状态码、编码与内容。</li>
+<li><b>解析</b>：<code>BeautifulSoup</code>、XPath、正则；或直接请求抓包得到的 JSON 接口。</li>
+<li><b>存储</b>：保存为 CSV、JSON 或写入数据库。</li>
+<li><b>跟进</b>：从页面中提取新 URL 入队，回到第 ② 步继续请求。</li>
+<li><b>稳健与合规</b>：做好异常捕获、重试与限速；遵守法律法规与网站服务条款。</li>
+</ul>
+</div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
+<article class="card" id="q96" data-ch="ch17" data-search="2. 简述静态网页与动态网页的差异，以及采集动态网页内容的两种主要思路。 "><div class="card-head"><div class="q-title"><span class="q-num">2</span>2. 简述静态网页与动态网页的差异，以及采集动态网页内容的两种主要思路。<span class="q-tag">简答</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="answer"><div class="ans-essay sa"><span class="ans-badge">参考答案</span>
+<figure class="sa-fig"><svg viewBox="0 0 640 224" role="img" aria-label="静态网页与动态网页的数据获取路径对比">
+<defs>
+<marker id="ar96" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" class="s-ah"/></marker>
+</defs>
+<text x="52" y="49" text-anchor="middle" class="s-lab">静态网页</text>
+<rect x="98" y="24" width="104" height="44" rx="9" class="s-box"/>
+<text x="150" y="51" text-anchor="middle">请求页面</text>
+<line x1="203" y1="46" x2="228" y2="46" class="s-ar" marker-end="url(#ar96)"/>
+<rect x="232" y="24" width="150" height="44" rx="9" class="s-box s-hi"/>
+<text x="307" y="51" text-anchor="middle">HTML 直接含目标数据</text>
+<line x1="383" y1="46" x2="408" y2="46" class="s-ar" marker-end="url(#ar96)"/>
+<rect x="412" y="24" width="196" height="44" rx="9" class="s-box"/>
+<text x="510" y="51" text-anchor="middle">requests 获取后即可解析</text>
+<text x="52" y="175" text-anchor="middle" class="s-lab">动态网页</text>
+<rect x="98" y="150" width="104" height="44" rx="9" class="s-box"/>
+<text x="150" y="177" text-anchor="middle">请求页面</text>
+<line x1="203" y1="172" x2="228" y2="172" class="s-ar" marker-end="url(#ar96)"/>
+<rect x="232" y="150" width="118" height="44" rx="9" class="s-box s-warn"/>
+<text x="291" y="177" text-anchor="middle">HTML 空壳</text>
+<line x1="351" y1="172" x2="376" y2="172" class="s-ar" marker-end="url(#ar96)"/>
+<rect x="380" y="150" width="108" height="44" rx="9" class="s-box"/>
+<text x="434" y="177" text-anchor="middle">JS 渲染</text>
+<line x1="489" y1="172" x2="514" y2="172" class="s-ar" marker-end="url(#ar96)"/>
+<rect x="518" y="150" width="100" height="44" rx="9" class="s-box s-hi"/>
+<text x="568" y="177" text-anchor="middle">得到数据</text>
+</svg><figcaption>图：静态网页直接写在 HTML 里；动态网页要等 JavaScript 渲染后才出现数据</figcaption></figure>
+<div class="sa-h">一、静态网页与动态网页的差异</div>
+<div class="sa-tw"><table class="sa-tbl">
+<thead><tr><th>对比维度</th><th>静态网页</th><th>动态网页</th></tr></thead>
+<tbody>
+<tr><td>目标内容在哪</td><td>直接包含在服务器返回的 HTML 中</td><td>由 JavaScript 异步加载或前端框架渲染</td></tr>
+<tr><td>怎么采集</td><td>用 <code>requests</code> 获取响应后即可解析</td><td>直接请求 HTML 往往得不到目标数据</td></tr>
+</tbody></table></div>
+<div class="sa-h">二、采集动态网页的两种主要思路</div>
+<ol class="sa-ol">
+<li><b>抓包分析</b>：按 F12 打开开发者工具，在 Network 面板查看 XHR / Fetch 的真实数据接口，直接请求接口返回的 JSON，效率最高。</li>
+<li><b>浏览器自动化</b>：用 Selenium、Playwright 等工具驱动真实浏览器执行 JS，再定位并提取渲染后的元素；通常配合显式等待与合理限速。</li>
+</ol>
+</div></div><div class="ans-tip">答案已隐藏 · 点右上「显示答案」查看</div></article>
 <h3 class="qsec-title">（四）编程题（共4题）</h3>
 <article class="card" id="q97" data-ch="ch17" data-search="1.使用requests获取某网页 HTML，用BeautifulSoup解析并打印页面中所有 &lt;a&gt; 标签的文本内容。 "><div class="card-head"><div class="q-title"><span class="q-num">1</span>1.使用requests获取某网页 HTML，用BeautifulSoup解析并打印页面中所有 &lt;a&gt; 标签的文本内容。<span class="q-tag">编程</span></div><button type="button" class="ans-btn">显示答案</button></div><div class="answer"><div class="code-wrap"><div class="code-bar"><span>Python · 语法高亮</span><button type="button" class="copy-btn" data-code="import requests
 from bs4 import BeautifulSoup
@@ -6754,7 +7011,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
 </div>
 </section>
 
-  <div class="plat-copy" id="platCopy" role="contentinfo"><span class="pc-txt" id="platCopyTxt">© 2026 郑龙浩 · 期末复习平台 v3.0 ｜ 版权与署名声明：作者署名「郑龙浩」不可删除、遮挡或替换；未经许可不得篡改内容、冒名发布或用于商业传播；转载请保留出处。</span><span class="sig-wm" aria-hidden="true">​‌​‌‌​‌​​‌​​‌‌​​​‌​​‌​​​​​‌​‌‌​‌​​‌‌​​‌​​​‌‌​​​​​​‌‌​​‌​​​‌‌​‌‌​​​‌​‌‌​‌​‌‌‌​‌‌​​​‌‌​​‌‌​​‌​‌‌‌​​​‌‌​​​​​​‌​‌‌​‌​‌​‌‌​‌​​‌​​‌‌​​​‌​​‌​​​​‌​‌‌​​‌​‌​​​‌​​⁠</span></div>
+  <div class="plat-copy" id="platCopy" role="contentinfo"><span class="pc-txt" id="platCopyTxt">© 2026 郑龙浩 · 期末复习平台 v3.1 ｜ 版权与署名声明：作者署名「郑龙浩」不可删除、遮挡或替换；未经许可不得篡改内容、冒名发布或用于商业传播；转载请保留出处。</span><span class="sig-wm" aria-hidden="true">​‌​‌‌​‌​​‌​​‌‌​​​‌​​‌​​​​​‌​‌‌​‌​​‌‌​​‌​​​‌‌​​​​​​‌‌​​‌​​​‌‌​‌‌​​​‌​‌‌​‌​‌‌‌​‌‌​​​‌‌​​‌‌​​‌​‌‌‌​​​‌‌​​​​​​‌​‌‌​‌​‌​‌‌​‌​​‌​​‌‌​​​‌​​‌​​​​‌​‌‌​​‌​‌​​​‌​​⁠</span></div>
   </main>
 </div>
 <script>
@@ -7239,6 +7496,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     } else if(id === 'data-py'){
       var sp = document.getElementById('search-py');
       if(sp){ sp.value = ''; sp.dispatchEvent(new Event('input')); }
+      if(window.__zlhDataCtl && window.__zlhDataCtl.resetFilter) window.__zlhDataCtl.resetFilter();
     } else if(id === 'xjj'){
       if(window.__zlhXjjCtl && window.__zlhXjjCtl.resetAll){
         window.__zlhXjjCtl.resetAll();
@@ -7567,46 +7825,119 @@ for a in soup.find_all(&quot;a&quot;, href=True):
 
 <script>
 (function(){
-  var body=document.body, ch='全部', allHidden=false;
-  var cards=Array.prototype.slice.call(document.querySelectorAll('#doc-data-py .card'));
-  var chBtns=Array.prototype.slice.call(document.querySelectorAll('#doc-data-py .nav-btn'));
-  var quickBtns=Array.prototype.slice.call(document.querySelectorAll('#doc-data-py .chip'));
+  var body=document.body, ch='全部', kind='all', allHidden=false;
+  var root=document.getElementById('doc-data-py');
+  if(!root) return;
+  var cards=Array.prototype.slice.call(root.querySelectorAll('.card'));
+  var chBtns=Array.prototype.slice.call(root.querySelectorAll('#chNav .nav-btn'));
+  var kindBtns=Array.prototype.slice.call(root.querySelectorAll('#typeNav .kind-btn'));
+  var quickBtns=Array.prototype.slice.call(root.querySelectorAll('#quickNav .chip'));
+  var quickRow=document.getElementById('quickNav');
   var search=document.getElementById('search-py'), status=document.getElementById('status-py');
-  // 标记多选卡片
+  var KIND_NAME={all:'全部', choice:'选择题', essay:'简答题', code:'代码题'};
+  function kindOf(c){
+    var t=c.querySelector('.q-tag'), x=t?t.textContent.trim():'';
+    if(x.indexOf('简答')>=0) return 'essay';
+    if(x.indexOf('编程')>=0||x.indexOf('代码')>=0) return 'code';
+    return 'choice';
+  }
+  // 标记题型（data-qtype）与多选卡片（沿用 data-kind="multi"）
+  var counts={all:cards.length, choice:0, essay:0, code:0};
   cards.forEach(function(c){
+    var k=kindOf(c);
+    c.setAttribute('data-qtype',k); counts[k]++;
     var v=c.querySelector('.ans-val');
     if(v && v.textContent.length>1) c.setAttribute('data-kind','multi');
   });
+  kindBtns.forEach(function(b){
+    var n=b.querySelector('.k-cnt');
+    if(n) n.textContent=counts[b.getAttribute('data-kind')]||0;
+  });
+  function kindOk(c,k){ return k==='all'||c.getAttribute('data-qtype')===k; }
+  function hasCard(k, chv){
+    return cards.some(function(c){
+      return (chv==='全部'||c.getAttribute('data-ch')===chv)&&kindOk(c,k);
+    });
+  }
+  function syncBtns(){
+    chBtns.forEach(function(x){
+      x.classList.toggle('on', ch!=='全部' && x.getAttribute('data-ch')===ch);
+      x.classList.toggle('dim', kind!=='all' && !hasCard(kind, x.getAttribute('data-ch')));
+    });
+    kindBtns.forEach(function(x){
+      var on=x.getAttribute('data-kind')===kind;
+      x.classList.toggle('on',on);
+      x.setAttribute('aria-pressed',on?'true':'false');
+    });
+  }
   function applyFilter(){
     var q=search.value.trim().toLowerCase(), shown=0;
     cards.forEach(function(c){
       var ok=(ch==='全部'||c.getAttribute('data-ch')===ch)&&
+             kindOk(c,kind)&&
              (!q||c.getAttribute('data-search').indexOf(q)>=0||c.textContent.toLowerCase().indexOf(q)>=0);
       c.classList.toggle('hidden',!ok);
       if(ok) shown++;
     });
-    document.querySelectorAll('#doc-data-py .sec').forEach(function(s){
+    root.querySelectorAll('.sec').forEach(function(s){
       s.classList.toggle('hidden', s.querySelectorAll('.card:not(.hidden)').length===0);
     });
-    status.textContent='显示 '+shown+' / '+cards.length+' 题';
+    // 快跳行跟随当前章节 / 题型 / 搜索收窄
+    var anyChip=false;
+    quickBtns.forEach(function(b){
+      var t=document.getElementById(b.getAttribute('data-goto'));
+      var show=false;
+      if(t){
+        show=(ch==='全部'||t.getAttribute('data-ch')===ch)&&kindOk(t,kind)&&
+             (!q||t.getAttribute('data-search').indexOf(q)>=0||t.textContent.toLowerCase().indexOf(q)>=0);
+      }
+      b.hidden=!show;
+      if(show) anyChip=true;
+    });
+    if(quickRow) quickRow.hidden=!anyChip;
+    // 题型小标题（单项选择题 / 多项选择题 / 简答题 / 编程题）跟随其下可见卡片显隐
+    var filtering=(kind!=='all'||ch!=='全部'||!!q);
+    root.querySelectorAll('.qsec-title').forEach(function(h){
+      if(!filtering){ h.classList.remove('hidden'); return; }   // 未筛选时保持原样（含原本就空的小标题）
+      var n=h.nextElementSibling, any=false;
+      while(n && !(n.classList && (n.classList.contains('qsec-title')||n.classList.contains('block-title')))){
+        if(n.classList && n.classList.contains('card')){ if(!n.classList.contains('hidden')) any=true; }
+        else if(n.querySelector && n.querySelector('.card:not(.hidden)')) any=true;
+        if(any) break;
+        n=n.nextElementSibling;
+      }
+      h.classList.toggle('hidden', !any);
+    });
+    status.textContent='显示 '+shown+' / '+cards.length+' 题'+(kind==='all'?'':' · 仅'+KIND_NAME[kind]);
   }
+  function goCard(el){ if(el) el.scrollIntoView({block:'start'}); }
+  kindBtns.forEach(function(b){
+    b.onclick=function(){
+      kind=b.getAttribute('data-kind');
+      if(!hasCard(kind, ch)) ch='全部';   // 当前章节没有该题型 → 放宽到全部章节，避免空白
+      syncBtns();
+      applyFilter();
+      goCard(root.querySelector('.card:not(.hidden)'));
+    };
+  });
   chBtns.forEach(function(b){
     b.onclick=function(){
       ch=b.getAttribute('data-ch');
-      chBtns.forEach(function(x){x.classList.toggle('on',x===b)});
+      if(!hasCard(kind, ch)) kind='all';  // 当前题型在该章没有题 → 放宽到全部题型，避免空白
+      syncBtns();
       applyFilter();
       var sec=document.getElementById(ch);
-      if(sec) sec.scrollIntoView({block:'start'});
+      if(sec && !sec.classList.contains('hidden')) sec.scrollIntoView({block:'start'});
     };
   });
   quickBtns.forEach(function(b){
     b.onclick=function(){
       var el=document.getElementById(b.getAttribute('data-goto'));
-      if(el){
-        if(el.classList.contains('hidden')){ch='全部';search.value='';
-          chBtns.forEach(function(x){x.classList.remove('on')});applyFilter();}
-        el.scrollIntoView({block:'start'});
+      if(!el) return;
+      if(el.classList.contains('hidden')){
+        ch='全部'; kind='all'; search.value=''; syncBtns(); applyFilter();
       }
+      goCard(el);
     };
   });
   function setAllHidden(v){
@@ -7634,15 +7965,21 @@ for a in soup.find_all(&quot;a&quot;, href=True):
     }
   });
   function resetFilter(){
-    ch='全部'; search.value='';
-    chBtns.forEach(function(x){x.classList.remove('on')});
+    ch='全部'; kind='all'; search.value='';
+    syncBtns();
     applyFilter();
   }
-  window.__zlhDataCtl={setAllHidden:function(v){setAllHidden(!!v);},isAllHidden:function(){return allHidden;},resetFilter:resetFilter};
+  window.__zlhDataCtl={setAllHidden:function(v){setAllHidden(!!v);},isAllHidden:function(){return allHidden;},resetFilter:resetFilter,
+    getFilter:function(){return {ch:ch,kind:kind};},setKind:function(k){
+      kind=(k==='choice'||k==='essay'||k==='code')?k:'all';
+      if(!hasCard(kind, ch)) ch='全部';
+      syncBtns(); applyFilter();
+    }};
   cards.forEach(function(c){
     var b=c.querySelector('.ans-btn'); if(b) b.textContent=c.classList.contains('hide')?'显示答案':'隐藏答案';
   });
   search.oninput=applyFilter;
+  syncBtns();
   applyFilter();
 })();
 </script>
@@ -7776,7 +8113,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
 <div class="guide-mask" id="guideMask" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
   <div class="guide-box">
     <div class="guide-head">
-      <h2 id="guideTitle">平台使用步骤<span class="guide-ver">v3.0</span></h2>
+      <h2 id="guideTitle">平台使用步骤<span class="guide-ver">v3.1</span></h2>
       <button class="guide-close" id="btnGuideClose" type="button" aria-label="关闭使用步骤">✕</button>
     </div>
     <div class="guide-step"><span class="guide-num">1</span><div class="guide-txt"><b>选科目</b>：打开就是平台主页，点科目卡片进入（共 4 个科目：管理运筹学、计算机网络·互动背诵版、数据采集与处理、习近平新时代中国特色社会主义思想概论）；电脑端点左侧「平台主页」随时回来，手机端点左上角 ☰ 打开抽屉。系统会记住你上次看的科目与滚动位置，主页会显示「继续上次」。</div></div>
@@ -7850,7 +8187,7 @@ for a in soup.find_all(&quot;a&quot;, href=True):
 <script>
 /* 署名守护（第一层署名冗余 + 第二层运行时守护 + 隐形水印）｜敏感文本以 base64 存储，脚本内不含明文姓名 */
 (function(){
-  var B=["6YOR6b6Z5rWp", "5L2c6ICF77ya6YOR6b6Z5rWp", "6YOR6b6Z5rWp", "6YOR6b6Z5rWpIMK3IOaVtOeQhu+8muS6keactSDimIHvuI8g772cIOS+neaNruacrOebruW9leWOn+Wni+S9nOS4muOAgea1i+mqjOOAgeacn+S4reOAgeWumOaWueetlOahiOS4juiAg+ivlemHjeeCueS6pOWPieaguOWvuSDvvZwg5Y2V5paH5Lu256a757q/IEhUTUzvvIzljp/otYTmlpnmnKrlgZrku7vkvZXkv67mlLk=", "6YOR6b6Z5rWp", "6YOR6b6Z5rWp", "6YOR6b6Z5rWp", "6YOR6b6Z5rWp", "6YOR6b6Z5rWpIMK3IOeuoeeQhui/kOetueWtpuS4k+mimCDCtyDpm7bln7rnoYDlj4vlpb0=", "6YOR6b6Z5rWpIOKYge+4jyDvvZwg5L6d5pys55uu5b2V44CK566h55CG6L+Q56255a2m44CL55+l6K+G5rWL6aqM56ysIDkg6aKY44CB5L2c5LiaIDUg56ysIDExIOmimOS4juWumOaWueetlOahiOeLrOeri+mqjOeulyDvvZwg56a757q/5Y2V5paH5Lu277yM5Y6f6LWE5paZ5pyq5YGa5L+u5pS5", "5L2c6ICF77ya6YOR6b6Z5rWpIO+9nCDljZXmlofku7bnprvnur/lj6/nlKjvvIzml6DlpJbpg6jkvp3otZbjgILngrnlh7vpga7nvanjgIHlj7PkuIrop5Ig4pyVIOaIluaMiSBFc2Mg5YWz6Zet5pys6K+05piO44CC", "wqkgMjAyNiDpg5Hpvpnmtakgwrcg5pyf5pyr5aSN5Lmg5bmz5Y+wIHYzLjAg772cIOeJiOadg+S4jue9suWQjeWjsOaYju+8muS9nOiAhee9suWQjeOAjOmDkem+mea1qeOAjeS4jeWPr+WIoOmZpOOAgemBruaMoeaIluabv+aNou+8m+acque7j+iuuOWPr+S4jeW+l+evoeaUueWGheWuueOAgeWGkuWQjeWPkeW4g+aIlueUqOS6juWVhuS4muS8oOaSre+8m+i9rOi9veivt+S/neeVmeWHuuWkhOOAgg==", "6YOR6b6Z5rWp", "wqkgMjAyNiDpg5Hpvpnmtakgwrcg5L+d55WZ5omA5pyJ5p2D5Yip77yI572y5ZCN5LiN5Y+v5Yig6Zmk44CB5YaF5a655LiN5Y+v56+h5pS577yJ", "6YOR6b6Z5rWpIMK3IOWkp+S4ieS4iuacn+acq+WkjeS5oOW5s+WPsCB2My4wIO+9nCDnrqHnkIbov5DnrbnlraYgLyDorqHnrpfmnLrnvZHnu5wgLyDmlbDmja7ph4fpm4bkuI7lpITnkIYgLyDkuaDov5HlubPmlrDml7bku6PkuK3lm73nibnoibLnpL7kvJrkuLvkuYnmgJ3mg7PmpoLorrogwrcg5Y2V5paH5Lu256a757q/IEhUTUw=", "5pyf5pyr5aSN5Lmg5bmz5Y+wIHYzLjAgwrcg6YOR6b6Z5rWp", "6YOR6b6Z5rWpIMK3IOWkp+S4ieS4iuacn+acq+WkjeS5oOW5s+WPsCB2My4wIO+9nCDljZXmlofku7bnprvnur8gSFRNTA==", "5pyf5pyr5aSN5Lmg5bmz5Y+wIHYzLjAgwrcg6YOR6b6Z5rWp"];
+  var B=["6YOR6b6Z5rWp", "5L2c6ICF77ya6YOR6b6Z5rWp", "6YOR6b6Z5rWp", "6YOR6b6Z5rWpIMK3IOaVtOeQhu+8muS6keactSDimIHvuI8g772cIOS+neaNruacrOebruW9leWOn+Wni+S9nOS4muOAgea1i+mqjOOAgeacn+S4reOAgeWumOaWueetlOahiOS4juiAg+ivlemHjeeCueS6pOWPieaguOWvuSDvvZwg5Y2V5paH5Lu256a757q/IEhUTUzvvIzljp/otYTmlpnmnKrlgZrku7vkvZXkv67mlLk=", "6YOR6b6Z5rWp", "6YOR6b6Z5rWp", "6YOR6b6Z5rWp", "6YOR6b6Z5rWp", "6YOR6b6Z5rWpIMK3IOeuoeeQhui/kOetueWtpuS4k+mimCDCtyDpm7bln7rnoYDlj4vlpb0=", "6YOR6b6Z5rWpIOKYge+4jyDvvZwg5L6d5pys55uu5b2V44CK566h55CG6L+Q56255a2m44CL55+l6K+G5rWL6aqM56ysIDkg6aKY44CB5L2c5LiaIDUg56ysIDExIOmimOS4juWumOaWueetlOahiOeLrOeri+mqjOeulyDvvZwg56a757q/5Y2V5paH5Lu277yM5Y6f6LWE5paZ5pyq5YGa5L+u5pS5", "5L2c6ICF77ya6YOR6b6Z5rWpIO+9nCDljZXmlofku7bnprvnur/lj6/nlKjvvIzml6DlpJbpg6jkvp3otZbjgILngrnlh7vpga7nvanjgIHlj7PkuIrop5Ig4pyVIOaIluaMiSBFc2Mg5YWz6Zet5pys6K+05piO44CC", "wqkgMjAyNiDpg5Hpvpnmtakgwrcg5pyf5pyr5aSN5Lmg5bmz5Y+wIHYzLjEg772cIOeJiOadg+S4jue9suWQjeWjsOaYju+8muS9nOiAhee9suWQjeOAjOmDkem+mea1qeOAjeS4jeWPr+WIoOmZpOOAgemBruaMoeaIluabv+aNou+8m+acque7j+iuuOWPr+S4jeW+l+evoeaUueWGheWuueOAgeWGkuWQjeWPkeW4g+aIlueUqOS6juWVhuS4muS8oOaSre+8m+i9rOi9veivt+S/neeVmeWHuuWkhOOAgg==", "6YOR6b6Z5rWp", "wqkgMjAyNiDpg5Hpvpnmtakgwrcg5L+d55WZ5omA5pyJ5p2D5Yip77yI572y5ZCN5LiN5Y+v5Yig6Zmk44CB5YaF5a655LiN5Y+v56+h5pS577yJ", "6YOR6b6Z5rWpIMK3IOWkp+S4ieS4iuacn+acq+WkjeS5oOW5s+WPsCB2My4xIO+9nCDnrqHnkIbov5DnrbnlraYgLyDorqHnrpfmnLrnvZHnu5wgLyDmlbDmja7ph4fpm4bkuI7lpITnkIYgLyDkuaDov5HlubPmlrDml7bku6PkuK3lm73nibnoibLnpL7kvJrkuLvkuYnmgJ3mg7PmpoLorrogwrcg5Y2V5paH5Lu256a757q/IEhUTUw=", "5pyf5pyr5aSN5Lmg5bmz5Y+wIHYzLjEgwrcg6YOR6b6Z5rWp", "6YOR6b6Z5rWpIMK3IOWkp+S4ieS4iuacn+acq+WkjeS5oOW5s+WPsCB2My4xIO+9nCDljZXmlofku7bnprvnur8gSFRNTA==", "5pyf5pyr5aSN5Lmg5bmz5Y+wIHYzLjEgwrcg6YOR6b6Z5rWp"];
   function dec(b){
     try{
       if(window.TextDecoder){ var s=atob(b), u=new Uint8Array(s.length); for(var i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return new TextDecoder('utf-8').decode(u); }
